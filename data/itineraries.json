@@ -5722,22 +5722,21 @@
       "title": "Gokarna Backpacking Trip",
       "location": "Gokarna · Murdeshwar · Honnavar · Yana Caves",
       "region": "Domestic",
-      "date": "Oct 01–05, 2026",
+      "date": "Dec 03–07, 2026",
       "dates": [
-        "Oct 01–05, 2026 (Long Weekend)",
-        "Oct 08–12, 2026",
-        "Oct 16–19, 2026 (Long Weekend)",
-        "Oct 22–26, 2026",
-        "Oct 29–Nov 02, 2026",
-        "Nov 05–09, 2026 (Long Weekend)",
-        "Nov 12–16, 2026",
-        "Nov 19–23, 2026",
-        "Nov 26–30, 2026",
         "Dec 03–07, 2026",
         "Dec 10–14, 2026",
         "Dec 17–21, 2026",
         "Dec 24–28, 2026 (Christmas Special - Sold Out)",
-        "Dec 29–Jan 02, 2027 (New Year Special)"
+        "Dec 29–Jan 02, 2027 (New Year Special)",
+        "Jan 14–18, 2027 (Long Weekend)",
+        "Jan 23–27, 2027 (Long Weekend)",
+        "Feb 11–15, 2027",
+        "Feb 18–22, 2027 (Long Weekend)",
+        "Feb 25–Mar 01, 2027",
+        "Mar 11–15, 2027 (Long Weekend)",
+        "Mar 19–23, 2027 (Long Weekend)",
+        "Mar 25–29, 2027 (Long Weekend)"
       ],
       "duration": "4N/5D",
       "price": "₹8,499",
@@ -6010,6 +6009,21 @@
           "note": "Applicable on LW batches"
         },
         {
+          "label": "Jan Long Weekend (Ex-Gokarna)",
+          "price": "₹9,999 / person",
+          "note": "Jan 14–18 & Jan 23–27 (+₹500)"
+        },
+        {
+          "label": "Jan Long Weekend (Non-AC Train)",
+          "price": "₹10,999 / person",
+          "note": "Jan 14–18 & Jan 23–27 (+₹500)"
+        },
+        {
+          "label": "Jan Long Weekend (3AC Train)",
+          "price": "₹12,999 / person",
+          "note": "Jan 14–18 & Jan 23–27 (+₹500)"
+        },
+        {
           "label": "XMAS & NY (Ex-Murdeshwar)",
           "price": "₹10,999 / person",
           "note": "Festive batch"
@@ -6146,7 +6160,7 @@
       },
       "thriviaEventId": "6ad31a31a4173ffeb139599e",
       "createdAt": "2026-11-23T07:28:43.047Z",
-      "updatedAt": "2026-11-23T21:28:43.047Z",
+      "updatedAt": "2026-11-28T16:00:33.237Z",
       "isCustomOrAdminCreated": false
     },
     {
@@ -6482,21 +6496,14 @@
       "title": "Coorg Backpacking Trip",
       "location": "Coorg · Madikeri · Mandalpatti · Mangalore",
       "region": "Domestic",
-      "date": "Oct 01–05, 2026",
+      "date": "Dec 03–07, 2026",
       "dates": [
-        "Oct 01–05, 2026 (Long Weekend)",
-        "Oct 08–12, 2026",
-        "Oct 15–19, 2026 (Long Weekend)",
-        "Oct 22–26, 2026",
-        "Oct 29–Nov 02, 2026",
-        "Nov 05–09, 2026 (Long Weekend)",
-        "Nov 12–16, 2026",
-        "Nov 19–23, 2026",
-        "Nov 26–30, 2026",
         "Dec 03–07, 2026",
         "Dec 10–14, 2026",
         "Dec 17–21, 2026",
-        "Dec 25–29, 2026 (Christmas Special)"
+        "Dec 25–29, 2026 (Christmas Special)",
+        "Jan 14–18, 2027 (Long Weekend)",
+        "Jan 23–27, 2027 (Long Weekend)"
       ],
       "duration": "4N/5D",
       "price": "₹8,499",
@@ -6775,6 +6782,21 @@
           "note": "Applicable on LW batches"
         },
         {
+          "label": "Jan Long Weekend (Ex-Mangalore)",
+          "price": "₹9,999 / person",
+          "note": "Jan 14–18 & Jan 23–27 (+₹500)"
+        },
+        {
+          "label": "Jan Long Weekend (Non-AC Train)",
+          "price": "₹10,999 / person",
+          "note": "Jan 14–18 & Jan 23–27 (+₹500)"
+        },
+        {
+          "label": "Jan Long Weekend (3AC Train)",
+          "price": "₹13,499 / person",
+          "note": "Jan 14–18 & Jan 23–27 (+₹500)"
+        },
+        {
           "label": "XMAS Batch (Ex-Mangalore)",
           "price": "₹11,999 / person",
           "note": "Dec 25–29 departure"
@@ -6845,7 +6867,7 @@
       },
       "thriviaEventId": "6ad31a30a4173ffeb139579d",
       "createdAt": "2026-11-23T09:28:43.047Z",
-      "updatedAt": "2026-11-23T21:28:43.047Z",
+      "updatedAt": "2026-11-28T16:00:33.293Z",
       "isCustomOrAdminCreated": false
     },
     {
@@ -6854,22 +6876,21 @@
       "title": "Udaipur Backpacking Trip from Mumbai",
       "location": "Udaipur · Rajasthan · Lake Pichola · City Palace · Sajjangarh · Bahubali Hills",
       "region": "Domestic",
-      "date": "Oct 01–05, 2026",
+      "date": "Dec 03–07, 2026",
       "dates": [
-        "Oct 01–05, 2026 (Long Weekend)",
-        "Oct 08–12, 2026",
-        "Oct 15–19, 2026 (Long Weekend)",
-        "Oct 22–26, 2026",
-        "Oct 29–Nov 02, 2026",
-        "Nov 05–09, 2026 (Long Weekend)",
-        "Nov 12–16, 2026",
-        "Nov 19–23, 2026",
-        "Nov 26–30, 2026",
         "Dec 03–07, 2026",
         "Dec 10–14, 2026",
         "Dec 17–21, 2026",
         "Dec 24–28, 2026 (Christmas Special - Sold Out)",
-        "Dec 29–Jan 02, 2027 (New Year Special)"
+        "Dec 29–Jan 02, 2027 (New Year Special)",
+        "Jan 14–18, 2027 (Long Weekend)",
+        "Jan 23–27, 2027 (Long Weekend)",
+        "Feb 11–15, 2027",
+        "Feb 18–22, 2027 (Long Weekend)",
+        "Feb 25–Mar 01, 2027",
+        "Mar 11–15, 2027 (Long Weekend)",
+        "Mar 18–22, 2027 (Long Weekend)",
+        "Mar 25–29, 2027 (Long Weekend)"
       ],
       "duration": "4N/5D",
       "price": "₹8,999",
@@ -7151,6 +7172,21 @@
           "note": "Applicable on LW batches"
         },
         {
+          "label": "Jan Long Weekend (Ex-Udaipur)",
+          "price": "₹10,499 / person",
+          "note": "Jan 14–18 & Jan 23–27 (+₹500)"
+        },
+        {
+          "label": "Jan Long Weekend (Non-AC Train)",
+          "price": "₹11,499 / person",
+          "note": "Jan 14–18 & Jan 23–27 (+₹500)"
+        },
+        {
+          "label": "Jan Long Weekend (3AC Train)",
+          "price": "₹13,499 / person",
+          "note": "Jan 14–18 & Jan 23–27 (+₹500)"
+        },
+        {
           "label": "XMAS & NY (Ex-Udaipur)",
           "price": "₹11,499 / person",
           "note": "Festive batch"
@@ -7232,7 +7268,7 @@
       },
       "thriviaEventId": "6ad31a31a4173ffeb1395a65",
       "createdAt": "2026-11-23T10:28:43.047Z",
-      "updatedAt": "2026-11-23T21:28:43.047Z",
+      "updatedAt": "2026-11-28T16:00:33.293Z",
       "isCustomOrAdminCreated": false
     },
     {

@@ -40,7 +40,7 @@ export type Trip = {
   thingsToCarry?: string[]
   policies?: string[]
   pricingOptions?: TripPricingOption[]
-  
+
   // Date-Specific Dynamic Packages & Rates (Single Source of Truth)
   regularPackages?: TripPricingOption[]
   longWeekendPackages?: TripPricingOption[]
@@ -1366,15 +1366,15 @@ const baseTrips: Trip[] = [
     tag: 'City of Ruins',
     seoDescription: "Explore Hampi with Travel Tribes on a 5-day backpacking trip from Mumbai & Pune. Discover UNESCO ruins, Vittala Temple, Sanapur Lake cliff jumping, and sunsets.",
     seoKeywords: [
-          "Hampi backpacking trip",
-          "Hampi tour from Mumbai",
-          "Hampi trip from Pune",
-          "Hampi group tour package",
-          "Sanapur Lake cliff jumping",
-          "Hampi itinerary 5 days",
-          "Vijayanagara ruins tour",
-          "Hampi backpackers group",
-          "Travel Tribes Hampi"
+      "Hampi backpacking trip",
+      "Hampi tour from Mumbai",
+      "Hampi trip from Pune",
+      "Hampi group tour package",
+      "Sanapur Lake cliff jumping",
+      "Hampi itinerary 5 days",
+      "Vijayanagara ruins tour",
+      "Hampi backpackers group",
+      "Travel Tribes Hampi"
     ],
     description: 'Step back in time to the majestic 14th-century Vijayanagara Empire with our Hampi Backpacking Trip from Mumbai & Pune. Discover the UNESCO World Heritage ruins, the iconic Vittala Stone Chariot, the living Virupaksha Temple, thrilling cliff jumping and coracle boating at Sanapur Lake, and a mystical sunrise at Lord Hanuman’s birthplace (Anjaneya Hill). Explore boulder-strewn landscapes, vibrant hippie cafés, and create lifelong bonds with fellow travellers. Come solo or with friends — find your tribe in the City of Ruins.',
     gallery: [
@@ -1511,7 +1511,7 @@ const baseTrips: Trip[] = [
       "Cancellation < 2 days / No-Show: 100% deduction (No refund for unused services).",
       "Company Cancellation: 100% full refund within 4–7 business days if the trip is cancelled by the operator."
     ],
-        regularPackages: [
+    regularPackages: [
       { label: 'Ex-Hospete', price: '₹7,999 / person' },
       { label: 'Non-AC Sleeper Train', price: '₹8,999 / person' },
       { label: 'AC 3-Tier Train', price: '₹10,999 / person' }
@@ -1527,7 +1527,7 @@ const baseTrips: Trip[] = [
       { label: 'AC 3-Tier Train', price: '₹11,999 / person' }
     ],
     doubleSharingRate: 1000,
-pricingOptions: [
+    pricingOptions: [
       { label: 'Ex-Hospete (Hospete to Hospete)', price: '₹7,999 / person' },
       { label: 'Ex-Mumbai & Pune (Non-AC Sleeper Train)', price: '₹8,999 / person' },
       { label: 'Ex-Mumbai & Pune (AC 3-Tier Train)', price: '₹10,999 / person' },
@@ -1579,14 +1579,14 @@ pricingOptions: [
     tag: 'New Year Special',
     seoDescription: "Celebrate New Year in Coorg & Mysore with Travel Tribes! 6-day group trip from Mumbai covering coffee plantations, Abbey Falls, and royal Mysore Palace fireworks.",
     seoKeywords: [
-          "Coorg Mysore New Year trip",
-          "Coorg New Year group tour",
-          "Mysore Palace New Year fireworks",
-          "Coorg trip from Mumbai",
-          "Coorg Mysore tour package",
-          "Mandalpatti jeep safari Coorg",
-          "New Year group travel India",
-          "Travel Tribes Coorg"
+      "Coorg Mysore New Year trip",
+      "Coorg New Year group tour",
+      "Mysore Palace New Year fireworks",
+      "Coorg trip from Mumbai",
+      "Coorg Mysore tour package",
+      "Mandalpatti jeep safari Coorg",
+      "New Year group travel India",
+      "Travel Tribes Coorg"
     ],
     description: 'Looking for the perfect New Year trip from Mumbai? Join Travel Tribes for a 5N/6D Coorg & Mysore New Year Special packed with lush coffee plantations, misty hills, Abbey Falls, Mandalpatti, elephant encounters and the beautiful Namdroling Monastery. End the year with a one-of-a-kind New Year celebration at Mysore Palace, featuring fireworks and a royal show. Come solo. Meet strangers. Explore Coorg. Celebrate like royalty. Find your tribe.',
     gallery: [
@@ -1774,32 +1774,32 @@ pricingOptions: [
       { label: '3AC Train (Triple Sharing)', price: '₹16,499 / person', note: 'From Mumbai by 3AC train, return included. Triple/quad sharing' },
       { label: 'Double Sharing', price: '+₹1,500 / person' }
     ],
-    bookingAmount: '₹5,000 / person',
-    reviews: [
-      {
-        name: 'Gaurav Shinde',
-        role: 'Verified Traveller',
-        detail: 'Coorg & Mysore NY Special',
-        rating: 5,
-        quote: 'Celebrating New Year’s Eve near Mysore Palace was one of the most magical experiences ever! The sunrise at Mandalpatti Peak and the coffee tasting in Coorg were highlights of the trip. The team took care of everything seamlessly.'
-      },
-      {
-        name: 'Sneha Kulkarni',
-        role: 'Verified Traveller',
-        detail: 'Coorg New Year Group Trip',
-        rating: 5,
-        quote: 'Travelled solo from Mumbai and made friends for life. The train journey, games, Abbey Falls, and the Golden Temple were all super well coordinated. Perfect way to ring in the New Year!'
-      },
-      {
-        name: 'Ketan Patel',
-        role: 'Local Guide',
-        reviewCount: '19 reviews',
-        photoCount: '52 photos',
-        detail: 'Coorg with Mysore Celebration',
-        rating: 5,
-        quote: 'Great management, comfortable stays, delicious meals, and the best crowd of travellers. Mysore Palace fireworks and the Mandalpatti off-road jeep ride made this trip unforgettable.'
-      }
-    ]
+        bookingAmount: '₹5,000 / person',
+        reviews: [
+          {
+            name: 'Gaurav Shinde',
+            role: 'Verified Traveller',
+            detail: 'Coorg & Mysore NY Special',
+            rating: 5,
+            quote: 'Celebrating New Year’s Eve near Mysore Palace was one of the most magical experiences ever! The sunrise at Mandalpatti Peak and the coffee tasting in Coorg were highlights of the trip. The team took care of everything seamlessly.'
+          },
+          {
+            name: 'Sneha Kulkarni',
+            role: 'Verified Traveller',
+            detail: 'Coorg New Year Group Trip',
+            rating: 5,
+            quote: 'Travelled solo from Mumbai and made friends for life. The train journey, games, Abbey Falls, and the Golden Temple were all super well coordinated. Perfect way to ring in the New Year!'
+          },
+          {
+            name: 'Ketan Patel',
+            role: 'Local Guide',
+            reviewCount: '19 reviews',
+            photoCount: '52 photos',
+            detail: 'Coorg with Mysore Celebration',
+            rating: 5,
+            quote: 'Great management, comfortable stays, delicious meals, and the best crowd of travellers. Mysore Palace fireworks and the Mandalpatti off-road jeep ride made this trip unforgettable.'
+          }
+        ]
   },
   {
     id: 'meghalaya-backpacking',
@@ -1835,14 +1835,14 @@ pricingOptions: [
     tag: 'Abode of Clouds',
     seoDescription: "Explore Meghalaya on a 6-day backpacking trip from Guwahati with Travel Tribes. Trek the Double Decker Root Bridge, boat on crystal Dawki & see Cherrapunjee falls.",
     seoKeywords: [
-          "Meghalaya backpacking trip",
-          "Meghalaya group tour from Guwahati",
-          "Double Decker Living Root Bridge trek",
-          "Dawki river boating tour",
-          "Cherrapunjee tour package",
-          "Shillong Meghalaya itinerary",
-          "Northeast India backpacking",
-          "Travel Tribes Meghalaya"
+      "Meghalaya backpacking trip",
+      "Meghalaya group tour from Guwahati",
+      "Double Decker Living Root Bridge trek",
+      "Dawki river boating tour",
+      "Cherrapunjee tour package",
+      "Shillong Meghalaya itinerary",
+      "Northeast India backpacking",
+      "Travel Tribes Meghalaya"
     ],
     description: 'Immerse yourself in the mystical beauty of Northeast India with our 6-day Meghalaya Backpacking group adventure starting from Guwahati. Trek through lush rainforests to the world-famous Nongriat Double Decker Living Root Bridge, swim in the surreal crystal waters of Blue Lagoon & Krang Suri, stay by the transparent Umngot River in Dawki/Shnongpdeng, explore Asia’s cleanest village Mawlynnong, and gaze into the clouds from Laitlum Canyons and Nohkalikai Falls. Explore Meghalaya with fellow curious wanderers and find your tribe.',
     gallery: [
@@ -2002,7 +2002,7 @@ pricingOptions: [
       "Cancellation < 7 days / No-Show: 100% deduction (No refund for unused services).",
       "Cancellation by Travel Tribes: If the trip is cancelled by the operator, the booking/advance amount will be fully refundable within 4–7 business days. Rescheduling or travel credit may also be offered."
     ],
-        regularPackages: [
+    regularPackages: [
       { label: 'Triple Sharing', price: '₹20,999 / person' },
       { label: 'Double Sharing', price: '₹22,999 / person' }
     ],
@@ -2011,7 +2011,7 @@ pricingOptions: [
       { label: 'Double Sharing', price: '₹24,499 / person' }
     ],
     doubleSharingRate: 0,
-pricingOptions: [
+    pricingOptions: [
       { label: 'Triple Sharing', price: '₹20,999 / person' },
       { label: 'Double Sharing', price: '₹22,999 / person' },
       { label: 'XMAS & NY (Triple Sharing)', price: '₹22,999 / person', note: 'Dec 24 & Dec 27 departures' },
@@ -2078,14 +2078,14 @@ pricingOptions: [
     tag: 'Abode of Clouds & Safari',
     seoDescription: "Explore Meghalaya & Kaziranga on a 7-day trip from Guwahati with Travel Tribes. Double Decker Root Bridge, Dawki boating, Cherrapunjee & Kaziranga rhino jeep safari.",
     seoKeywords: [
-          "Meghalaya with Kaziranga tour",
-          "Meghalaya Kaziranga group trip",
-          "Kaziranga rhino safari package",
-          "Guwahati to Meghalaya tour",
-          "Double Decker living root bridge",
-          "Dawki and Kaziranga trip",
-          "Northeast India group tour",
-          "Travel Tribes Kaziranga"
+      "Meghalaya with Kaziranga tour",
+      "Meghalaya Kaziranga group trip",
+      "Kaziranga rhino safari package",
+      "Guwahati to Meghalaya tour",
+      "Double Decker living root bridge",
+      "Dawki and Kaziranga trip",
+      "Northeast India group tour",
+      "Travel Tribes Kaziranga"
     ],
     description: 'Immerse yourself in the mystical beauty of Northeast India with our 7-day Meghalaya with Kaziranga group adventure starting from Guwahati. Trek through lush rainforests to the world-famous Nongriat Double Decker Living Root Bridge, swim in the surreal crystal waters of Blue Lagoon & Krang Suri, stay by the transparent Umngot River in Dawki/Shnongpdeng, explore Asia’s cleanest village Mawlynnong, and gaze into the clouds from Laitlum Canyons and Nohkalikai Falls. Crown your adventure with a thrilling wildlife jeep safari in Kaziranga National Park to encounter majestic One-horned Rhinoceroses, wild elephants, and rich wildlife in their natural habitat. Explore Northeast with fellow curious wanderers and find your tribe.',
     gallery: [
@@ -2260,7 +2260,7 @@ pricingOptions: [
       "Cancellation < 7 days / No-Show: 100% deduction (No refund for unused services).",
       "Cancellation by Travel Tribes: If the trip is cancelled by the operator, the booking/advance amount will be fully refundable within 4–7 business days. Rescheduling or travel credit may also be offered."
     ],
-        regularPackages: [
+    regularPackages: [
       { label: 'Triple Sharing', price: '₹23,999 / person' },
       { label: 'Double Sharing', price: '₹25,999 / person' }
     ],
@@ -2269,7 +2269,7 @@ pricingOptions: [
       { label: 'Double Sharing', price: '₹28,499 / person' }
     ],
     doubleSharingRate: 0,
-pricingOptions: [
+    pricingOptions: [
       { label: 'Triple Sharing', price: '₹23,999 / person' },
       { label: 'Double Sharing', price: '₹25,999 / person' },
       { label: 'XMAS & NY (Triple Sharing)', price: '₹26,499 / person', note: 'Dec 24 & Dec 27 departures' },
@@ -2567,14 +2567,14 @@ pricingOptions: [
     tag: 'International Island Escape',
     seoDescription: "Discover Sri Lanka on an 8-day island group trip with Travel Tribes. Explore Sigiriya Lion Rock, scenic Ella train, Nuwara Eliya tea hills, and Mirissa beach vibes.",
     seoKeywords: [
-          "Sri Lanka island tour",
-          "Sri Lanka group trip from India",
-          "Sri Lanka backpacking package",
-          "Sigiriya Lion Rock tour",
-          "Ella scenic train ride",
-          "Mirissa beach Sri Lanka",
-          "Sri Lanka 8 days itinerary",
-          "Travel Tribes Sri Lanka"
+      "Sri Lanka island tour",
+      "Sri Lanka group trip from India",
+      "Sri Lanka backpacking package",
+      "Sigiriya Lion Rock tour",
+      "Ella scenic train ride",
+      "Mirissa beach Sri Lanka",
+      "Sri Lanka 8 days itinerary",
+      "Travel Tribes Sri Lanka"
     ],
     description: 'Discover the pure magic of Sri Lanka on an 8-day tropical island group escape with Travel Tribes designed for 18–40 year old wanderers. From sun-kissed palm beaches in Mirissa and ocean surfing in Weligama to the misty emerald tea hills of Nuwara Eliya and Ella. Climb the ancient Sigiriya Lion Rock Fortress, explore sacred Dambulla cave temples, feed gentle giants at Pinnawala, and experience the world’s most iconic scenic blue train journey from Nanu Oya to Ella. Stay in premium 4-star hotels, watch whales in the Indian Ocean, and create unforgettable bonds with your tribe.',
     gallery: [
@@ -2765,14 +2765,14 @@ pricingOptions: [
       "Cancellation < 14 days / No-Show: 100% deduction (No refund for unused services).",
       "Cancellation by Travel Tribes: 100% full refund within 4–7 business days if the trip is cancelled by the operator."
     ],
-        regularPackages: [
+    regularPackages: [
       { label: 'Triple Sharing', price: '₹49,999 / person' }
     ],
     festivePackages: [
       { label: 'Triple Sharing', price: '₹54,999 / person' }
     ],
     doubleSharingRate: 0,
-pricingOptions: [
+    pricingOptions: [
       { label: 'Triple Sharing', price: '₹49,999 / person' },
       { label: 'XMAS & NY Batch', price: '₹54,999 / person', note: 'Dec 19 & Dec 27 departures' }
     ],
@@ -2823,14 +2823,14 @@ pricingOptions: [
     tag: 'Island of Vibe',
     seoDescription: "Experience Bali & Gili on a 9-day group tour with Travel Tribes. Explore Nusa Penida cliffs, snorkel with turtles in Gili Trawangan, Ubud waterfalls & beach clubs.",
     seoKeywords: [
-          "Bali with Gili group tour",
-          "Bali tour package from India",
-          "Nusa Penida Kelingking trip",
-          "Gili Trawangan turtle snorkeling",
-          "Bali backpacking itinerary",
-          "Mount Batur sunrise trek",
-          "Bali island hopping tour",
-          "Travel Tribes Bali"
+      "Bali with Gili group tour",
+      "Bali tour package from India",
+      "Nusa Penida Kelingking trip",
+      "Gili Trawangan turtle snorkeling",
+      "Bali backpacking itinerary",
+      "Mount Batur sunrise trek",
+      "Bali island hopping tour",
+      "Travel Tribes Bali"
     ],
     description: 'Get ready for Bali magic — lush jungles, hike majestic volcanoes, dance your heart out at beach clubs, explore tropical beaches, and soak in endless island vibes with your tribe! Curated exclusively for 18–40 year olds, this 8 Nights / 9 Days expedition takes you across Seminyak, Kuta, the dramatic coastal cliffs of Nusa Penida, the turquoise waters of Gili Trawangan, and the cultural highlands of Ubud. From an epic 4x4 Mount Batur Sunrise Jeep Safari and thrilling Jungle ATV adventure to sunset Kecak Fire Dance at Uluwatu, swimming under Tegenungan Waterfall, partying at Omma Day Club, and snorkelling with wild sea turtles in Gili T. Premium stays, island-to-jungle transfers, and lifelong tribe memories await.',
     gallery: [
@@ -3042,14 +3042,14 @@ pricingOptions: [
       "Cancellation < 14 days / No-Show: 100% deduction (No refund for unused services).",
       "Cancellation by Travel Tribes: 100% full refund within 4–7 business days if the trip is cancelled by the operator."
     ],
-        regularPackages: [
+    regularPackages: [
       { label: 'Triple / Double Sharing', price: '₹52,999 / person' }
     ],
     festivePackages: [
       { label: 'Triple / Double Sharing', price: '₹59,000 / person' }
     ],
     doubleSharingRate: 0,
-pricingOptions: [
+    pricingOptions: [
       { label: 'Triple / Double Sharing', price: '₹52,999 / person' },
       { label: 'XMAS & NY Batch', price: '₹59,000 / person', note: 'Dec 19 & Dec 27 departures' }
     ],
@@ -3100,14 +3100,14 @@ pricingOptions: [
     tag: 'Land of the Thunder Dragon',
     seoDescription: "Explore Bhutan on a 7-day group trip from Bagdogra with Travel Tribes. Hike to the iconic Tiger’s Nest, visit Punakha Dzong, Dochula Pass, and experience Paro valley.",
     seoKeywords: [
-          "Bhutan backpacking trip",
-          "Bhutan group tour from India",
-          "Tigers Nest monastery hike",
-          "Bhutan tour from Bagdogra",
-          "Punakha Dzong tour package",
-          "Thimphu Paro itinerary",
-          "Bhutan 7 days package",
-          "Travel Tribes Bhutan"
+      "Bhutan backpacking trip",
+      "Bhutan group tour from India",
+      "Tigers Nest monastery hike",
+      "Bhutan tour from Bagdogra",
+      "Punakha Dzong tour package",
+      "Thimphu Paro itinerary",
+      "Bhutan 7 days package",
+      "Travel Tribes Bhutan"
     ],
     description: 'Get ready for Bhutan magic — drive through breathtaking Himalayan valleys, explore majestic 17th-century dzongs, hike to the world-famous Tiger’s Nest monastery perched on a cliff, witness panoramic mountain vistas at Dochula Pass, and soak in the peaceful spiritual vibes of the Land of the Thunder Dragon with your tribe! Curated for 18–40 year olds, this 7-day backpacking journey takes you through Phuentsholing, Thimphu, Punakha, and Paro. Experience authentic Bhutanese living culture at Simply Bhutan, traditional archery, a royal Gho & Kira costume photoshoot, thrilling suspension bridges, and unforgettable mountain bonding.',
     gallery: [
@@ -3300,12 +3300,12 @@ pricingOptions: [
       "Cancellation < 14 days / No-Show: 100% deduction (No refund for unused services).",
       "Cancellation by Travel Tribes: 100% full refund within 4–7 business days if the trip is cancelled by the operator."
     ],
-        regularPackages: [
+    regularPackages: [
       { label: 'Ex-Bagdogra (Double Sharing Package)', price: '₹26,499 / person' },
       { label: 'All-Inclusive Package (With Bhutan SDF)', price: '₹32,499 / person' }
     ],
     doubleSharingRate: 0,
-pricingOptions: [
+    pricingOptions: [
       { label: 'Ex-Bagdogra (Double Sharing Package)', price: '₹26,499 / person + 5% GST & 2% TCS', note: 'Excludes mandatory SDF ₹6,000' },
       { label: 'All-Inclusive Package (With Bhutan SDF)', price: '₹32,499 / person + 5% GST & 2% TCS', note: 'Includes ₹6,000 Bhutan SDF fee' }
     ],
@@ -3353,13 +3353,13 @@ pricingOptions: [
     tag: 'Tshechu Festival Special',
     seoDescription: "Witness the sacred Bhutan Tshechu Festival on a 7-day group tour with Travel Tribes. Experience vibrant masked cham dances, Punakha Dzong & hike to Tiger’s Nest.",
     seoKeywords: [
-          "Bhutan Tshechu festival tour",
-          "Thimphu Tshechu festival package",
-          "Bhutan cultural festival trip",
-          "Tigers Nest hike Bhutan",
-          "Bhutan masked dance festival",
-          "Bhutan group tour from India",
-          "Travel Tribes Bhutan festival"
+      "Bhutan Tshechu festival tour",
+      "Thimphu Tshechu festival package",
+      "Bhutan cultural festival trip",
+      "Tigers Nest hike Bhutan",
+      "Bhutan masked dance festival",
+      "Bhutan group tour from India",
+      "Travel Tribes Bhutan festival"
     ],
     description: 'Experience vibrant masked dances, ancient Buddhist traditions, Himalayan magic & unforgettable memories with your tribe! Curated exclusively for 18–40 year olds, this 6 Nights / 7 Days festival expedition takes you to the heart of the sacred Thimphu / Punakha Tshechu Festival. Witness dramatic Cham masked dances, colorful silk costumes, trumpet fanfares, and spiritual blessings. Journey through Phuentsholing, Thimphu, the 108 stupas of Dochula Pass (3,050m), the majestic Punakha Dzong, and hike to the world-famous cliffside Tiger’s Nest Monastery (Paro Taktsang). 3-star handpicked stays, cultural living museum, and traditional photoshoot included.',
     gallery: [
@@ -3523,12 +3523,12 @@ pricingOptions: [
       "Cancellation < 14 days / No-Show: 100% deduction (No refund for unused services).",
       "Company Cancellation: 100% full refund within 4–7 business days if the trip is cancelled by the operator."
     ],
-        regularPackages: [
+    regularPackages: [
       { label: 'Ex-Bagdogra (Double Sharing Package)', price: '₹29,499 / person' },
       { label: 'All-Inclusive Package (With Bhutan SDF)', price: '₹35,499 / person' }
     ],
     doubleSharingRate: 0,
-pricingOptions: [
+    pricingOptions: [
       { label: 'Ex-Bagdogra (Festival Special Batch)', price: '₹29,499 / person', note: 'Excludes mandatory SDF ₹6,000' },
       { label: 'All-Inclusive Package (With Bhutan SDF)', price: '₹35,499 / person', note: 'Includes ₹6,000 Bhutan SDF fee' }
     ],
@@ -3586,14 +3586,14 @@ pricingOptions: [
     tag: 'Tropical Island & Heritage',
     seoDescription: "Discover Vietnam on an 8-day group tour with Travel Tribes covering Phu Quoc islands, Da Nang Golden Bridge, Hoi An lantern streets, Hanoi & Halong Bay cruise.",
     seoKeywords: [
-          "Vietnam with Phu Quoc tour",
-          "Vietnam group tour from India",
-          "Phu Quoc island package",
-          "Da Nang Golden Bridge trip",
-          "Hoi An lantern town tour",
-          "Halong Bay cruise itinerary",
-          "Vietnam 8 days package",
-          "Travel Tribes Vietnam"
+      "Vietnam with Phu Quoc tour",
+      "Vietnam group tour from India",
+      "Phu Quoc island package",
+      "Da Nang Golden Bridge trip",
+      "Hoi An lantern town tour",
+      "Halong Bay cruise itinerary",
+      "Vietnam 8 days package",
+      "Travel Tribes Vietnam"
     ],
     description: 'Experience Vietnam in 8 days with an unforgettable group trip covering Phu Quoc, Da Nang, Hoi An, Hanoi and Halong Bay. Explore tropical islands, ride Vietnam’s famous cable car, discover Grand World, enjoy a basket boat ride in Hoi An, walk across the iconic Golden Bridge at Ba Na Hills, explore Hanoi’s Old Quarter and Train Street, and cruise through the breathtaking landscapes of Halong Bay. This Vietnam group trip from India combines adventure, culture, nightlife, scenic experiences and community travel into one exciting journey. Join solo, meet fellow travellers and explore Vietnam with your tribe.',
     gallery: [
@@ -3789,14 +3789,14 @@ pricingOptions: [
       "Booking transfers are not permitted; only the names confirmed at booking can travel.",
       "The operator reserves the right to modify the itinerary in the interest of safety and traveller comfort in case of weather or unforeseen circumstances."
     ],
-        regularPackages: [
+    regularPackages: [
       { label: 'Regular Package (With 2 Internal Flights)', price: '₹74,999 / person' }
     ],
     festivePackages: [
       { label: 'All-Inclusive Package (With 2 Internal Flights)', price: '₹79,999 / person' }
     ],
     doubleSharingRate: 0,
-pricingOptions: [
+    pricingOptions: [
       { label: 'Regular Package (With 2 Internal Flights)', price: '₹74,999 / person + 5% GST & 2% TCS' },
       { label: 'Christmas & New Year Special Batch', price: '₹79,999 / person + 5% GST & 2% TCS', note: 'Available on request for late Dec batches' }
     ],
@@ -3856,14 +3856,14 @@ pricingOptions: [
     tag: 'Classic Vietnam Circuit',
     seoDescription: "Explore Vietnam on an 8-day classic group trip with Travel Tribes. Ho Chi Minh Cu Chi Tunnels, Hoi An ancient town, Da Nang Golden Bridge, Halong Bay & Ninh Binh.",
     seoKeywords: [
-          "Vietnam classic group tour",
-          "Vietnam tour package from India",
-          "Cu Chi Tunnels Ho Chi Minh",
-          "Hoi An basket boat ride",
-          "Da Nang Ba Na Hills Golden Bridge",
-          "Halong Bay cruise package",
-          "Ninh Binh Trang An tour",
-          "Travel Tribes Vietnam"
+      "Vietnam classic group tour",
+      "Vietnam tour package from India",
+      "Cu Chi Tunnels Ho Chi Minh",
+      "Hoi An basket boat ride",
+      "Da Nang Ba Na Hills Golden Bridge",
+      "Halong Bay cruise package",
+      "Ninh Binh Trang An tour",
+      "Travel Tribes Vietnam"
     ],
     description: 'Explore Vietnam in 8 days with a complete group trip covering Ho Chi Minh City, Da Nang, Hoi An, Hanoi, Halong Bay and Ninh Binh. Discover the historic Cu Chi Tunnels, experience a traditional basket boat ride in Hoi An, walk across the iconic Golden Bridge at Ba Na Hills, explore Hanoi’s Old Quarter and Train Street, cruise through Halong Bay and enjoy the scenic Trang An boat ride in Ninh Binh. This Vietnam group tour from India combines culture, adventure, iconic sightseeing and unique local experiences into one action-packed 7N/8D Vietnam itinerary. Join solo or with friends, meet fellow travellers and experience Vietnam with your tribe.',
     gallery: [
@@ -4069,14 +4069,14 @@ pricingOptions: [
       "The operator reserves the right to modify the schedule for safety, comfort and operational reasons.",
       "Cancellation Policy: Cancellation 75+ days before departure: 0% cancellation fee on total trip cost (advance retained/credited) | 74–45 days before departure: 50% cancellation fee | 44–30 days before departure: 50% cancellation fee | Less than 30 days before departure: 100% cancellation fee."
     ],
-        regularPackages: [
+    regularPackages: [
       { label: 'Land Package + 2 Domestic Flights', price: '₹59,999 / person' }
     ],
     festivePackages: [
       { label: 'Land Package + 2 Domestic Flights', price: '₹64,999 / person' }
     ],
     doubleSharingRate: 0,
-pricingOptions: [
+    pricingOptions: [
       { label: 'Land Package + 2 Domestic Flights (Double/Triple Sharing)', price: '₹59,999 / person' },
       { label: 'Booking Advance', price: '₹20,000 / person' },
       { label: 'Christmas & New Year Special Batch', price: 'On Request', note: 'Dates available on request' },
@@ -4137,14 +4137,14 @@ pricingOptions: [
     tag: 'Highlands & Indochina Peak',
     seoDescription: "Explore Vietnam & Sapa on a 9-day group tour with Travel Tribes. From Ho Chi Minh and Hoi An to Halong Bay cruise and Fansipan Peak mountain valleys in Sapa.",
     seoKeywords: [
-          "Vietnam with Sapa tour",
-          "Sapa Fansipan peak trip",
-          "Vietnam group tour from India",
-          "Sapa rice terraces trekking",
-          "Da Nang Golden Bridge package",
-          "Halong Bay cruise tour",
-          "Vietnam 9 days itinerary",
-          "Travel Tribes Vietnam"
+      "Vietnam with Sapa tour",
+      "Sapa Fansipan peak trip",
+      "Vietnam group tour from India",
+      "Sapa rice terraces trekking",
+      "Da Nang Golden Bridge package",
+      "Halong Bay cruise tour",
+      "Vietnam 9 days itinerary",
+      "Travel Tribes Vietnam"
     ],
     description: "Experience Vietnam in 8 nights and 9 days with a group trip covering Ho Chi Minh City, Da Nang, Hoi An, Hanoi, Halong Bay and Sapa. Explore the historic Cu Chi Tunnels, enjoy a traditional basket boat ride in Hoi An, discover the iconic Golden Bridge at Ba Na Hills, walk through Hanoi's Old Quarter and Train Street, cruise through the limestone landscapes of Halong Bay and ride the cable car to Fansipan, the Roof of Indochina. This Vietnam group trip from India combines culture, adventure, scenic landscapes and authentic local experiences across some of Vietnam's most popular destinations.",
     gallery: [
@@ -4348,14 +4348,14 @@ pricingOptions: [
       "Misconduct or indiscipline may result in removal from the trip without refund.",
       "Cancellation Policy: Initial booking amount is non-refundable. Cancellation 30+ days before departure: 50% trip cost charged as cancellation fee | 15–30 days before departure: 75% cancellation fee | 0–15 days before departure: 100% cancellation fee."
     ],
-        regularPackages: [
+    regularPackages: [
       { label: 'Land Package + 2 Domestic Flights + Sapa', price: '₹69,999 / person' }
     ],
     festivePackages: [
       { label: 'Land Package + 2 Domestic Flights + Sapa', price: '₹74,999 / person' }
     ],
     doubleSharingRate: 0,
-pricingOptions: [
+    pricingOptions: [
       { label: 'Land Package + 2 Domestic Flights + Sapa (Double Sharing)', price: '₹69,999 / person' },
       { label: 'Booking Advance', price: '₹20,000 / person' },
       { label: 'Christmas & New Year Special Batch', price: 'On Request', note: 'Dates available on request' },
@@ -4418,14 +4418,14 @@ pricingOptions: [
     tag: 'Coastal Roadtrip',
     seoDescription: "Drive along coastal Konkan on a 5-day road trip from Mumbai & Pune with Travel Tribes. Pristine beaches, Ganpatipule temple, sea forts, and Aare Ware coastal drive.",
     seoKeywords: [
-          "Coastal Maharashtra road trip",
-          "Konkan coastal road trip",
-          "Ganpatipule trip from Mumbai",
-          "Ratnagiri tour package",
-          "Aare Ware beach road drive",
-          "Konkan road trip from Pune",
-          "Maharashtra coastal road trip",
-          "Travel Tribes Konkan"
+      "Coastal Maharashtra road trip",
+      "Konkan coastal road trip",
+      "Ganpatipule trip from Mumbai",
+      "Ratnagiri tour package",
+      "Aare Ware beach road drive",
+      "Konkan road trip from Pune",
+      "Maharashtra coastal road trip",
+      "Travel Tribes Konkan"
     ],
     description: 'Hit the open road along Maharashtra’s most scenic Arabian Sea coastline with Travel Tribes on a 4N/5D Coastal Maharashtra Road Trip from Mumbai & Pune! From the 400-year-old seaside Ganpatipule Ganesha Temple and pristine golden sands to driving along the famous cliffside Aare-Ware coastal road with India’s first sea-facing zipline. Explore the historic Ratnadurg sea fort, seek blessings at Bhagwati Temple, catch panoramic sunset vistas at Table Point and Ratnagiri Lighthouse, and discover the hidden paradise of Devghali (Kasheli) Beach. Curated for 18–40 year old wanderers with AC bus travel, stays, meals, and unforgettable tribe bonding.',
     gallery: [
@@ -4563,7 +4563,7 @@ pricingOptions: [
       "Cancellation 6–8 days prior: 70% deduction on remaining balance.",
       "Cancellation < 2 days / No-Show: 100% deduction (No refund for unused services)."
     ],
-        regularPackages: [
+    regularPackages: [
       { label: 'Ex-Mumbai & Pune (Triple Sharing AC Bus)', price: '₹8,499 / person' },
       { label: 'Ex-Mumbai & Pune (Double Sharing Room)', price: '₹9,499 / person' }
     ],
@@ -4576,7 +4576,7 @@ pricingOptions: [
       { label: 'Ex-Mumbai & Pune (Double Sharing Room)', price: '₹10,499 / person' }
     ],
     doubleSharingRate: 0,
-pricingOptions: [
+    pricingOptions: [
       { label: 'Ex-Mumbai & Pune (Triple Sharing AC Bus)', price: '₹8,499 / person' },
       { label: 'Ex-Mumbai & Pune (Double Sharing Room)', price: '₹9,499 / person' },
       { label: 'Double Sharing Upgrade', price: '+₹1,000 / person' },
@@ -4615,22 +4615,22 @@ pricingOptions: [
     title: 'Gokarna Backpacking Trip',
     location: 'Gokarna · Murdeshwar · Honnavar · Yana Caves',
     region: 'Domestic',
-    date: 'Oct 01–05, 2026',
+    date: 'Dec 03–07, 2026',
     dates: [
-      'Oct 01–05, 2026 (Long Weekend)',
-      'Oct 08–12, 2026',
-      'Oct 16–19, 2026 (Long Weekend)',
-      'Oct 22–26, 2026',
-      'Oct 29–Nov 02, 2026',
-      'Nov 05–09, 2026 (Long Weekend)',
-      'Nov 12–16, 2026',
-      'Nov 19–23, 2026',
-      'Nov 26–30, 2026',
       'Dec 03–07, 2026',
       'Dec 10–14, 2026',
       'Dec 17–21, 2026',
+      'Dec 24–28, 2026 (Christmas Special)',
       'Dec 24–28, 2026 (Christmas Special - Sold Out)',
-      'Dec 29–Jan 02, 2027 (New Year Special)'
+      'Dec 29–Jan 02, 2027 (New Year Special)',
+      'Jan 14–18, 2027 (Long Weekend)',
+      'Jan 23–27, 2027 (Long Weekend)',
+      'Feb 11–15, 2027',
+      'Feb 18–22, 2027 (Long Weekend)',
+      'Feb 25–Mar 01, 2027',
+      'Mar 11–15, 2027 (Long Weekend)',
+      'Mar 19–23, 2027 (Long Weekend)',
+      'Mar 25–29, 2027 (Long Weekend)'
     ],
     duration: '4N/5D',
     price: '₹8,499',
@@ -4639,14 +4639,14 @@ pricingOptions: [
     tag: 'Backpacking Trip',
     seoDescription: "Join Travel Tribes on a 5-day Gokarna backpacking trip from Mumbai & Pune. Trek 5 scenic beaches, visit Murdeshwar temple, Honnavar backwaters & Yana Caves.",
     seoKeywords: [
-          "Gokarna backpacking trip",
-          "Gokarna trip from Mumbai",
-          "Gokarna beach trek package",
-          "Honnavar mangrove boat ride",
-          "Murdeshwar temple tour",
-          "Yana caves trek",
-          "Gokarna group tour from Pune",
-          "Travel Tribes Gokarna"
+      "Gokarna backpacking trip",
+      "Gokarna trip from Mumbai",
+      "Gokarna beach trek package",
+      "Honnavar mangrove boat ride",
+      "Murdeshwar temple tour",
+      "Yana caves trek",
+      "Gokarna group tour from Pune",
+      "Travel Tribes Gokarna"
     ],
     description: 'Looking for the perfect Gokarna trip from Mumbai? Join Travel Tribes on a 4N/5D Gokarna backpacking trip covering the beautiful beaches of Gokarna, the spiritual town of Murdeshwar, the mangrove backwaters of Honnavar and the spectacular Yana Caves. This Gokarna group trip combines beach trekking, backwater boating, sunsets, cafés, local markets, adventure, music, games and plenty of opportunities to meet fellow travellers. From the Gokarna beach trek covering Belekan, Paradise, Half Moon and Om Beach to the iconic Murdeshwar Shiva Statue, Honnavar backwaters and Yana Caves — this is a backpacking trip from Mumbai designed around experiences, exploration and the Travel Tribes community. Come solo. Meet strangers. Explore Gokarna. Find your tribe.',
     gallery: [
@@ -4807,7 +4807,7 @@ pricingOptions: [
       "Cancellation by Travel Tribes: If the trip is cancelled by the operator, the booking/advance amount will be fully refundable. Rescheduling or travel credit may also be offered. Eligible refunds will be processed within 4–7 business days.",
       "Booking Transfer: Bookings can be transferred to another person, subject to applicable terms and eligibility."
     ],
-        regularPackages: [
+    regularPackages: [
       { label: 'Ex-Gokarna', price: '₹8,499 / person' },
       { label: 'Non-AC Train', price: '₹9,499 / person' },
       { label: '3AC Train', price: '₹11,499 / person' }
@@ -4823,12 +4823,18 @@ pricingOptions: [
       { label: '3AC Train', price: '₹13,499 / person' }
     ],
     doubleSharingRate: 1500,
-pricingOptions: [
+    pricingOptions: [
       { label: 'Ex-Gokarna', price: '₹8,499 / person' },
       { label: 'Non-AC Train', price: '₹9,499 / person' },
       { label: '3AC Train', price: '₹11,499 / person' },
       { label: 'Double Sharing', price: '+₹1,500 / person' },
       { label: 'Long Weekend (LW)', price: '+₹1,000 / person', note: 'Applicable on LW batches' },
+      { label: 'XMAS & NY (Ex-Gokarna)', price: '₹9,999 / person', note: 'Festive batch' },
+      { label: 'XMAS & NY (Non-AC Train)', price: '₹10,999 / person', note: 'Festive batch' },
+      { label: 'XMAS & NY (3AC Train)', price: '₹12,999 / person', note: 'Festive batch' },
+      { label: 'Jan Long Weekend (Ex-Gokarna)', price: '₹9,999 / person', note: 'Jan 14–18 & Jan 23–27 (+₹500)' },
+      { label: 'Jan Long Weekend (Non-AC Train)', price: '₹10,999 / person', note: 'Jan 14–18 & Jan 23–27 (+₹500)' },
+      { label: 'Jan Long Weekend (3AC Train)', price: '₹12,999 / person', note: 'Jan 14–18 & Jan 23–27 (+₹500)' },
       { label: 'XMAS & NY (Ex-Murdeshwar)', price: '₹10,999 / person', note: 'Festive batch' },
       { label: 'XMAS & NY (Non-AC Train)', price: '₹11,999 / person', note: 'Festive batch' },
       { label: 'XMAS & NY (3AC Train)', price: '₹13,499 / person', note: 'Festive batch' },
@@ -4953,13 +4959,13 @@ pricingOptions: [
     tag: 'Xmas & New Year Special',
     seoDescription: "Celebrate New Year in Gokarna with Travel Tribes! 5-day festive group trip from Mumbai & Pune with beach countdown, fireworks, beach trek, Honnavar & Murdeshwar.",
     seoKeywords: [
-          "Gokarna New Year trip",
-          "Gokarna New Year party package",
-          "Gokarna beach New Year celebration",
-          "Gokarna trip from Mumbai New Year",
-          "Gokarna Christmas group tour",
-          "Gokarna beach trek New Year",
-          "Travel Tribes Gokarna New Year"
+      "Gokarna New Year trip",
+      "Gokarna New Year party package",
+      "Gokarna beach New Year celebration",
+      "Gokarna trip from Mumbai New Year",
+      "Gokarna Christmas group tour",
+      "Gokarna beach trek New Year",
+      "Travel Tribes Gokarna New Year"
     ],
     description: 'Looking for the perfect Gokarna New Year Trip from Mumbai? Join Travel Tribes on a 4N/5D Gokarna backpacking trip covering the beautiful beaches of Gokarna, the spiritual town of Murdeshwar, the mangrove backwaters of Honnavar and the spectacular Yana Caves. This New Year Special combines beach trekking, backwater boating, sunsets, cafés, local markets, adventure, music, games and an unforgettable New Year celebration by the beach with fireworks and a beach party. Come solo. Meet strangers. Explore Gokarna. Celebrate the New Year. Find your tribe.',
     gallery: [
@@ -5148,32 +5154,32 @@ pricingOptions: [
       { label: '3AC Train (Triple Sharing)', price: '₹13,499 / person', note: 'From Mumbai by 3AC train, return included' },
       { label: 'Double Sharing', price: '+₹1,500 / person' }
     ],
-    bookingAmount: '₹5,000 / person',
-    reviews: [
-      {
-        name: 'Deepak Dhiver',
-        role: 'Local Guide',
-        reviewCount: '16 reviews',
-        photoCount: '51 photos',
-        rating: 5,
-        quote: 'Went on Gokarna New Year trip with Travel Tribes, and this was my 1st Solo trip ever. Met great people, visited Honnavar backwaters and had the best beach NY celebration. Everything was organized perfectly!'
-      },
-      {
-        name: 'Abhishek Dutta',
-        reviewCount: '10 reviews',
-        photoCount: '9 photos',
-        rating: 5,
-        quote: 'Had one of the best trips ever with Travel Tribes. Really nice people and awesome management team. Had gone to Gokarna for new year party and had the best beach front resort & party.'
-      },
-      {
-        name: 'Nakusa Indalkar',
-        role: 'Local Guide',
-        reviewCount: '12 reviews',
-        photoCount: '11 photos',
-        rating: 5,
-        quote: 'All the arrangements done starting from train journey, local travel at Gokarna, accommodation, meals everything was hassle-free. TRIBE HAI TO VIBE HAI !'
-      }
-    ]
+        bookingAmount: '₹5,000 / person',
+        reviews: [
+          {
+            name: 'Deepak Dhiver',
+            role: 'Local Guide',
+            reviewCount: '16 reviews',
+            photoCount: '51 photos',
+            rating: 5,
+            quote: 'Went on Gokarna New Year trip with Travel Tribes, and this was my 1st Solo trip ever. Met great people, visited Honnavar backwaters and had the best beach NY celebration. Everything was organized perfectly!'
+          },
+          {
+            name: 'Abhishek Dutta',
+            reviewCount: '10 reviews',
+            photoCount: '9 photos',
+            rating: 5,
+            quote: 'Had one of the best trips ever with Travel Tribes. Really nice people and awesome management team. Had gone to Gokarna for new year party and had the best beach front resort & party.'
+          },
+          {
+            name: 'Nakusa Indalkar',
+            role: 'Local Guide',
+            reviewCount: '12 reviews',
+            photoCount: '11 photos',
+            rating: 5,
+            quote: 'All the arrangements done starting from train journey, local travel at Gokarna, accommodation, meals everything was hassle-free. TRIBE HAI TO VIBE HAI !'
+          }
+        ]
   },
   {
     id: 'coorg-backpacking',
@@ -5181,21 +5187,14 @@ pricingOptions: [
     title: 'Coorg Backpacking Trip',
     location: 'Coorg · Madikeri · Mandalpatti · Mangalore',
     region: 'Domestic',
-    date: 'Oct 01–05, 2026',
+    date: 'Dec 03–07, 2026',
     dates: [
-      'Oct 01–05, 2026 (Long Weekend)',
-      'Oct 08–12, 2026',
-      'Oct 15–19, 2026 (Long Weekend)',
-      'Oct 22–26, 2026',
-      'Oct 29–Nov 02, 2026',
-      'Nov 05–09, 2026 (Long Weekend)',
-      'Nov 12–16, 2026',
-      'Nov 19–23, 2026',
-      'Nov 26–30, 2026',
       'Dec 03–07, 2026',
       'Dec 10–14, 2026',
       'Dec 17–21, 2026',
-      'Dec 25–29, 2026 (Christmas Special)'
+      'Dec 25–29, 2026 (Christmas Special)',
+      'Jan 14–18, 2027 (Long Weekend)',
+      'Jan 23–27, 2027 (Long Weekend)'
     ],
     duration: '4N/5D',
     price: '₹8,499',
@@ -5204,14 +5203,14 @@ pricingOptions: [
     tag: 'Scotland of India',
     seoDescription: "Escape to the Scotland of India on a 5-day Coorg backpacking trip from Mumbai with Travel Tribes. Lush coffee estates, Mandalpatti sunrise, waterfalls & bonfire.",
     seoKeywords: [
-          "Coorg backpacking trip",
-          "Coorg trip from Mumbai",
-          "Coorg group tour package",
-          "Mandalpatti sunrise jeep safari",
-          "Coorg coffee plantation tour",
-          "Abbey Falls Coorg",
-          "Coorg itinerary 5 days",
-          "Travel Tribes Coorg"
+      "Coorg backpacking trip",
+      "Coorg trip from Mumbai",
+      "Coorg group tour package",
+      "Mandalpatti sunrise jeep safari",
+      "Coorg coffee plantation tour",
+      "Abbey Falls Coorg",
+      "Coorg itinerary 5 days",
+      "Travel Tribes Coorg"
     ],
     description: 'Looking for a Coorg trip from Mumbai, a Coorg backpacking trip, or a fun Coorg group trip with strangers? Join Travel Tribes for an unforgettable journey to Coorg, the Scotland of India, and explore misty hills, lush coffee plantations, waterfalls, viewpoints, monasteries and scenic landscapes. This Coorg backpacking trip from Mumbai takes you through some of the best experiences in Coorg, including Abbey Falls, Mandalpatti Peak, Raja’s Seat, Chiklihole Dam, Namdroling Monastery (Golden Temple), Elephant Camp, Nisargadhama, Coffee Plantations, Madikeri Fort and Omkareshwar Temple. Travel by train from Mumbai to Mangalore, continue towards Coorg with your tribe, explore the beautiful Western Ghats and return with a camera full of memories and a bunch of new travel buddies. Come solo. Meet strangers. Explore Coorg. Find your tribe.',
     gallery: [
@@ -5378,7 +5377,7 @@ pricingOptions: [
       "Cancellation by Travel Tribes: If the trip is cancelled by the operator, the booking/advance amount will be fully refundable. Rescheduling or travel credit may also be offered. Eligible refunds will be processed within 4–7 business days.",
       "Booking Transfer: Bookings can be transferred to another person, subject to applicable terms and eligibility."
     ],
-        regularPackages: [
+    regularPackages: [
       { label: 'Ex-Mangalore', price: '₹8,499 / person' },
       { label: 'Non-AC Train', price: '₹9,499 / person' },
       { label: '3AC Train', price: '₹11,999 / person' }
@@ -5394,12 +5393,15 @@ pricingOptions: [
       { label: '3AC Train', price: '₹14,999 / person' }
     ],
     doubleSharingRate: 1500,
-pricingOptions: [
+    pricingOptions: [
       { label: 'Ex-Mangalore', price: '₹8,499 / person' },
       { label: 'Non-AC Train', price: '₹9,499 / person' },
       { label: '3AC Train', price: '₹11,999 / person' },
       { label: 'Double Sharing', price: '+₹1,500 / person' },
       { label: 'Long Weekend (LW)', price: '+₹1,000 / person', note: 'Applicable on LW batches' },
+      { label: 'Jan Long Weekend (Ex-Mangalore)', price: '₹9,999 / person', note: 'Jan 14–18 & Jan 23–27 (+₹500)' },
+      { label: 'Jan Long Weekend (Non-AC Train)', price: '₹10,999 / person', note: 'Jan 14–18 & Jan 23–27 (+₹500)' },
+      { label: 'Jan Long Weekend (3AC Train)', price: '₹13,499 / person', note: 'Jan 14–18 & Jan 23–27 (+₹500)' },
       { label: 'XMAS Batch (Ex-Mangalore)', price: '₹11,999 / person', note: 'Dec 25–29 departure' },
       { label: 'XMAS Batch (Non-AC Train)', price: '₹12,999 / person', note: 'Dec 25–29 departure' },
       { label: 'XMAS Batch (3AC Train)', price: '₹14,999 / person', note: 'Dec 25–29 departure' }
@@ -5450,22 +5452,22 @@ pricingOptions: [
     title: 'Udaipur Backpacking Trip from Mumbai',
     location: 'Udaipur · Rajasthan · Lake Pichola · City Palace · Sajjangarh · Bahubali Hills',
     region: 'Domestic',
-    date: 'Oct 01–05, 2026',
+    date: 'Dec 03–07, 2026',
     dates: [
-      'Oct 01–05, 2026 (Long Weekend)',
-      'Oct 08–12, 2026',
-      'Oct 15–19, 2026 (Long Weekend)',
-      'Oct 22–26, 2026',
-      'Oct 29–Nov 02, 2026',
-      'Nov 05–09, 2026 (Long Weekend)',
-      'Nov 12–16, 2026',
-      'Nov 19–23, 2026',
-      'Nov 26–30, 2026',
       'Dec 03–07, 2026',
       'Dec 10–14, 2026',
       'Dec 17–21, 2026',
+      'Dec 24–28, 2026 (Christmas Special)',
       'Dec 24–28, 2026 (Christmas Special - Sold Out)',
-      'Dec 29–Jan 02, 2027 (New Year Special)'
+      'Dec 29–Jan 02, 2027 (New Year Special)',
+      'Jan 14–18, 2027 (Long Weekend)',
+      'Jan 23–27, 2027 (Long Weekend)',
+      'Feb 11–15, 2027',
+      'Feb 18–22, 2027 (Long Weekend)',
+      'Feb 25–Mar 01, 2027',
+      'Mar 11–15, 2027 (Long Weekend)',
+      'Mar 18–22, 2027 (Long Weekend)',
+      'Mar 25–29, 2027 (Long Weekend)'
     ],
     duration: '4N/5D',
     price: '₹8,999',
@@ -5474,14 +5476,14 @@ pricingOptions: [
     tag: 'City of Lakes',
     seoDescription: "Explore Udaipur on a 5-day backpacking trip from Mumbai with Travel Tribes. City Palace, Lake Pichola sunset, Bahubali Hills sunrise, and vibrant Rajasthani markets.",
     seoKeywords: [
-          "Udaipur backpacking trip",
-          "Udaipur trip from Mumbai",
-          "Udaipur group tour package",
-          "Lake Pichola sunset boat ride",
-          "Bahubali Hills sunrise Udaipur",
-          "City Palace Udaipur tour",
-          "Udaipur itinerary 5 days",
-          "Travel Tribes Udaipur"
+      "Udaipur backpacking trip",
+      "Udaipur trip from Mumbai",
+      "Udaipur group tour package",
+      "Lake Pichola sunset boat ride",
+      "Bahubali Hills sunrise Udaipur",
+      "City Palace Udaipur tour",
+      "Udaipur itinerary 5 days",
+      "Travel Tribes Udaipur"
     ],
     description: 'Looking for a Udaipur trip from Mumbai, a Udaipur backpacking trip, or a fun Udaipur group trip with strangers? Join Travel Tribes for a 5-day backpacking adventure to the City of Lakes — Udaipur. Explore magnificent palaces, beautiful lakes, historic ghats, vibrant markets, cultural performances and some of the best viewpoints in the city. From the iconic City Palace and Lake Pichola to the sunset at Sajjangarh Monsoon Palace, the Bahubali Hills sunrise, Karni Mata cable car ride, Bagore Ki Haveli cultural show and local street-food trails — this Udaipur group trip is designed to experience the city beyond the usual tourist checklist. Travel from Mumbai to Udaipur by train, explore the city with your tribe and return home with new memories, countless photographs and new travel buddies. Come solo. Meet strangers. Explore Udaipur. Find your tribe.',
     gallery: [
@@ -5650,7 +5652,7 @@ pricingOptions: [
       "Cancellation less than 2 days before departure / No-show: 100% deduction (No refund for unused services).",
       "Cancellation by Travel Tribes: If the trip is cancelled by the operator, the booking/advance amount will be fully refundable within 4–7 business days. Rescheduling or travel credit may also be offered."
     ],
-        regularPackages: [
+    regularPackages: [
       { label: 'Ex-Udaipur', price: '₹8,999 / person' },
       { label: 'Non-AC Train', price: '₹9,999 / person' },
       { label: '3AC Train', price: '₹11,999 / person' }
@@ -5667,12 +5669,15 @@ pricingOptions: [
     ],
     doubleSharingRate: 1000,
     festiveDoubleSharingRate: 1500,
-pricingOptions: [
+    pricingOptions: [
       { label: 'Ex-Udaipur', price: '₹8,999 / person' },
       { label: 'Non-AC Train', price: '₹9,999 / person' },
       { label: '3AC Train', price: '₹11,999 / person' },
       { label: 'Double Sharing', price: '+₹1,000 / person' },
       { label: 'Long Weekend (LW)', price: '+₹1,000 / person', note: 'Applicable on LW batches' },
+      { label: 'Jan Long Weekend (Ex-Udaipur)', price: '₹10,499 / person', note: 'Jan 14–18 & Jan 23–27 (+₹500)' },
+      { label: 'Jan Long Weekend (Non-AC Train)', price: '₹11,499 / person', note: 'Jan 14–18 & Jan 23–27 (+₹500)' },
+      { label: 'Jan Long Weekend (3AC Train)', price: '₹13,499 / person', note: 'Jan 14–18 & Jan 23–27 (+₹500)' },
       { label: 'XMAS & NY (Ex-Udaipur)', price: '₹11,499 / person', note: 'Festive batch' },
       { label: 'XMAS & NY (Non-AC Sleeper)', price: '₹12,999 / person', note: 'Festive batch' },
       { label: 'XMAS & NY (3AC Train)', price: '₹14,999 / person', note: 'Festive batch' },
@@ -5742,13 +5747,13 @@ pricingOptions: [
     tag: 'Xmas & New Year Special',
     seoDescription: "Ring in the New Year in Udaipur with Travel Tribes! 5-day group trip from Mumbai featuring Lake Pichola celebrations, City Palace, Bahubali Hills sunrise & parties.",
     seoKeywords: [
-          "Udaipur New Year trip",
-          "Udaipur New Year party package",
-          "Udaipur New Year group tour",
-          "Udaipur trip from Mumbai New Year",
-          "Lake Pichola New Year fireworks",
-          "Udaipur Christmas Special",
-          "Travel Tribes Udaipur New Year"
+      "Udaipur New Year trip",
+      "Udaipur New Year party package",
+      "Udaipur New Year group tour",
+      "Udaipur trip from Mumbai New Year",
+      "Lake Pichola New Year fireworks",
+      "Udaipur Christmas Special",
+      "Travel Tribes Udaipur New Year"
     ],
     description: 'Celebrate Christmas & New Year in Udaipur with Travel Tribes, and experience the magic of Rajasthan’s City of Lakes with a fun-filled 5-day backpacking trip from Mumbai. Explore City Palace, Jag Mandir, Fateh Sagar Lake, Bagore Ki Haveli, Monsoon Palace and Udaipur’s vibrant local markets. Enjoy stunning sunsets, cultural experiences, Rajasthani street food and a special 31st Night New Year celebration near the ghats. Come solo, meet new people and make your festive season unforgettable with your travel tribe.',
     gallery: [
@@ -5906,7 +5911,7 @@ pricingOptions: [
       "Cancellation less than 2 days before departure / No-show: 100% deduction (No refund for unused services).",
       "Cancellation by Travel Tribes: If the trip is cancelled by the operator, the booking/advance amount will be fully refundable within 4–7 business days."
     ],
-        regularPackages: [
+    regularPackages: [
       { label: 'Ex-Udaipur', price: '₹11,499 / person' },
       { label: 'Non-AC Sleeper Train', price: '₹12,999 / person' },
       { label: '3AC Train', price: '₹14,999 / person' }
@@ -5917,7 +5922,7 @@ pricingOptions: [
       { label: '3AC Train', price: '₹14,999 / person' }
     ],
     doubleSharingRate: 1500,
-pricingOptions: [
+    pricingOptions: [
       { label: 'Ex-Udaipur (XMAS & NY)', price: '₹11,499 / person' },
       { label: 'Non-AC Sleeper (XMAS & NY)', price: '₹12,999 / person' },
       { label: '3AC Train (XMAS & NY)', price: '₹14,999 / person' },
@@ -5959,14 +5964,14 @@ pricingOptions: [
     tag: 'Himalayan Expedition',
     seoDescription: "Experience the ultimate 9-day Spiti Valley & Chandrataal trip from Delhi with Travel Tribes. Chitkul, Kaza, Key Monastery, Hikkim, and starlit Chandrataal camping.",
     seoKeywords: [
-          "Spiti Valley trip from Delhi",
-          "Chandrataal lake camping tour",
-          "Spiti Valley backpacking package",
-          "Kaza Langza Hikkim tour",
-          "Key Monastery Spiti",
-          "Chitkul to Spiti road trip",
-          "Spiti Valley 9 days itinerary",
-          "Travel Tribes Spiti"
+      "Spiti Valley trip from Delhi",
+      "Chandrataal lake camping tour",
+      "Spiti Valley backpacking package",
+      "Kaza Langza Hikkim tour",
+      "Key Monastery Spiti",
+      "Chitkul to Spiti road trip",
+      "Spiti Valley 9 days itinerary",
+      "Travel Tribes Spiti"
     ],
     description: 'Looking for a Spiti Valley trip from Delhi, a Spiti backpacking trip, or an unforgettable Spiti Valley group trip? Travel Tribes takes you on an epic Himalayan road trip through Shimla, Chitkul, Tabo, Dhankar, Kaza, Langza, Hikkim, Komic, Kibber, Chicham Bridge, Chandrataal and Manali. From the remote landscapes of Chitkul to the ancient Tabo Monastery, dramatic Dhankar Monastery, high-altitude villages of Langza, Hikkim and Komic, and the breathtaking Chandrataal Lake, this is a journey through some of the most incredible landscapes of Himachal Pradesh. Come solo. Meet strangers. Explore Spiti. Leave with a tribe.',
     gallery: [
@@ -6199,7 +6204,7 @@ pricingOptions: [
       "Cancellation less than 2 days before departure / No-show: 100% deduction (No refund for unused services).",
       "Cancellation by Travel Tribes: If the trip is cancelled by the operator, the booking/advance amount will be fully refundable within 4–7 business days. Rescheduling or travel credit may also be offered."
     ],
-        regularPackages: [
+    regularPackages: [
       { label: 'Triple Sharing', price: '₹18,999 / person' },
       { label: 'Double Sharing', price: '₹21,999 / person' }
     ],
@@ -6208,7 +6213,7 @@ pricingOptions: [
       { label: 'Double Sharing', price: '₹23,999 / person' }
     ],
     doubleSharingRate: 0,
-pricingOptions: [
+    pricingOptions: [
       { label: 'Triple Sharing (Delhi to Delhi)', price: '₹18,999 + 5% GST' },
       { label: 'Double Sharing (Delhi to Delhi)', price: '₹21,999 + 5% GST' }
     ],
@@ -6264,14 +6269,14 @@ pricingOptions: [
     tag: 'Winter Expedition',
     seoDescription: "Join the 9-day Spiti Valley Winter Expedition from Delhi with Travel Tribes. Explore white snow-covered Spiti, frozen waterfalls, ancient Key Monastery, and Kaza.",
     seoKeywords: [
-          "Spiti Valley winter expedition",
-          "Winter Spiti trip from Delhi",
-          "White Spiti tour package",
-          "frozen waterfall Spiti",
-          "Key Monastery in snow",
-          "Kaza winter trip",
-          "Spiti winter group tour",
-          "Travel Tribes Spiti Winter"
+      "Spiti Valley winter expedition",
+      "Winter Spiti trip from Delhi",
+      "White Spiti tour package",
+      "frozen waterfall Spiti",
+      "Key Monastery in snow",
+      "Kaza winter trip",
+      "Spiti winter group tour",
+      "Travel Tribes Spiti Winter"
     ],
     description: "Snow-covered mountains, frozen landscapes, remote Himalayan villages, ancient monasteries and some of the most dramatic roads in Himachal Pradesh — welcome to the Spiti Valley Winter Expedition. Travel from Delhi to Spiti Valley with Travel Tribes and explore the cold desert landscape of the Himalayas with a group of fellow travellers. From Chitkul, the last inhabited village before the Indo-China border, to the ancient Tabo Monastery, high-altitude villages of Hikkim, Komic and Langza, the iconic Key Monastery, Chicham Bridge, Kibber Village and the stunning landscapes of Kalpa, this is a true winter Himalayan adventure. This is more than a Spiti Valley trip from Delhi — it's an expedition through some of the most remote and beautiful corners of Himachal. Come solo. Meet strangers. Explore Spiti. Leave with a tribe.",
     gallery: [
@@ -6483,7 +6488,7 @@ pricingOptions: [
       "Cancellation less than 2 days before departure / No-show: 100% deduction (No refund for unused services).",
       "Cancellation by Travel Tribes: If the trip is cancelled by the operator, the booking/advance amount will be fully refundable within 4–7 business days. Rescheduling or travel credit may also be offered."
     ],
-        regularPackages: [
+    regularPackages: [
       { label: 'Triple Sharing', price: '₹18,999 / person' },
       { label: 'Double Sharing', price: '₹21,999 / person' }
     ],
@@ -6492,7 +6497,7 @@ pricingOptions: [
       { label: 'Double Sharing', price: '₹23,999 / person' }
     ],
     doubleSharingRate: 0,
-pricingOptions: [
+    pricingOptions: [
       { label: 'Triple Sharing', price: '₹18,999 / person' },
       { label: 'Double Sharing', price: '₹21,999 / person' },
       { label: 'XMAS & NY (Triple Sharing)', price: '₹20,999 / person', note: 'Festive batches' },
@@ -6515,14 +6520,14 @@ pricingOptions: [
     tag: 'Wildlife & Leopard Safari',
     seoDescription: "Experience Jawai leopard safaris on a 4-day wildlife trip from Mumbai with Travel Tribes. Two 4x4 Jeep safaris, granite hill tracking, Jawai Dam & crocodiles.",
     seoKeywords: [
-          "Jawai leopard safari package",
-          "Jawai trip from Mumbai",
-          "Jawai Bera leopard tour",
-          "Jawai Dam crocodile spotting",
-          "Rajasthan wildlife safari tour",
-          "Jawai 4x4 jeep safari",
-          "Jawai group trip",
-          "Travel Tribes Jawai"
+      "Jawai leopard safari package",
+      "Jawai trip from Mumbai",
+      "Jawai Bera leopard tour",
+      "Jawai Dam crocodile spotting",
+      "Rajasthan wildlife safari tour",
+      "Jawai 4x4 jeep safari",
+      "Jawai group trip",
+      "Travel Tribes Jawai"
     ],
     description: 'Experience Jawai, the Land of Leopards, with Travel Tribes on a 3N/4D experiential wildlife trip from Mumbai. Go beyond a regular weekend getaway with two Jeep safaris — a dramatic sunset leopard safari and an early-morning sunrise safari — while exploring the rugged Jawai landscape, Jawai Dam and its crocodile habitat. Add a wilderness stay, a Tribe Vibe evening with stories, music and new friends, and a scenic train journey from Mumbai to Mumbai. This Jawai leopard safari group trip is designed for travellers looking for wildlife, nature, adventure and meaningful travel experiences.',
     gallery: [
@@ -6635,7 +6640,7 @@ pricingOptions: [
       "Participants are expected to coordinate with the group and follow the trip schedule.",
       "Cancellation Policy: Initial booking amount is non-refundable. Cancellation 30+ days before departure: 50% trip cost charged as cancellation fee | 15–30 days before departure: 75% cancellation fee | 0–15 days before departure: 100% cancellation fee."
     ],
-        regularPackages: [
+    regularPackages: [
       { label: 'Ex-Mumbai (3AC Train + Safari Package)', price: '₹11,499 / person' }
     ],
     longWeekendPackages: [
@@ -6645,7 +6650,7 @@ pricingOptions: [
       { label: 'Ex-Mumbai (3AC Train + Safari Package)', price: '₹12,499 / person' }
     ],
     doubleSharingRate: 0,
-pricingOptions: [
+    pricingOptions: [
       { label: 'Ex-Mumbai (3AC Train + Safari Package)', price: '₹11,499 / person' },
       { label: 'Booking Advance', price: '₹4,000 / person' },
       { label: 'Long Weekend / Festive Batch Special', price: '₹12,499 / person', note: 'Applicable on Diwali, Xmas & New Year batches' }
@@ -6924,7 +6929,6 @@ const festiveDuplicateOverrides: {
   title: string
   dates: string[]
   price: string
-  tag?: string
   image?: string
   alt?: string
   seoDescription?: string
@@ -6932,190 +6936,189 @@ const festiveDuplicateOverrides: {
   regularPackages?: TripPricingOption[]
   pricingOptions?: TripPricingOption[]
 }[] = [
-  {
-    origId: 'meghalaya-backpacking',
-    id: 'meghalaya-backpacking-xmas-new-year',
-    slug: 'meghalaya-backpacking-xmas-new-year',
-    title: 'Meghalaya Backpacking — Xmas & New Year Special',
-    image: '/new-year-trip-images/11.png',
-    alt: 'Meghalaya Backpacking Xmas & New Year Special Hillside Lake Celebration',
-    seoDescription: 'Celebrate Christmas & New Year in Meghalaya with Travel Tribes! 6-day trip from Guwahati to Double Decker Living Root Bridge, crystal Dawki river & Shillong.',
-    seoKeywords: [
-      'Meghalaya New Year trip',
-      'Meghalaya Christmas group tour',
-      'Shillong New Year celebration',
-      'Dawki river New Year',
-      'Double Decker living root bridge',
-      'Northeast India New Year package',
-      'Travel Tribes Meghalaya New Year'
-    ],
-    dates: [
-      'Dec 24–30, 2026 (Christmas Special)',
-      'Dec 27–Jan 01, 2027 (New Year Special)'
-    ],
-    price: '₹22,999',
-    regularPackages: [
-      { label: 'Triple Sharing', price: '₹22,999 / person' },
-      { label: 'Double Sharing', price: '₹24,499 / person' }
-    ],
-    pricingOptions: [
-      { label: 'Triple Sharing (Festive Batch)', price: '₹22,999 / person' },
-      { label: 'Double Sharing (Festive Batch)', price: '₹24,499 / person' }
-    ]
-  },
-  {
-    origId: 'meghalaya-with-kaziranga',
-    id: 'meghalaya-with-kaziranga-xmas-new-year',
-    slug: 'meghalaya-with-kaziranga-xmas-new-year',
-    title: 'Meghalaya with Kaziranga — Xmas & New Year Special',
-    seoDescription: 'Celebrate New Year in Meghalaya & Kaziranga on a 7-day trip from Guwahati with Travel Tribes. Double Decker Root Bridge, Dawki boating & Kaziranga rhino safari.',
-    seoKeywords: [
-      'Meghalaya Kaziranga New Year tour',
-      'Kaziranga rhino safari New Year',
-      'Meghalaya Christmas package',
-      'Dawki Kaziranga group trip',
-      'Northeast New Year group tour',
-      'Travel Tribes Kaziranga New Year'
-    ],
-    dates: [
-      'Dec 24–31, 2026 (Christmas Special)',
-      'Dec 27–Jan 02, 2027 (New Year Special)'
-    ],
-    price: '₹26,499',
-    regularPackages: [
-      { label: 'Triple Sharing', price: '₹26,499 / person' },
-      { label: 'Double Sharing', price: '₹28,499 / person' }
-    ],
-    pricingOptions: [
-      { label: 'Triple Sharing (Festive Batch)', price: '₹26,499 / person' },
-      { label: 'Double Sharing (Festive Batch)', price: '₹28,499 / person' }
-    ]
-  },
-  {
-    origId: 'sri-lanka-island-escape',
-    id: 'sri-lanka-island-escape-xmas-new-year',
-    slug: 'sri-lanka-island-escape-xmas-new-year',
-    title: 'Sri Lanka — Xmas & New Year Special',
-    image: '/new-year-trip-images/2.png',
-    alt: 'Sri Lanka Xmas & New Year Special Mirissa Beach Fireworks Countdown',
-    seoDescription: 'Welcome the New Year in Sri Lanka on an 8-day island escape with Travel Tribes. Sigiriya Lion Rock, scenic Ella train, Nuwara Eliya hills & Mirissa beach countdown.',
-    seoKeywords: [
-      'Sri Lanka New Year trip',
-      'Sri Lanka New Year group tour',
-      'Mirissa beach New Year fireworks',
-      'Sri Lanka Christmas package',
-      'Sigiriya Lion Rock tour',
-      'Ella train New Year trip',
-      'Travel Tribes Sri Lanka New Year'
-    ],
-    dates: [
-      'Dec 19–26, 2026 (Christmas Special)',
-      'Dec 27–Jan 03, 2027 (New Year Special)'
-    ],
-    price: '₹54,999',
-    regularPackages: [
-      { label: 'Triple Sharing', price: '₹54,999 / person' }
-    ],
-    pricingOptions: [
-      { label: 'Triple Sharing (Festive Batch)', price: '₹54,999 / person' },
-      { label: 'Single Occupancy Upgrade', price: '+₹15,000 / person' }
-    ]
-  },
-  {
-    origId: 'bali-gili-islands',
-    id: 'bali-gili-islands-xmas-new-year',
-    slug: 'bali-gili-islands-xmas-new-year',
-    title: 'Bali with Gili — Xmas & New Year Special',
-    image: '/new-year-trip-images/8.png',
-    alt: 'Bali with Gili Xmas & New Year Special Beach Club Pool Party',
-    seoDescription: 'Celebrate New Year in Bali & Gili with Travel Tribes! 9-day island group trip with luxury beach club countdown, Nusa Penida cliffs & turtle snorkeling in Gili.',
-    seoKeywords: [
-      'Bali New Year trip',
-      'Bali New Year party package',
-      'Gili Trawangan New Year',
-      'Nusa Penida New Year group tour',
-      'Bali beach club New Year celebration',
-      'Bali Christmas group trip',
-      'Travel Tribes Bali New Year'
-    ],
-    dates: [
-      'Dec 19–27, 2026 (Christmas Special)',
-      'Dec 27–Jan 04, 2027 (New Year Special)'
-    ],
-    price: '₹59,000',
-    regularPackages: [
-      { label: 'Triple / Double Sharing', price: '₹59,000 / person' }
-    ],
-    pricingOptions: [
-      { label: 'Triple / Double Sharing (Festive Batch)', price: '₹59,000 / person' }
-    ]
-  },
-  {
-    origId: 'coorg-backpacking',
-    id: 'coorg-backpacking-xmas-new-year',
-    slug: 'coorg-backpacking-xmas-new-year',
-    title: 'Coorg Backpacking — Xmas Special',
-    tag: 'Xmas Special',
-    image: '/new-year-trip-images/6.png',
-    alt: 'Coorg Backpacking Xmas Special Coffee Estate Bonfire Evening',
-    seoDescription: 'Celebrate Christmas in Coorg with Travel Tribes! 5-day backpacking trip from Mumbai with coffee estate bonfire, Mandalpatti sunrise & Abbey Falls.',
-    seoKeywords: [
-      'Coorg New Year trip',
-      'Coorg Christmas backpacking trip',
-      'Coorg New Year group tour from Mumbai',
-      'Mandalpatti sunrise New Year',
-      'Coorg coffee estate bonfire',
-      'Travel Tribes Coorg New Year'
-    ],
-    dates: [
-      'Dec 25–29, 2026 (Christmas Special)'
-    ],
-    price: '₹11,999',
-    regularPackages: [
-      { label: 'Ex-Mangalore', price: '₹11,999 / person' },
-      { label: 'Non-AC Train', price: '₹12,999 / person' },
-      { label: '3AC Train', price: '₹14,999 / person' }
-    ],
-    pricingOptions: [
-      { label: 'Ex-Mangalore (Christmas Special)', price: '₹11,999 / person' },
-      { label: 'Non-AC Train (Christmas Special)', price: '₹12,999 / person' },
-      { label: '3AC Train (Christmas Special)', price: '₹14,999 / person' },
-      { label: 'Double Sharing', price: '+₹1,500 / person' }
-    ]
-  },
-  {
-    origId: 'spiti-winter-expedition',
-    id: 'spiti-winter-expedition-xmas-new-year',
-    slug: 'spiti-winter-expedition-xmas-new-year',
-    title: 'Spiti Valley Winter Expedition — Xmas & New Year Special',
-    image: '/new-year-trip-images/4.png',
-    alt: 'Spiti Valley Winter Expedition New Year Bonfire & Langza Buddha Statue',
-    seoDescription: 'Celebrate New Year amidst snow-covered mountains on the Spiti Winter Expedition from Delhi. Key Monastery in snow, frozen waterfalls, bonfire & stargazing in Kaza.',
-    seoKeywords: [
-      'Spiti Valley New Year trip',
-      'Winter Spiti New Year expedition',
-      'Spiti New Year celebration in snow',
-      'Key Monastery winter tour',
-      'White Spiti New Year package from Delhi',
-      'Travel Tribes Spiti New Year'
-    ],
-    dates: [
-      'Dec 19–27, 2026 (Christmas Special)',
-      'Dec 25–Jan 02, 2027 (New Year Special)',
-      'Dec 26–Jan 03, 2027 (New Year Special)',
-      'Dec 27–Jan 04, 2027 (New Year Special)'
-    ],
-    price: '₹20,999',
-    regularPackages: [
-      { label: 'Triple Sharing', price: '₹20,999 / person' },
-      { label: 'Double Sharing', price: '₹23,999 / person' }
-    ],
-    pricingOptions: [
-      { label: 'Triple Sharing (Festive Batch)', price: '₹20,999 / person' },
-      { label: 'Double Sharing (Festive Batch)', price: '₹23,999 / person' }
-    ]
-  }
-]
+    {
+      origId: 'meghalaya-backpacking',
+      id: 'meghalaya-backpacking-xmas-new-year',
+      slug: 'meghalaya-backpacking-xmas-new-year',
+      title: 'Meghalaya Backpacking — Xmas & New Year Special',
+      image: '/new-year-trip-images/11.png',
+      alt: 'Meghalaya Backpacking Xmas & New Year Special Hillside Lake Celebration',
+      seoDescription: 'Celebrate Christmas & New Year in Meghalaya with Travel Tribes! 6-day trip from Guwahati to Double Decker Living Root Bridge, crystal Dawki river & Shillong.',
+      seoKeywords: [
+        'Meghalaya New Year trip',
+        'Meghalaya Christmas group tour',
+        'Shillong New Year celebration',
+        'Dawki river New Year',
+        'Double Decker living root bridge',
+        'Northeast India New Year package',
+        'Travel Tribes Meghalaya New Year'
+      ],
+      dates: [
+        'Dec 24–30, 2026 (Christmas Special)',
+        'Dec 27–Jan 01, 2027 (New Year Special)'
+      ],
+      price: '₹22,999',
+      regularPackages: [
+        { label: 'Triple Sharing', price: '₹22,999 / person' },
+        { label: 'Double Sharing', price: '₹24,499 / person' }
+      ],
+      pricingOptions: [
+        { label: 'Triple Sharing (Festive Batch)', price: '₹22,999 / person' },
+        { label: 'Double Sharing (Festive Batch)', price: '₹24,499 / person' }
+      ]
+    },
+    {
+      origId: 'meghalaya-with-kaziranga',
+      id: 'meghalaya-with-kaziranga-xmas-new-year',
+      slug: 'meghalaya-with-kaziranga-xmas-new-year',
+      title: 'Meghalaya with Kaziranga — Xmas & New Year Special',
+      seoDescription: 'Celebrate New Year in Meghalaya & Kaziranga on a 7-day trip from Guwahati with Travel Tribes. Double Decker Root Bridge, Dawki boating & Kaziranga rhino safari.',
+      seoKeywords: [
+        'Meghalaya Kaziranga New Year tour',
+        'Kaziranga rhino safari New Year',
+        'Meghalaya Christmas package',
+        'Dawki Kaziranga group trip',
+        'Northeast New Year group tour',
+        'Travel Tribes Kaziranga New Year'
+      ],
+      dates: [
+        'Dec 24–31, 2026 (Christmas Special)',
+        'Dec 27–Jan 02, 2027 (New Year Special)'
+      ],
+      price: '₹26,499',
+      regularPackages: [
+        { label: 'Triple Sharing', price: '₹26,499 / person' },
+        { label: 'Double Sharing', price: '₹28,499 / person' }
+      ],
+      pricingOptions: [
+        { label: 'Triple Sharing (Festive Batch)', price: '₹26,499 / person' },
+        { label: 'Double Sharing (Festive Batch)', price: '₹28,499 / person' }
+      ]
+    },
+    {
+      origId: 'sri-lanka-island-escape',
+      id: 'sri-lanka-island-escape-xmas-new-year',
+      slug: 'sri-lanka-island-escape-xmas-new-year',
+      title: 'Sri Lanka — Xmas & New Year Special',
+      image: '/new-year-trip-images/2.png',
+      alt: 'Sri Lanka Xmas & New Year Special Mirissa Beach Fireworks Countdown',
+      seoDescription: 'Welcome the New Year in Sri Lanka on an 8-day island escape with Travel Tribes. Sigiriya Lion Rock, scenic Ella train, Nuwara Eliya hills & Mirissa beach countdown.',
+      seoKeywords: [
+        'Sri Lanka New Year trip',
+        'Sri Lanka New Year group tour',
+        'Mirissa beach New Year fireworks',
+        'Sri Lanka Christmas package',
+        'Sigiriya Lion Rock tour',
+        'Ella train New Year trip',
+        'Travel Tribes Sri Lanka New Year'
+      ],
+      dates: [
+        'Dec 19–26, 2026 (Christmas Special)',
+        'Dec 27–Jan 03, 2027 (New Year Special)'
+      ],
+      price: '₹54,999',
+      regularPackages: [
+        { label: 'Triple Sharing', price: '₹54,999 / person' }
+      ],
+      pricingOptions: [
+        { label: 'Triple Sharing (Festive Batch)', price: '₹54,999 / person' },
+        { label: 'Single Occupancy Upgrade', price: '+₹15,000 / person' }
+      ]
+    },
+    {
+      origId: 'bali-gili-islands',
+      id: 'bali-gili-islands-xmas-new-year',
+      slug: 'bali-gili-islands-xmas-new-year',
+      title: 'Bali with Gili — Xmas & New Year Special',
+      image: '/new-year-trip-images/8.png',
+      alt: 'Bali with Gili Xmas & New Year Special Beach Club Pool Party',
+      seoDescription: 'Celebrate New Year in Bali & Gili with Travel Tribes! 9-day island group trip with luxury beach club countdown, Nusa Penida cliffs & turtle snorkeling in Gili.',
+      seoKeywords: [
+        'Bali New Year trip',
+        'Bali New Year party package',
+        'Gili Trawangan New Year',
+        'Nusa Penida New Year group tour',
+        'Bali beach club New Year celebration',
+        'Bali Christmas group trip',
+        'Travel Tribes Bali New Year'
+      ],
+      dates: [
+        'Dec 19–27, 2026 (Christmas Special)',
+        'Dec 27–Jan 04, 2027 (New Year Special)'
+      ],
+      price: '₹59,000',
+      regularPackages: [
+        { label: 'Triple / Double Sharing', price: '₹59,000 / person' }
+      ],
+      pricingOptions: [
+        { label: 'Triple / Double Sharing (Festive Batch)', price: '₹59,000 / person' }
+      ]
+    },
+    {
+      origId: 'coorg-backpacking',
+      id: 'coorg-backpacking-xmas-new-year',
+      slug: 'coorg-backpacking-xmas-new-year',
+      title: 'Coorg Backpacking — Xmas & New Year Special',
+      image: '/new-year-trip-images/6.png',
+      alt: 'Coorg Backpacking Xmas & New Year Special Coffee Estate Bonfire Evening',
+      seoDescription: 'Celebrate Christmas & New Year in Coorg with Travel Tribes! 5-day backpacking trip from Mumbai with coffee estate bonfire, Mandalpatti sunrise & Abbey Falls.',
+      seoKeywords: [
+        'Coorg New Year trip',
+        'Coorg Christmas backpacking trip',
+        'Coorg New Year group tour from Mumbai',
+        'Mandalpatti sunrise New Year',
+        'Coorg coffee estate bonfire',
+        'Travel Tribes Coorg New Year'
+      ],
+      dates: [
+        'Dec 25–29, 2026 (Christmas Special)'
+      ],
+      price: '₹11,999',
+      regularPackages: [
+        { label: 'Ex-Mangalore', price: '₹11,999 / person' },
+        { label: 'Non-AC Train', price: '₹12,999 / person' },
+        { label: '3AC Train', price: '₹14,999 / person' }
+      ],
+      pricingOptions: [
+        { label: 'Ex-Mangalore (Christmas Special)', price: '₹11,999 / person' },
+        { label: 'Non-AC Train (Christmas Special)', price: '₹12,999 / person' },
+        { label: '3AC Train (Christmas Special)', price: '₹14,999 / person' },
+        { label: 'Double Sharing', price: '+₹1,500 / person' }
+      ]
+    },
+    {
+      origId: 'spiti-winter-expedition',
+      id: 'spiti-winter-expedition-xmas-new-year',
+      slug: 'spiti-winter-expedition-xmas-new-year',
+      title: 'Spiti Valley Winter Expedition — Xmas & New Year Special',
+      image: '/new-year-trip-images/4.png',
+      alt: 'Spiti Valley Winter Expedition New Year Bonfire & Langza Buddha Statue',
+      seoDescription: 'Celebrate New Year amidst snow-covered mountains on the Spiti Winter Expedition from Delhi. Key Monastery in snow, frozen waterfalls, bonfire & stargazing in Kaza.',
+      seoKeywords: [
+        'Spiti Valley New Year trip',
+        'Winter Spiti New Year expedition',
+        'Spiti New Year celebration in snow',
+        'Key Monastery winter tour',
+        'White Spiti New Year package from Delhi',
+        'Travel Tribes Spiti New Year'
+      ],
+      dates: [
+        'Dec 19–27, 2026 (Christmas Special)',
+        'Dec 25–Jan 02, 2027 (New Year Special)',
+        'Dec 26–Jan 03, 2027 (New Year Special)',
+        'Dec 27–Jan 04, 2027 (New Year Special)'
+      ],
+      price: '₹20,999',
+      regularPackages: [
+        { label: 'Triple Sharing', price: '₹20,999 / person' },
+        { label: 'Double Sharing', price: '₹23,999 / person' }
+      ],
+      pricingOptions: [
+        { label: 'Triple Sharing (Festive Batch)', price: '₹20,999 / person' },
+        { label: 'Double Sharing (Festive Batch)', price: '₹23,999 / person' }
+      ]
+    }
+  ]
 
 const duplicateTrips: Trip[] = festiveDuplicateOverrides.map((override) => {
   const orig = baseTrips.find((t) => t.id === override.origId)
@@ -7128,7 +7131,7 @@ const duplicateTrips: Trip[] = festiveDuplicateOverrides.map((override) => {
     date: override.dates[0],
     dates: override.dates,
     price: override.price,
-    tag: override.tag || 'Xmas & New Year Special',
+    tag: 'Xmas & New Year Special',
     ...(override.image ? { image: override.image } : {}),
     ...(override.alt ? { alt: override.alt } : {}),
     ...(override.seoDescription ? { seoDescription: override.seoDescription } : {}),

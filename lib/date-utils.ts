@@ -263,6 +263,17 @@ export function isTripUpcoming(
 }
 
 /**
+ * Checks if a date string is a January departure batch (excluding cross-month New Year like Dec 28/29 - Jan 02)
+ */
+export function isJanuaryBatch(dateStr?: string): boolean {
+  if (!dateStr || typeof dateStr !== 'string') return false
+  const lower = dateStr.toLowerCase()
+  // Exclude cross-month New Year departures departing in December
+  if (lower.includes('dec') && lower.includes('jan')) return false
+  return lower.includes('jan') || lower.includes('january')
+}
+
+/**
  * Checks if a date string is a Long Weekend batch (LW).
  */
 export function isLongWeekendDate(dateStr?: string): boolean {
