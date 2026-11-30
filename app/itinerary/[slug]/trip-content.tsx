@@ -13,7 +13,6 @@ import { TripCard } from '@/components/trip-card'
 import { ReviewCard } from '@/components/trip-components'
 import { generateItineraryPDF } from '@/lib/generate-itinerary-pdf'
 import { PicturePerfectGallery } from '@/components/picture-perfect-gallery'
-import { getThriviaEventId } from '@/lib/thrivia-events'
 
 import { resolveTripDynamicPackages, parseNumericPrice } from '@/lib/pricing-calculator'
 
@@ -45,7 +44,6 @@ export function TripContent({ trip }: { trip: Trip }) {
   const [pdfError, setPdfError] = useState<string | null>(null)
 
   const primaryDate = useMemo(() => getTripPrimaryDate(trip), [trip])
-  const thriviaEventId = useMemo(() => getThriviaEventId(trip.slug), [trip.slug])
   
   // Only upcoming active dates strictly on or after current date (past dates automatically hidden!)
   const availableDates = useMemo(() => {
@@ -1280,16 +1278,6 @@ export function TripContent({ trip }: { trip: Trip }) {
                     className="w-full inline-flex items-center justify-center gap-2 py-3 lg:py-3.5 rounded-full font-bold text-[13px] lg:text-sm text-white bg-rose-600 hover:bg-rose-700 shadow-md transition-colors select-none cursor-pointer text-center"
                   >
                     Batch Sold Out • Inquire on WhatsApp
-                  </a>
-                ) : thriviaEventId ? (
-                  <a
-                    href={`https://www.thrivia.io/e/${thriviaEventId}`}
-                    data-thrivia-action="checkout"
-                    data-thrivia-event-id={thriviaEventId}
-                    suppressHydrationWarning
-                    className="glow-btn w-full inline-flex items-center justify-center gap-2 py-3 lg:py-3.5 rounded-full font-bold text-[13px] lg:text-sm text-white select-none cursor-pointer"
-                  >
-                    Book Now <ArrowRight size={16} className="hidden lg:block" />
                   </a>
                 ) : (
                   <Link
