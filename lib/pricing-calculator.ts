@@ -1,5 +1,5 @@
 import { trips, type Trip, type TripPricingOption, isWeekendTrip } from '@/lib/travel-data'
-import { isLongWeekendDate, isFestiveDate, isJanuaryBatch } from '@/lib/date-utils'
+import { isLongWeekendDate, isFestiveDate, isJan2027OrLaterBatch } from '@/lib/date-utils'
 
 export interface PricingBreakdown {
   tripSlug: string
@@ -107,6 +107,17 @@ export function sanitizeGuests(guestsInput: unknown): number {
  * Resolves dynamic packages and pricing for a specific trip and date directly from travel-data.ts.
  * All pricing options, long weekend rates, festive rates, and double sharing add-ons reside in travel-data.ts.
  */
+function applyPackageMarkup(packages: TripPricingOption[], markup: number): TripPricingOption[] {
+  return packages.map((p) => {
+    const num = parseNumericPrice(p.price)
+    const updated = num + markup
+    return {
+      ...p,
+      price: `₹${updated.toLocaleString('en-IN')} / person`,
+    }
+  })
+}
+
 export function resolveTripDynamicPackages(trip: Trip, selectedDate?: string): {
   packages: TripPricingOption[]
   doubleSharingRate: number
@@ -115,10 +126,10 @@ export function resolveTripDynamicPackages(trip: Trip, selectedDate?: string): {
 } {
   const isLW = isLongWeekendDate(selectedDate)
   const isFestive = isFestiveDate(selectedDate)
-  const isJan = isJanuaryBatch(selectedDate)
+  const isJanOrLater = isJan2027OrLaterBatch(selectedDate)
   const tripKey = (trip.slug || trip.id || '').toLowerCase()
-  const isTargetJanuaryTrip =
-    isJan &&
+  const isTarget2027Trip =
+    isJanOrLater &&
     (tripKey.includes('udaipur') || tripKey.includes('gokarna') || tripKey.includes('coorg'))
 
   // 1. Festive Batch Resolution (Christmas & New Year)
@@ -144,17 +155,12 @@ export function resolveTripDynamicPackages(trip: Trip, selectedDate?: string): {
     const doubleRate = typeof trip.doubleSharingRate === 'number' ? trip.doubleSharingRate : 0
     const hasDoubleInPackages = trip.longWeekendPackages.some((p) => p.label.toLowerCase().includes('double'))
 
-    let pkgs = trip.longWeekendPackages
-    if (isTargetJanuaryTrip) {
-      pkgs = pkgs.map((p) => {
-        const num = parseNumericPrice(p.price)
-        const updated = num + 500
-        return {
-          ...p,
-          price: `₹${updated.toLocaleString('en-IN')} / person`,
-        }
-      })
-    }
+    // For Jan 2027+ batches of Udaipur/Gokarna/Coorg: (normal + 500) + 1000
+    const pkgs = isTarget2027Trip
+      ? trip.regularPackages && trip.regularPackages.length > 0
+        ? applyPackageMarkup(trip.regularPackages, 1500)
+        : applyPackageMarkup(trip.longWeekendPackages, 500)
+      : trip.longWeekendPackages
 
     return {
       packages: pkgs,
@@ -169,17 +175,7 @@ export function resolveTripDynamicPackages(trip: Trip, selectedDate?: string): {
     const doubleRate = typeof trip.doubleSharingRate === 'number' ? trip.doubleSharingRate : 0
     const hasDoubleInPackages = trip.regularPackages.some((p) => p.label.toLowerCase().includes('double'))
 
-    let pkgs = trip.regularPackages
-    if (isTargetJanuaryTrip) {
-      pkgs = pkgs.map((p) => {
-        const num = parseNumericPrice(p.price)
-        const updated = num + 500
-        return {
-          ...p,
-          price: `₹${updated.toLocaleString('en-IN')} / person`,
-        }
-      })
-    }
+    const pkgs = isTarget2027Trip ? applyPackageMarkup(trip.regularPackages, 500) : trip.regularPackages
 
     return {
       packages: pkgs,
@@ -233,15 +229,8 @@ export function resolveTripDynamicPackages(trip: Trip, selectedDate?: string): {
     }
   }
 
-  if (isTargetJanuaryTrip) {
-    fallbackList = fallbackList.map((p) => {
-      const num = parseNumericPrice(p.price)
-      const updated = num + 500
-      return {
-        ...p,
-        price: `₹${updated.toLocaleString('en-IN')} / person`,
-      }
-    })
+  if (isTarget2027Trip) {
+    fallbackList = applyPackageMarkup(fallbackList, isLW ? 1500 : 500)
   }
 
   const hasDoubleInPackages = fallbackList.some((p) => p.label.toLowerCase().includes('double'))

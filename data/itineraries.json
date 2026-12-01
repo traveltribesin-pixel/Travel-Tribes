@@ -6503,7 +6503,18 @@
         "Dec 17–21, 2026",
         "Dec 25–29, 2026 (Christmas Special)",
         "Jan 14–18, 2027 (Long Weekend)",
-        "Jan 23–27, 2027 (Long Weekend)"
+        "Jan 22–26, 2027 (Long Weekend)",
+        "Feb 11–15, 2027",
+        "Feb 18–22, 2027 (Long Weekend)",
+        "Feb 25–Mar 01, 2027",
+        "Mar 10–14, 2027 (Long Weekend)",
+        "Mar 18–22, 2027 (Long Weekend)",
+        "Mar 25–29, 2027 (Long Weekend)",
+        "Apr 07–11, 2027 (Long Weekend)",
+        "Apr 14–18, 2027 (Long Weekend)",
+        "Apr 29–May 02, 2027",
+        "May 13–17, 2027 (Long Weekend)",
+        "May 27–Jun 01, 2027"
       ],
       "duration": "4N/5D",
       "price": "₹8,499",
@@ -6784,17 +6795,17 @@
         {
           "label": "Jan Long Weekend (Ex-Mangalore)",
           "price": "₹9,999 / person",
-          "note": "Jan 14–18 & Jan 23–27 (+₹500)"
+          "note": "Jan 14–18 & Jan 22–26 (+₹500)"
         },
         {
           "label": "Jan Long Weekend (Non-AC Train)",
           "price": "₹10,999 / person",
-          "note": "Jan 14–18 & Jan 23–27 (+₹500)"
+          "note": "Jan 14–18 & Jan 22–26 (+₹500)"
         },
         {
           "label": "Jan Long Weekend (3AC Train)",
           "price": "₹13,499 / person",
-          "note": "Jan 14–18 & Jan 23–27 (+₹500)"
+          "note": "Jan 14–18 & Jan 22–26 (+₹500)"
         },
         {
           "label": "XMAS Batch (Ex-Mangalore)",
@@ -6867,7 +6878,7 @@
       },
       "thriviaEventId": "6ad31a30a4173ffeb139579d",
       "createdAt": "2026-11-23T09:28:43.047Z",
-      "updatedAt": "2026-11-28T16:00:33.293Z",
+      "updatedAt": "2026-12-01T13:19:02.186Z",
       "isCustomOrAdminCreated": false
     },
     {
@@ -10380,5 +10391,5 @@
       "isCustomOrAdminCreated": false
     }
   ],
-  "updatedAt": "2026-11-23T21:48:23.642Z"
+  "updatedAt": "2026-12-01T13:19:02.214Z"
 }

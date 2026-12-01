@@ -44,7 +44,7 @@ export function TripContent({ trip }: { trip: Trip }) {
   const [pdfError, setPdfError] = useState<string | null>(null)
 
   const primaryDate = useMemo(() => getTripPrimaryDate(trip), [trip])
-  
+
   // Only upcoming active dates strictly on or after current date (past dates automatically hidden!)
   const availableDates = useMemo(() => {
     if (trip.dates && trip.dates.length > 0) {
@@ -553,17 +553,15 @@ export function TripContent({ trip }: { trip: Trip }) {
                     setIsHeaderDateDropdownOpen((prev) => !prev)
                   }
                 }}
-                className={`w-full flex items-center justify-between sm:justify-start gap-1.5 bg-white border px-3 py-2 rounded-xl shadow-xs text-[11.5px] sm:text-xs transition-all duration-200 group text-left ${
-                  availableDates.length > 1
+                className={`w-full flex items-center justify-between sm:justify-start gap-1.5 bg-white border px-3 py-2 rounded-xl shadow-xs text-[11.5px] sm:text-xs transition-all duration-200 group text-left ${availableDates.length > 1
                     ? 'cursor-pointer hover:border-[var(--sky)] hover:shadow-sm'
                     : 'cursor-default'
-                } ${
-                  isHeaderDateDropdownOpen
+                  } ${isHeaderDateDropdownOpen
                     ? 'border-[var(--sky)] ring-3 ring-[var(--sky)]/15 text-[var(--navy)] font-bold'
                     : selectedDate === 'No Upcoming Trips'
                       ? 'border-amber-200 text-amber-600 font-bold'
                       : 'border-slate-200/90 text-slate-700 font-semibold'
-                }`}
+                  }`}
                 title={availableDates.length > 1 ? `Click to choose from ${availableDates.length} available departure dates` : selectedDate}
                 aria-expanded={isHeaderDateDropdownOpen}
               >
@@ -588,9 +586,8 @@ export function TripContent({ trip }: { trip: Trip }) {
                     </span>
                     <ChevronDown
                       size={13}
-                      className={`text-slate-400 group-hover:text-[var(--sky)] transition-transform duration-200 ${
-                        isHeaderDateDropdownOpen ? 'rotate-180 text-[var(--sky)]' : ''
-                      }`}
+                      className={`text-slate-400 group-hover:text-[var(--sky)] transition-transform duration-200 ${isHeaderDateDropdownOpen ? 'rotate-180 text-[var(--sky)]' : ''
+                        }`}
                     />
                   </div>
                 )}
@@ -651,40 +648,36 @@ export function TripContent({ trip }: { trip: Trip }) {
                               setSelectedDate(d)
                               setIsHeaderDateDropdownOpen(false)
                             }}
-                            className={`w-full text-left px-3.5 sm:px-4 py-3 flex items-center justify-between gap-3 transition-colors cursor-pointer ${
-                              isSelected
+                            className={`w-full text-left px-3.5 sm:px-4 py-3 flex items-center justify-between gap-3 transition-colors cursor-pointer ${isSelected
                                 ? 'bg-[var(--sky-pale)]/50 border-l-4 border-l-[var(--sky)]'
                                 : 'hover:bg-slate-50 border-l-4 border-l-transparent'
-                            }`}
+                              }`}
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
                               <div
-                                className={`w-2 h-2 rounded-full shrink-0 ${
-                                  isSelected ? (isSoldOut ? 'bg-rose-500 ring-4 ring-rose-100' : 'bg-[var(--sky)] ring-4 ring-sky-100') : 'bg-slate-300'
-                                }`}
+                                className={`w-2 h-2 rounded-full shrink-0 ${isSelected ? (isSoldOut ? 'bg-rose-500 ring-4 ring-rose-100' : 'bg-[var(--sky)] ring-4 ring-sky-100') : 'bg-slate-300'
+                                  }`}
                               />
                               <div className="min-w-0">
                                 <div className="flex items-center gap-1.5 flex-wrap">
                                   <span
-                                    className={`text-xs ${
-                                      isSelected
+                                    className={`text-xs ${isSelected
                                         ? 'font-black text-[var(--navy)]'
                                         : 'font-bold text-slate-800'
-                                    }`}
+                                      }`}
                                   >
                                     {cleanDate}
                                   </span>
                                   {noteText && (
                                     <span
-                                      className={`text-[9.5px] font-bold px-1.5 py-0.2 rounded-md ${
-                                        isSoldOut
+                                      className={`text-[9.5px] font-bold px-1.5 py-0.2 rounded-md ${isSoldOut
                                           ? 'bg-rose-100 text-rose-700 border border-rose-200 font-extrabold'
                                           : isFestive
-                                          ? 'bg-amber-100 text-amber-800 border border-amber-200'
-                                          : isLW
-                                            ? 'bg-sky-100 text-sky-800 border border-sky-200'
-                                            : 'bg-slate-100 text-slate-600'
-                                      }`}
+                                            ? 'bg-amber-100 text-amber-800 border border-amber-200'
+                                            : isLW
+                                              ? 'bg-sky-100 text-sky-800 border border-sky-200'
+                                              : 'bg-slate-100 text-slate-600'
+                                        }`}
                                     >
                                       {noteText}
                                     </span>
@@ -914,11 +907,10 @@ export function TripContent({ trip }: { trip: Trip }) {
                     <div
                       key={idx}
                       onClick={() => setSelectedPackageIndex(idx)}
-                      className={`relative bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 transition-all duration-200 cursor-pointer ${
-                        isSelected
+                      className={`relative bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 transition-all duration-200 cursor-pointer ${isSelected
                           ? 'border-2 border-[var(--sky)] shadow-[0_8px_25px_rgba(67,169,209,0.18)] bg-sky-50/10 ring-2 ring-[var(--sky)]/15'
                           : 'border border-slate-200 hover:border-slate-300 hover:shadow-md'
-                      }`}
+                        }`}
                     >
                       {/* Top: Package Title & Discount Badge */}
                       <div className="flex items-start justify-between gap-3 mb-4">
@@ -969,9 +961,8 @@ export function TripContent({ trip }: { trip: Trip }) {
                           {isSelected ? '✓ Selected Sharing Option' : 'Tap to select this option'}
                         </span>
                         <div
-                          className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
-                            isSelected ? 'border-[var(--sky)] bg-[var(--sky)]' : 'border-slate-300'
-                          }`}
+                          className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${isSelected ? 'border-[var(--sky)] bg-[var(--sky)]' : 'border-slate-300'
+                            }`}
                         >
                           {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
                         </div>
@@ -1000,9 +991,8 @@ export function TripContent({ trip }: { trip: Trip }) {
                         setIsMobileDateDropdownOpen((prev) => !prev)
                       }
                     }}
-                    className={`w-full bg-white border border-slate-300 hover:border-[var(--sky)] rounded-xl sm:rounded-2xl p-4 sm:p-5 flex items-center justify-between transition-all duration-200 shadow-xs cursor-pointer group text-left ${
-                      isMobileDateDropdownOpen ? 'border-[var(--sky)] ring-3 ring-[var(--sky)]/15' : ''
-                    }`}
+                    className={`w-full bg-white border border-slate-300 hover:border-[var(--sky)] rounded-xl sm:rounded-2xl p-4 sm:p-5 flex items-center justify-between transition-all duration-200 shadow-xs cursor-pointer group text-left ${isMobileDateDropdownOpen ? 'border-[var(--sky)] ring-3 ring-[var(--sky)]/15' : ''
+                      }`}
                     aria-expanded={isMobileDateDropdownOpen}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -1027,9 +1017,8 @@ export function TripContent({ trip }: { trip: Trip }) {
                       )}
                       <ChevronDown
                         size={20}
-                        className={`text-slate-400 group-hover:text-[var(--sky)] transition-transform duration-200 ${
-                          isMobileDateDropdownOpen ? 'rotate-180 text-[var(--sky)]' : ''
-                        }`}
+                        className={`text-slate-400 group-hover:text-[var(--sky)] transition-transform duration-200 ${isMobileDateDropdownOpen ? 'rotate-180 text-[var(--sky)]' : ''
+                          }`}
                       />
                     </div>
                   </button>
@@ -1056,17 +1045,15 @@ export function TripContent({ trip }: { trip: Trip }) {
                                 setSelectedDate(d)
                                 setIsMobileDateDropdownOpen(false)
                               }}
-                              className={`w-full text-left px-4 sm:px-5 py-3.5 flex items-center justify-between transition-colors cursor-pointer ${
-                                isSelected
+                              className={`w-full text-left px-4 sm:px-5 py-3.5 flex items-center justify-between transition-colors cursor-pointer ${isSelected
                                   ? 'bg-[var(--sky-pale)]/60 text-[var(--navy)] font-bold'
                                   : 'hover:bg-slate-50 text-slate-700'
-                              }`}
+                                }`}
                             >
                               <div className="flex items-center gap-2.5 min-w-0">
                                 <div
-                                  className={`w-2 h-2 rounded-full shrink-0 ${
-                                    isSelected ? 'bg-[var(--sky)] ring-4 ring-sky-100' : 'bg-slate-300'
-                                  }`}
+                                  className={`w-2 h-2 rounded-full shrink-0 ${isSelected ? 'bg-[var(--sky)] ring-4 ring-sky-100' : 'bg-slate-300'
+                                    }`}
                                 />
                                 <span className="text-xs sm:text-sm font-semibold truncate">{d}</span>
                                 {isFestive && (
@@ -1212,9 +1199,8 @@ export function TripContent({ trip }: { trip: Trip }) {
                         setIsDateDropdownOpen(!isDateDropdownOpen)
                       }
                     }}
-                    className={`border border-[var(--border)] rounded-xl p-3.5 flex justify-between items-center transition-colors group ${
-                      selectedDate === 'No Upcoming Trips' ? 'bg-slate-50/80 cursor-default' : 'cursor-pointer hover:border-[var(--sky)]'
-                    }`}
+                    className={`border border-[var(--border)] rounded-xl p-3.5 flex justify-between items-center transition-colors group ${selectedDate === 'No Upcoming Trips' ? 'bg-slate-50/80 cursor-default' : 'cursor-pointer hover:border-[var(--sky)]'
+                      }`}
                   >
                     <div>
                       <div className="text-[10px] font-bold text-slate-400 uppercase mb-0.5">Select Date</div>

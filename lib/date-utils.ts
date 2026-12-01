@@ -274,6 +274,18 @@ export function isJanuaryBatch(dateStr?: string): boolean {
 }
 
 /**
+ * Checks if a date string departs in January 2027 or later (excluding Dec 2026 cross-month New Year batches).
+ */
+export function isJan2027OrLaterBatch(dateStr?: string): boolean {
+  if (!dateStr || typeof dateStr !== 'string') return false
+  const lower = dateStr.toLowerCase()
+  if (lower.includes('dec') && lower.includes('jan')) return false
+  const parsed = parseTripDate(dateStr)
+  if (!parsed) return false
+  return parsed.startDate.getFullYear() >= 2027
+}
+
+/**
  * Checks if a date string is a Long Weekend batch (LW).
  */
 export function isLongWeekendDate(dateStr?: string): boolean {

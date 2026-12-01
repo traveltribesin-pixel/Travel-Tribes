@@ -1774,32 +1774,32 @@ const baseTrips: Trip[] = [
       { label: '3AC Train (Triple Sharing)', price: '₹16,499 / person', note: 'From Mumbai by 3AC train, return included. Triple/quad sharing' },
       { label: 'Double Sharing', price: '+₹1,500 / person' }
     ],
-        bookingAmount: '₹5,000 / person',
-        reviews: [
-          {
-            name: 'Gaurav Shinde',
-            role: 'Verified Traveller',
-            detail: 'Coorg & Mysore NY Special',
-            rating: 5,
-            quote: 'Celebrating New Year’s Eve near Mysore Palace was one of the most magical experiences ever! The sunrise at Mandalpatti Peak and the coffee tasting in Coorg were highlights of the trip. The team took care of everything seamlessly.'
-          },
-          {
-            name: 'Sneha Kulkarni',
-            role: 'Verified Traveller',
-            detail: 'Coorg New Year Group Trip',
-            rating: 5,
-            quote: 'Travelled solo from Mumbai and made friends for life. The train journey, games, Abbey Falls, and the Golden Temple were all super well coordinated. Perfect way to ring in the New Year!'
-          },
-          {
-            name: 'Ketan Patel',
-            role: 'Local Guide',
-            reviewCount: '19 reviews',
-            photoCount: '52 photos',
-            detail: 'Coorg with Mysore Celebration',
-            rating: 5,
-            quote: 'Great management, comfortable stays, delicious meals, and the best crowd of travellers. Mysore Palace fireworks and the Mandalpatti off-road jeep ride made this trip unforgettable.'
-          }
-        ]
+    bookingAmount: '₹5,000 / person',
+    reviews: [
+      {
+        name: 'Gaurav Shinde',
+        role: 'Verified Traveller',
+        detail: 'Coorg & Mysore NY Special',
+        rating: 5,
+        quote: 'Celebrating New Year’s Eve near Mysore Palace was one of the most magical experiences ever! The sunrise at Mandalpatti Peak and the coffee tasting in Coorg were highlights of the trip. The team took care of everything seamlessly.'
+      },
+      {
+        name: 'Sneha Kulkarni',
+        role: 'Verified Traveller',
+        detail: 'Coorg New Year Group Trip',
+        rating: 5,
+        quote: 'Travelled solo from Mumbai and made friends for life. The train journey, games, Abbey Falls, and the Golden Temple were all super well coordinated. Perfect way to ring in the New Year!'
+      },
+      {
+        name: 'Ketan Patel',
+        role: 'Local Guide',
+        reviewCount: '19 reviews',
+        photoCount: '52 photos',
+        detail: 'Coorg with Mysore Celebration',
+        rating: 5,
+        quote: 'Great management, comfortable stays, delicious meals, and the best crowd of travellers. Mysore Palace fireworks and the Mandalpatti off-road jeep ride made this trip unforgettable.'
+      }
+    ]
   },
   {
     id: 'meghalaya-backpacking',
@@ -4620,7 +4620,6 @@ const baseTrips: Trip[] = [
       'Dec 03–07, 2026',
       'Dec 10–14, 2026',
       'Dec 17–21, 2026',
-      'Dec 24–28, 2026 (Christmas Special)',
       'Dec 24–28, 2026 (Christmas Special - Sold Out)',
       'Dec 29–Jan 02, 2027 (New Year Special)',
       'Jan 14–18, 2027 (Long Weekend)',
@@ -5154,32 +5153,32 @@ const baseTrips: Trip[] = [
       { label: '3AC Train (Triple Sharing)', price: '₹13,499 / person', note: 'From Mumbai by 3AC train, return included' },
       { label: 'Double Sharing', price: '+₹1,500 / person' }
     ],
-        bookingAmount: '₹5,000 / person',
-        reviews: [
-          {
-            name: 'Deepak Dhiver',
-            role: 'Local Guide',
-            reviewCount: '16 reviews',
-            photoCount: '51 photos',
-            rating: 5,
-            quote: 'Went on Gokarna New Year trip with Travel Tribes, and this was my 1st Solo trip ever. Met great people, visited Honnavar backwaters and had the best beach NY celebration. Everything was organized perfectly!'
-          },
-          {
-            name: 'Abhishek Dutta',
-            reviewCount: '10 reviews',
-            photoCount: '9 photos',
-            rating: 5,
-            quote: 'Had one of the best trips ever with Travel Tribes. Really nice people and awesome management team. Had gone to Gokarna for new year party and had the best beach front resort & party.'
-          },
-          {
-            name: 'Nakusa Indalkar',
-            role: 'Local Guide',
-            reviewCount: '12 reviews',
-            photoCount: '11 photos',
-            rating: 5,
-            quote: 'All the arrangements done starting from train journey, local travel at Gokarna, accommodation, meals everything was hassle-free. TRIBE HAI TO VIBE HAI !'
-          }
-        ]
+    bookingAmount: '₹5,000 / person',
+    reviews: [
+      {
+        name: 'Deepak Dhiver',
+        role: 'Local Guide',
+        reviewCount: '16 reviews',
+        photoCount: '51 photos',
+        rating: 5,
+        quote: 'Went on Gokarna New Year trip with Travel Tribes, and this was my 1st Solo trip ever. Met great people, visited Honnavar backwaters and had the best beach NY celebration. Everything was organized perfectly!'
+      },
+      {
+        name: 'Abhishek Dutta',
+        reviewCount: '10 reviews',
+        photoCount: '9 photos',
+        rating: 5,
+        quote: 'Had one of the best trips ever with Travel Tribes. Really nice people and awesome management team. Had gone to Gokarna for new year party and had the best beach front resort & party.'
+      },
+      {
+        name: 'Nakusa Indalkar',
+        role: 'Local Guide',
+        reviewCount: '12 reviews',
+        photoCount: '11 photos',
+        rating: 5,
+        quote: 'All the arrangements done starting from train journey, local travel at Gokarna, accommodation, meals everything was hassle-free. TRIBE HAI TO VIBE HAI !'
+      }
+    ]
   },
   {
     id: 'coorg-backpacking',
@@ -5194,7 +5193,18 @@ const baseTrips: Trip[] = [
       'Dec 17–21, 2026',
       'Dec 25–29, 2026 (Christmas Special)',
       'Jan 14–18, 2027 (Long Weekend)',
-      'Jan 23–27, 2027 (Long Weekend)'
+      'Jan 22–26, 2027 (Long Weekend)',
+      'Feb 11–15, 2027',
+      'Feb 18–22, 2027 (Long Weekend)',
+      'Feb 25–Mar 01, 2027',
+      'Mar 10–14, 2027 (Long Weekend)',
+      'Mar 18–22, 2027 (Long Weekend)',
+      'Mar 25–29, 2027 (Long Weekend)',
+      'Apr 07–11, 2027 (Long Weekend)',
+      'Apr 14–18, 2027 (Long Weekend)',
+      'Apr 29–May 02, 2027',
+      'May 13–17, 2027 (Long Weekend)',
+      'May 27–Jun 01, 2027'
     ],
     duration: '4N/5D',
     price: '₹8,499',
@@ -5399,9 +5409,9 @@ const baseTrips: Trip[] = [
       { label: '3AC Train', price: '₹11,999 / person' },
       { label: 'Double Sharing', price: '+₹1,500 / person' },
       { label: 'Long Weekend (LW)', price: '+₹1,000 / person', note: 'Applicable on LW batches' },
-      { label: 'Jan Long Weekend (Ex-Mangalore)', price: '₹9,999 / person', note: 'Jan 14–18 & Jan 23–27 (+₹500)' },
-      { label: 'Jan Long Weekend (Non-AC Train)', price: '₹10,999 / person', note: 'Jan 14–18 & Jan 23–27 (+₹500)' },
-      { label: 'Jan Long Weekend (3AC Train)', price: '₹13,499 / person', note: 'Jan 14–18 & Jan 23–27 (+₹500)' },
+      { label: 'Jan Long Weekend (Ex-Mangalore)', price: '₹9,999 / person', note: 'Jan 14–18 & Jan 22–26 (+₹500)' },
+      { label: 'Jan Long Weekend (Non-AC Train)', price: '₹10,999 / person', note: 'Jan 14–18 & Jan 22–26 (+₹500)' },
+      { label: 'Jan Long Weekend (3AC Train)', price: '₹13,499 / person', note: 'Jan 14–18 & Jan 22–26 (+₹500)' },
       { label: 'XMAS Batch (Ex-Mangalore)', price: '₹11,999 / person', note: 'Dec 25–29 departure' },
       { label: 'XMAS Batch (Non-AC Train)', price: '₹12,999 / person', note: 'Dec 25–29 departure' },
       { label: 'XMAS Batch (3AC Train)', price: '₹14,999 / person', note: 'Dec 25–29 departure' }
@@ -5457,7 +5467,6 @@ const baseTrips: Trip[] = [
       'Dec 03–07, 2026',
       'Dec 10–14, 2026',
       'Dec 17–21, 2026',
-      'Dec 24–28, 2026 (Christmas Special)',
       'Dec 24–28, 2026 (Christmas Special - Sold Out)',
       'Dec 29–Jan 02, 2027 (New Year Special)',
       'Jan 14–18, 2027 (Long Weekend)',
