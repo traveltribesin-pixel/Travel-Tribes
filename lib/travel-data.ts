@@ -1768,12 +1768,12 @@ const baseTrips: Trip[] = [
       { label: 'Non-AC Train', price: '₹14,499 / person', note: 'Triple/quad sharing' },
       { label: '3AC Train', price: '₹16,499 / person', note: 'Triple/quad sharing' }
     ],
-    doubleSharingRate: 1500,
+    doubleSharingRate: 2000,
     pricingOptions: [
       { label: 'Ex-Mangalore (Triple Sharing)', price: '₹12,999 / person', note: 'Land package from Mangalore: stay, transfers and sightseeing. Train not included' },
       { label: 'Non-AC Train (Triple Sharing)', price: '₹14,499 / person', note: 'From Mumbai by sleeper (non-AC) train, return included. Triple/quad sharing' },
       { label: '3AC Train (Triple Sharing)', price: '₹16,499 / person', note: 'From Mumbai by 3AC train, return included. Triple/quad sharing' },
-      { label: 'Double Sharing', price: '+₹1,500 / person' }
+      { label: 'Double Sharing', price: '+₹2,000 / person' }
     ],
     bookingAmount: '₹5,000 / person',
     reviews: [
@@ -4823,6 +4823,7 @@ const baseTrips: Trip[] = [
       { label: '3AC Train', price: '₹13,499 / person' }
     ],
     doubleSharingRate: 1500,
+    festiveDoubleSharingRate: 2000,
     pricingOptions: [
       { label: 'Ex-Gokarna', price: '₹8,499 / person' },
       { label: 'Non-AC Train', price: '₹9,499 / person' },
@@ -4838,7 +4839,7 @@ const baseTrips: Trip[] = [
       { label: 'XMAS & NY (Ex-Murdeshwar)', price: '₹10,999 / person', note: 'Festive batch' },
       { label: 'XMAS & NY (Non-AC Train)', price: '₹11,999 / person', note: 'Festive batch' },
       { label: 'XMAS & NY (3AC Train)', price: '₹13,499 / person', note: 'Festive batch' },
-      { label: 'XMAS & NY Double Sharing', price: '+₹1,500 / person', note: 'Festive double sharing' }
+      { label: 'XMAS & NY Double Sharing', price: '+₹2,000 / person', note: 'Festive double sharing' }
     ],
     bookingAmount: '₹4,000 / person',
     reviews: [
@@ -5147,12 +5148,12 @@ const baseTrips: Trip[] = [
       { label: 'Non-AC Train', price: '₹11,999 / person', note: 'Triple/quad sharing' },
       { label: '3AC Train', price: '₹13,499 / person', note: 'Triple/quad sharing' }
     ],
-    doubleSharingRate: 1500,
+    doubleSharingRate: 2000,
     pricingOptions: [
       { label: 'Ex-Murdeshwar (Triple Sharing)', price: '₹10,999 / person', note: 'Land package from Murdeshwar: stay, transfers and sightseeing. Train not included' },
       { label: 'Non-AC Train (Triple Sharing)', price: '₹11,999 / person', note: 'From Mumbai by sleeper (non-AC) train, return included' },
       { label: '3AC Train (Triple Sharing)', price: '₹13,499 / person', note: 'From Mumbai by 3AC train, return included' },
-      { label: 'Double Sharing', price: '+₹1,500 / person' }
+      { label: 'Double Sharing', price: '+₹2,000 / person' }
     ],
     bookingAmount: '₹5,000 / person',
     reviews: [
@@ -5404,6 +5405,7 @@ const baseTrips: Trip[] = [
       { label: '3AC Train', price: '₹14,999 / person' }
     ],
     doubleSharingRate: 1500,
+    festiveDoubleSharingRate: 2000,
     pricingOptions: [
       { label: 'Ex-Mangalore', price: '₹8,499 / person' },
       { label: 'Non-AC Train', price: '₹9,499 / person' },
@@ -5678,7 +5680,7 @@ const baseTrips: Trip[] = [
       { label: '3AC Train', price: '₹14,999 / person' }
     ],
     doubleSharingRate: 1000,
-    festiveDoubleSharingRate: 1500,
+    festiveDoubleSharingRate: 2000,
     pricingOptions: [
       { label: 'Ex-Udaipur', price: '₹8,999 / person' },
       { label: 'Non-AC Train', price: '₹9,999 / person' },
@@ -5691,7 +5693,7 @@ const baseTrips: Trip[] = [
       { label: 'XMAS & NY (Ex-Udaipur)', price: '₹11,499 / person', note: 'Festive batch' },
       { label: 'XMAS & NY (Non-AC Sleeper)', price: '₹12,999 / person', note: 'Festive batch' },
       { label: 'XMAS & NY (3AC Train)', price: '₹14,999 / person', note: 'Festive batch' },
-      { label: 'XMAS & NY Double Sharing', price: '+₹1,500 / person', note: 'Festive double sharing' }
+      { label: 'XMAS & NY Double Sharing', price: '+₹2,000 / person', note: 'Festive double sharing' }
     ],
     bookingAmount: '₹4,000 / person',
     reviews: [
@@ -5931,12 +5933,12 @@ const baseTrips: Trip[] = [
       { label: 'Non-AC Sleeper Train', price: '₹12,999 / person' },
       { label: '3AC Train', price: '₹14,999 / person' }
     ],
-    doubleSharingRate: 1500,
+    doubleSharingRate: 2000,
     pricingOptions: [
       { label: 'Ex-Udaipur (XMAS & NY)', price: '₹11,499 / person' },
       { label: 'Non-AC Sleeper (XMAS & NY)', price: '₹12,999 / person' },
       { label: '3AC Train (XMAS & NY)', price: '₹14,999 / person' },
-      { label: 'Double Sharing', price: '+₹1,500 / person' }
+      { label: 'Double Sharing', price: '+₹2,000 / person' }
     ],
     bookingAmount: '₹4,000 / person',
     reviews: [
@@ -6945,6 +6947,7 @@ const festiveDuplicateOverrides: {
   seoKeywords?: string[]
   regularPackages?: TripPricingOption[]
   pricingOptions?: TripPricingOption[]
+  doubleSharingRate?: number
 }[] = [
     {
       origId: 'meghalaya-backpacking',
@@ -7089,11 +7092,12 @@ const festiveDuplicateOverrides: {
         { label: 'Non-AC Train', price: '₹12,999 / person' },
         { label: '3AC Train', price: '₹14,999 / person' }
       ],
+      doubleSharingRate: 2000,
       pricingOptions: [
         { label: 'Ex-Mangalore (Christmas Special)', price: '₹11,999 / person' },
         { label: 'Non-AC Train (Christmas Special)', price: '₹12,999 / person' },
         { label: '3AC Train (Christmas Special)', price: '₹14,999 / person' },
-        { label: 'Double Sharing', price: '+₹1,500 / person' }
+        { label: 'Double Sharing', price: '+₹2,000 / person' }
       ]
     },
     {
@@ -7148,6 +7152,7 @@ const duplicateTrips: Trip[] = festiveDuplicateOverrides.map((override) => {
     ...(override.seoKeywords ? { seoKeywords: override.seoKeywords } : {}),
     ...(override.regularPackages ? { regularPackages: override.regularPackages } : {}),
     ...(override.pricingOptions ? { pricingOptions: override.pricingOptions } : {}),
+    ...(typeof override.doubleSharingRate === 'number' ? { doubleSharingRate: override.doubleSharingRate } : {}),
   }
 })
 

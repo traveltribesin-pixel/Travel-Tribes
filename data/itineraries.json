@@ -2169,7 +2169,7 @@
           "note": "Triple/quad sharing"
         }
       ],
-      "doubleSharingRate": 1500,
+      "doubleSharingRate": 2000,
       "pricingOptions": [
         {
           "label": "Ex-Mangalore (Triple Sharing)",
@@ -2188,7 +2188,7 @@
         },
         {
           "label": "Double Sharing",
-          "price": "+₹1,500 / person"
+          "price": "+₹2,000 / person"
         }
       ],
       "bookingAmount": "₹5,000 / person",
@@ -2232,7 +2232,7 @@
       },
       "thriviaEventId": "6ad31a32a4173ffeb1395cf6",
       "createdAt": "2026-11-22T19:28:43.046Z",
-      "updatedAt": "2026-11-23T21:28:43.046Z",
+      "updatedAt": "2026-12-01T15:17:57.268Z",
       "isCustomOrAdminCreated": false
     },
     {
@@ -6040,7 +6040,7 @@
         },
         {
           "label": "XMAS & NY Double Sharing",
-          "price": "+₹1,500 / person",
+          "price": "+₹2,000 / person",
           "note": "Festive double sharing"
         }
       ],
@@ -6160,8 +6160,9 @@
       },
       "thriviaEventId": "6ad31a31a4173ffeb139599e",
       "createdAt": "2026-11-23T07:28:43.047Z",
-      "updatedAt": "2026-11-28T16:00:33.237Z",
-      "isCustomOrAdminCreated": false
+      "updatedAt": "2026-12-01T15:17:57.303Z",
+      "isCustomOrAdminCreated": false,
+      "festiveDoubleSharingRate": 2000
     },
     {
       "id": "gokarna-xmas-new-year",
@@ -6423,7 +6424,7 @@
           "note": "Triple/quad sharing"
         }
       ],
-      "doubleSharingRate": 1500,
+      "doubleSharingRate": 2000,
       "pricingOptions": [
         {
           "label": "Ex-Murdeshwar (Triple Sharing)",
@@ -6442,7 +6443,7 @@
         },
         {
           "label": "Double Sharing",
-          "price": "+₹1,500 / person"
+          "price": "+₹2,000 / person"
         }
       ],
       "bookingAmount": "₹5,000 / person",
@@ -6487,7 +6488,7 @@
       },
       "thriviaEventId": "6ad31a32a4173ffeb1395d69",
       "createdAt": "2026-11-23T08:28:43.047Z",
-      "updatedAt": "2026-11-23T21:28:43.047Z",
+      "updatedAt": "2026-12-01T15:17:57.303Z",
       "isCustomOrAdminCreated": false
     },
     {
@@ -6878,8 +6879,9 @@
       },
       "thriviaEventId": "6ad31a30a4173ffeb139579d",
       "createdAt": "2026-11-23T09:28:43.047Z",
-      "updatedAt": "2026-12-01T13:19:02.186Z",
-      "isCustomOrAdminCreated": false
+      "updatedAt": "2026-12-01T15:17:57.303Z",
+      "isCustomOrAdminCreated": false,
+      "festiveDoubleSharingRate": 2000
     },
     {
       "id": "udaipur-backpacking",
@@ -7159,7 +7161,7 @@
         }
       ],
       "doubleSharingRate": 1000,
-      "festiveDoubleSharingRate": 1500,
+      "festiveDoubleSharingRate": 2000,
       "pricingOptions": [
         {
           "label": "Ex-Udaipur",
@@ -7214,7 +7216,7 @@
         },
         {
           "label": "XMAS & NY Double Sharing",
-          "price": "+₹1,500 / person",
+          "price": "+₹2,000 / person",
           "note": "Festive double sharing"
         }
       ],
@@ -7279,7 +7281,7 @@
       },
       "thriviaEventId": "6ad31a31a4173ffeb1395a65",
       "createdAt": "2026-11-23T10:28:43.047Z",
-      "updatedAt": "2026-11-28T16:00:33.293Z",
+      "updatedAt": "2026-12-01T15:17:57.304Z",
       "isCustomOrAdminCreated": false
     },
     {
@@ -7522,7 +7524,7 @@
           "price": "₹14,999 / person"
         }
       ],
-      "doubleSharingRate": 1500,
+      "doubleSharingRate": 2000,
       "pricingOptions": [
         {
           "label": "Ex-Udaipur (XMAS & NY)",
@@ -7538,7 +7540,7 @@
         },
         {
           "label": "Double Sharing",
-          "price": "+₹1,500 / person"
+          "price": "+₹2,000 / person"
         }
       ],
       "bookingAmount": "₹4,000 / person",
@@ -7577,7 +7579,7 @@
       },
       "thriviaEventId": "6ad31a31a4173ffeb1395b32",
       "createdAt": "2026-11-23T11:28:43.047Z",
-      "updatedAt": "2026-11-23T21:28:43.047Z",
+      "updatedAt": "2026-12-01T15:17:57.304Z",
       "isCustomOrAdminCreated": false
     },
     {
@@ -9995,7 +9997,7 @@
           "price": "₹14,999 / person"
         }
       ],
-      "doubleSharingRate": 1500,
+      "doubleSharingRate": 2000,
       "pricingOptions": [
         {
           "label": "Ex-Mangalore (Christmas Special)",
@@ -10011,7 +10013,7 @@
         },
         {
           "label": "Double Sharing",
-          "price": "+₹1,500 / person"
+          "price": "+₹2,000 / person"
         }
       ],
       "bookingAmount": "₹4,000 / person",
@@ -10069,7 +10071,7 @@
       },
       "thriviaEventId": "6af32e5a9b85caba6f0cd0f5",
       "createdAt": "2026-11-23T19:28:43.048Z",
-      "updatedAt": "2026-11-23T21:28:43.048Z",
+      "updatedAt": "2026-12-01T15:17:57.304Z",
       "isCustomOrAdminCreated": false
     },
     {
@@ -10391,5 +10393,5 @@
       "isCustomOrAdminCreated": false
     }
   ],
-  "updatedAt": "2026-12-01T13:19:02.214Z"
+  "updatedAt": "2026-12-01T15:17:57.304Z"
 }
