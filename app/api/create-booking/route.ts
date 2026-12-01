@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { calculateBookingPricing } from '@/lib/pricing-calculator'
+import { getStoredTripBySlug } from '@/lib/trips-store'
 import { sendEmail, getAdminEmails } from '@/lib/mail'
 import { appendToGoogleSheet } from '@/lib/google-sheets'
 import { sendLeadToThriviaCRM } from '@/lib/thrivia-crm'
@@ -102,14 +103,16 @@ export async function POST(req: NextRequest) {
 
     // 2. RECALCULATE PRICING STRICTLY ON THE SERVER
     // Never trust any price, discount, or amount sent by the client
+    const tripSlug = String(body.tripSlug || '')
     const pricing = calculateBookingPricing({
-      tripSlug: String(body.tripSlug || ''),
+      tripSlug,
       selectedDate: date,
       packageIndex: Number(body.packageIndex),
       guests: Number(body.guests),
       isDoubleSharing: Boolean(body.isDoubleSharing),
       paymentType: body.paymentType === 'full' ? 'full' : 'advance',
-      couponCode
+      couponCode,
+      tripOverride: getStoredTripBySlug(tripSlug) || undefined,
     })
 
     // 3. Generate Secure Booking ID

@@ -1,6 +1,9 @@
 import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import { BookingContent } from './booking-content'
+import { getPublicTripsForPage } from '@/lib/trips-store'
+
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Book Your Trip | Travel Tribes',
@@ -8,6 +11,7 @@ export const metadata: Metadata = {
 }
 
 export default function BookPage() {
+  const dynamicTrips = getPublicTripsForPage('all')
   return (
     <Suspense
       fallback={
@@ -19,7 +23,7 @@ export default function BookPage() {
         </div>
       }
     >
-      <BookingContent />
+      <BookingContent initialTrips={dynamicTrips} />
     </Suspense>
   )
 }

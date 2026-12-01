@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { isAuthenticatedAdmin } from '@/lib/admin-auth'
 import { getAdminTripByIdOrSlug, saveAdminTrip, deleteAdminTrip } from '@/lib/trips-store'
+import { revalidateTripPages } from '@/lib/revalidate-trips'
 
 export async function GET(
   req: NextRequest,
@@ -50,6 +51,8 @@ export async function PUT(
       return NextResponse.json({ success: false, error: result.error || 'Failed to update' }, { status: 400 })
     }
 
+    revalidateTripPages(result.trip?.slug)
+
     return NextResponse.json({
       success: true,
       message: 'Itinerary updated successfully',
@@ -78,6 +81,8 @@ export async function DELETE(
     if (!result.success) {
       return NextResponse.json({ success: false, error: 'Itinerary not found or could not be deleted' }, { status: 404 })
     }
+
+    revalidateTripPages(result.deletedSlug)
 
     return NextResponse.json({
       success: true,

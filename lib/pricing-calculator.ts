@@ -132,6 +132,30 @@ export function resolveTripDynamicPackages(trip: Trip, selectedDate?: string): {
     isJanOrLater &&
     (tripKey.includes('udaipur') || tripKey.includes('gokarna') || tripKey.includes('coorg'))
 
+  // 0. Specific Date Custom Pricing Override (Highest Priority — set from Admin Panel)
+  if (selectedDate && trip.datePricingOverrides && Object.keys(trip.datePricingOverrides).length > 0) {
+    const normalizedSelected = selectedDate.trim().toLowerCase()
+    const matchedKey = Object.keys(trip.datePricingOverrides).find(
+      (k) => k.trim().toLowerCase() === normalizedSelected
+    )
+    const customPkgs = matchedKey ? trip.datePricingOverrides[matchedKey] : undefined
+    if (Array.isArray(customPkgs) && customPkgs.length > 0) {
+      const doubleRate =
+        isFestive && typeof trip.festiveDoubleSharingRate === 'number'
+          ? trip.festiveDoubleSharingRate
+          : typeof trip.doubleSharingRate === 'number'
+          ? trip.doubleSharingRate
+          : 0
+      const hasDoubleInPackages = customPkgs.some((p) => p.label.toLowerCase().includes('double'))
+      return {
+        packages: customPkgs,
+        doubleSharingRate: hasDoubleInPackages ? 0 : doubleRate,
+        isLongWeekend: isLW,
+        isFestive,
+      }
+    }
+  }
+
   // 1. Festive Batch Resolution (Christmas & New Year)
   if (isFestive && trip.festivePackages && trip.festivePackages.length > 0) {
     const doubleRate =
@@ -261,11 +285,12 @@ export function calculateBookingPricing(params: {
   isDoubleSharing?: boolean
   paymentType?: 'advance' | 'full'
   couponCode?: string
+  tripOverride?: Trip
 }): PricingBreakdown {
-  const { tripSlug, selectedDate } = params
+  const { tripSlug, selectedDate, tripOverride } = params
 
-  // 1. Locate trip record
-  const trip: Trip = trips.find((t) => t.slug === tripSlug) || trips[0]
+  // 1. Locate trip record (prefer dynamic store override if provided)
+  const trip: Trip = tripOverride || trips.find((t) => t.slug === tripSlug) || trips[0]
 
   // 2. Sanitize guest count
   const guests = sanitizeGuests(params.guests)

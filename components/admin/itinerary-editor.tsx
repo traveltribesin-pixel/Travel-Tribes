@@ -146,6 +146,9 @@ export function ItineraryEditor({ initialData, isNew = false }: ItineraryEditorP
   const [newDateText, setNewDateText] = useState('')
   const [newDateTag, setNewDateTag] = useState<'Regular' | 'Long Weekend' | 'Christmas Special' | 'New Year Special'>('Regular')
   const [newDateSoldOut, setNewDateSoldOut] = useState(false)
+  const [editingBatchIndex, setEditingBatchIndex] = useState<number | null>(null)
+  const [editingBatchText, setEditingBatchText] = useState('')
+  const [expandedPricingDate, setExpandedPricingDate] = useState<string | null>(null)
 
   // Highlights / Inclusions / Exclusions / Things to carry text helpers
   const [highlightsText, setHighlightsText] = useState(() => (formData.highlights || []).join('\n'))
@@ -236,12 +239,173 @@ export function ItineraryEditor({ initialData, isNew = false }: ItineraryEditorP
   }
 
   const handleRemoveBatch = (index: number) => {
+    const removedDate = (formData.dates || [])[index]
     const updated = (formData.dates || []).filter((_, i) => i !== index)
+    const nextOverrides = { ...(formData.datePricingOverrides || {}) }
+    if (removedDate && nextOverrides[removedDate]) {
+      delete nextOverrides[removedDate]
+    }
+    if (expandedPricingDate === removedDate) {
+      setExpandedPricingDate(null)
+    }
     setFormData((prev) => ({
       ...prev,
       dates: updated,
-      date: updated[0] || 'Upcoming'
+      date: updated[0] || 'Upcoming',
+      datePricingOverrides: nextOverrides
     }))
+  }
+
+  const handleSaveEditBatch = (index: number) => {
+    const trimmed = editingBatchText.trim()
+    if (!trimmed) {
+      setEditingBatchIndex(null)
+      return
+    }
+    const oldDate = (formData.dates || [])[index]
+    const updated = [...(formData.dates || [])]
+    updated[index] = trimmed
+
+    const nextOverrides = { ...(formData.datePricingOverrides || {}) }
+    if (oldDate && oldDate !== trimmed && nextOverrides[oldDate]) {
+      nextOverrides[trimmed] = nextOverrides[oldDate]
+      delete nextOverrides[oldDate]
+    }
+    if (expandedPricingDate === oldDate) {
+      setExpandedPricingDate(trimmed)
+    }
+
+    setFormData((prev) => ({
+      ...prev,
+      dates: updated,
+      date: index === 0 ? trimmed : prev.date,
+      datePricingOverrides: nextOverrides
+    }))
+    setEditingBatchIndex(null)
+  }
+
+  const handleToggleDateSoldOut = (index: number) => {
+    const oldDate = (formData.dates || [])[index]
+    if (!oldDate) return
+    let newDate = oldDate
+    if (/sold out/i.test(oldDate)) {
+      newDate = oldDate
+        .replace(/\s*-\s*Sold Out/gi, '')
+        .replace(/\s*\(Sold Out\)/gi, '')
+        .replace(/\(\s*\)/g, '')
+        .trim()
+    } else if (/\((.*?)\)/.test(oldDate)) {
+      newDate = oldDate.replace(/\((.*?)\)/, '($1 - Sold Out)')
+    } else {
+      newDate = `${oldDate} (Sold Out)`
+    }
+
+    const updated = [...(formData.dates || [])]
+    updated[index] = newDate
+    const nextOverrides = { ...(formData.datePricingOverrides || {}) }
+    if (nextOverrides[oldDate]) {
+      nextOverrides[newDate] = nextOverrides[oldDate]
+      delete nextOverrides[oldDate]
+    }
+    if (expandedPricingDate === oldDate) {
+      setExpandedPricingDate(newDate)
+    }
+
+    setFormData((prev) => ({
+      ...prev,
+      dates: updated,
+      date: index === 0 ? newDate : prev.date,
+      datePricingOverrides: nextOverrides
+    }))
+  }
+
+  // Per-Date Custom Pricing Management
+  const handleToggleDatePricing = (dateStr: string) => {
+    if (expandedPricingDate === dateStr) {
+      setExpandedPricingDate(null)
+      return
+    }
+    const existing = formData.datePricingOverrides?.[dateStr]
+    if (!existing || existing.length === 0) {
+      const isLW = dateStr.toLowerCase().includes('long weekend') || dateStr.toLowerCase().includes('(lw)')
+      const isFestive =
+        dateStr.toLowerCase().includes('xmas') ||
+        dateStr.toLowerCase().includes('christmas') ||
+        dateStr.toLowerCase().includes('new year')
+      const seedSource =
+        isFestive && formData.festivePackages && formData.festivePackages.length > 0
+          ? formData.festivePackages
+          : isLW && formData.longWeekendPackages && formData.longWeekendPackages.length > 0
+          ? formData.longWeekendPackages
+          : formData.regularPackages && formData.regularPackages.length > 0
+          ? formData.regularPackages
+          : [{ label: 'Standard Package', price: formData.price || '₹9,999 / person', note: '' }]
+
+      setFormData((prev) => ({
+        ...prev,
+        datePricingOverrides: {
+          ...(prev.datePricingOverrides || {}),
+          [dateStr]: seedSource.map((p) => ({ ...p }))
+        }
+      }))
+    }
+    setExpandedPricingDate(dateStr)
+  }
+
+  const handleAddDatePriceTier = (dateStr: string) => {
+    const current = [...(formData.datePricingOverrides?.[dateStr] || [])]
+    current.push({ label: 'New Package', price: formData.price || '₹9,999 / person', note: '' })
+    setFormData((prev) => ({
+      ...prev,
+      datePricingOverrides: {
+        ...(prev.datePricingOverrides || {}),
+        [dateStr]: current
+      }
+    }))
+  }
+
+  const handleUpdateDatePriceTier = (
+    dateStr: string,
+    tierIdx: number,
+    field: 'label' | 'price' | 'note',
+    value: string
+  ) => {
+    const current = [...(formData.datePricingOverrides?.[dateStr] || [])]
+    if (current[tierIdx]) {
+      current[tierIdx] = { ...current[tierIdx], [field]: value }
+      setFormData((prev) => ({
+        ...prev,
+        datePricingOverrides: {
+          ...(prev.datePricingOverrides || {}),
+          [dateStr]: current
+        }
+      }))
+    }
+  }
+
+  const handleRemoveDatePriceTier = (dateStr: string, tierIdx: number) => {
+    const current = (formData.datePricingOverrides?.[dateStr] || []).filter((_, i) => i !== tierIdx)
+    const nextOverrides = { ...(formData.datePricingOverrides || {}) }
+    if (current.length === 0) {
+      delete nextOverrides[dateStr]
+      setExpandedPricingDate(null)
+    } else {
+      nextOverrides[dateStr] = current
+    }
+    setFormData((prev) => ({
+      ...prev,
+      datePricingOverrides: nextOverrides
+    }))
+  }
+
+  const handleResetDatePricing = (dateStr: string) => {
+    const nextOverrides = { ...(formData.datePricingOverrides || {}) }
+    delete nextOverrides[dateStr]
+    setFormData((prev) => ({
+      ...prev,
+      datePricingOverrides: nextOverrides
+    }))
+    setExpandedPricingDate(null)
   }
 
   // Add / Remove Day in Itinerary
@@ -340,7 +504,7 @@ export function ItineraryEditor({ initialData, isNew = false }: ItineraryEditorP
   }
 
   // Save full itinerary
-  const handleSave = async () => {
+  const handleSave = async (overrideStatus?: 'published' | 'draft') => {
     setSaving(true)
     setMessage(null)
 
@@ -348,6 +512,7 @@ export function ItineraryEditor({ initialData, isNew = false }: ItineraryEditorP
       // Parse multi-line texts into arrays
       const preparedData: Partial<AdminTrip> = {
         ...formData,
+        status: overrideStatus || formData.status || 'published',
         highlights: highlightsText
           .split('\n')
           .map((s) => s.trim())
@@ -395,12 +560,24 @@ export function ItineraryEditor({ initialData, isNew = false }: ItineraryEditorP
         throw new Error(data.error || 'Failed to save itinerary')
       }
 
-      setMessage({ type: 'success', text: `Itinerary saved successfully!` })
+      if (data.trip) {
+        setFormData(data.trip)
+      }
+
+      setMessage({
+        type: 'success',
+        text:
+          (data.trip?.status || preparedData.status) === 'published'
+            ? 'Itinerary saved & published live on website!'
+            : 'Itinerary saved as draft!'
+      })
+
+      router.refresh()
 
       if (isNew && data.trip?.id) {
         setTimeout(() => {
           router.push(`/admin/itineraries/${data.trip.id}`)
-        }, 1200)
+        }, 1000)
       }
     } catch (err: any) {
       console.error(err)
@@ -457,12 +634,23 @@ export function ItineraryEditor({ initialData, isNew = false }: ItineraryEditorP
           )}
 
           <button
-            onClick={handleSave}
+            type="button"
+            onClick={() => handleSave()}
+            disabled={saving}
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-bold transition-all cursor-pointer disabled:opacity-50"
+          >
+            <Save size={14} />
+            <span>{saving ? 'Saving...' : 'Save'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleSave('published')}
             disabled={saving}
             className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#00b4d8] to-[#0096c7] hover:from-[#0096c7] hover:to-[#0077b6] text-white text-xs font-bold shadow-md shadow-[#00b4d8]/20 transition-all cursor-pointer disabled:opacity-50"
           >
-            <Save size={15} />
-            <span>{saving ? 'Saving...' : 'Save Itinerary'}</span>
+            <CheckCircle2 size={15} />
+            <span>{saving ? 'Publishing...' : 'Publish Live'}</span>
           </button>
         </div>
       </div>
@@ -957,42 +1145,221 @@ export function ItineraryEditor({ initialData, isNew = false }: ItineraryEditorP
                 const isSoldOut = dateStr.toLowerCase().includes('sold out')
                 const isFestive = dateStr.toLowerCase().includes('xmas') || dateStr.toLowerCase().includes('christmas') || dateStr.toLowerCase().includes('new year')
                 const isLW = dateStr.toLowerCase().includes('long weekend') || dateStr.toLowerCase().includes('(lw)')
+                const customPrices = formData.datePricingOverrides?.[dateStr] || []
+                const hasCustomPrice = customPrices.length > 0
+                const isExpanded = expandedPricingDate === dateStr
+                const isEditingThis = editingBatchIndex === idx
 
                 return (
                   <div
                     key={idx}
-                    className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-3 text-xs"
+                    className={`rounded-xl border transition-all ${
+                      isExpanded
+                        ? 'bg-slate-900 border-[#00b4d8]/60 shadow-lg'
+                        : 'bg-slate-900/80 border-slate-800'
+                    }`}
                   >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-6 h-6 rounded-lg bg-slate-800 flex items-center justify-center font-bold text-slate-400 text-[10px]">
-                        {idx + 1}
+                    <div className="p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                        <div className="w-6 h-6 rounded-lg bg-slate-800 flex items-center justify-center font-bold text-slate-400 text-[10px] shrink-0">
+                          {idx + 1}
+                        </div>
+
+                        {isEditingThis ? (
+                          <div className="flex items-center gap-2 flex-1 min-w-[200px]">
+                            <input
+                              type="text"
+                              value={editingBatchText}
+                              onChange={(e) => setEditingBatchText(e.target.value)}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter') {
+                                  e.preventDefault()
+                                  handleSaveEditBatch(idx)
+                                } else if (e.key === 'Escape') {
+                                  setEditingBatchIndex(null)
+                                }
+                              }}
+                              className="flex-1 bg-slate-800 border border-[#00b4d8] rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none"
+                              autoFocus
+                            />
+                            <button
+                              type="button"
+                              onClick={() => handleSaveEditBatch(idx)}
+                              className="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-bold text-[11px] cursor-pointer"
+                            >
+                              Save
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setEditingBatchIndex(null)}
+                              className="px-2 py-1 rounded-lg bg-slate-800 text-slate-300 text-[11px] cursor-pointer"
+                            >
+                              Cancel
+                            </button>
+                          </div>
+                        ) : (
+                          <>
+                            <span
+                              onClick={() => {
+                                setEditingBatchIndex(idx)
+                                setEditingBatchText(dateStr)
+                              }}
+                              title="Click to edit batch date"
+                              className="font-semibold text-white truncate cursor-pointer hover:text-[#00b4d8] transition-colors"
+                            >
+                              {dateStr}
+                            </span>
+                            {isSoldOut && (
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-500/20 text-rose-400 border border-rose-500/30 shrink-0">
+                                Sold Out
+                              </span>
+                            )}
+                            {!isSoldOut && isFestive && (
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 shrink-0">
+                                Festive Special
+                              </span>
+                            )}
+                            {!isSoldOut && isLW && (
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 shrink-0">
+                                Long Weekend
+                              </span>
+                            )}
+                            {hasCustomPrice && (
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">
+                                Custom Price ({customPrices.length})
+                              </span>
+                            )}
+                          </>
+                        )}
                       </div>
-                      <span className="font-semibold text-white truncate">{dateStr}</span>
-                      {isSoldOut && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-500/20 text-rose-400 border border-rose-500/30">
-                          Sold Out
-                        </span>
-                      )}
-                      {!isSoldOut && isFestive && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">
-                          Festive Special
-                        </span>
-                      )}
-                      {!isSoldOut && isLW && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">
-                          Long Weekend
-                        </span>
-                      )}
+
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => handleToggleDateSoldOut(idx)}
+                          className={`px-2 py-1 rounded-lg text-[10px] font-bold border transition-colors cursor-pointer ${
+                            isSoldOut
+                              ? 'bg-rose-500/20 text-rose-300 border-rose-500/30 hover:bg-rose-500/30'
+                              : 'bg-slate-800 text-slate-300 border-slate-700 hover:text-rose-300'
+                          }`}
+                          title="Toggle Sold Out status"
+                        >
+                          {isSoldOut ? 'Mark Open' : 'Sold Out'}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingBatchIndex(idx)
+                            setEditingBatchText(dateStr)
+                          }}
+                          className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-[10px] font-bold border border-slate-700 cursor-pointer"
+                        >
+                          Edit Date
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => handleToggleDatePricing(dateStr)}
+                          className={`px-2.5 py-1 rounded-lg text-[10px] font-bold border flex items-center gap-1 transition-colors cursor-pointer ${
+                            hasCustomPrice || isExpanded
+                              ? 'bg-[#00b4d8]/20 text-[#00b4d8] border-[#00b4d8]/40'
+                              : 'bg-slate-800 text-slate-200 border-slate-700 hover:border-[#00b4d8]/50'
+                          }`}
+                        >
+                          <DollarSign size={12} />
+                          <span>{isExpanded ? 'Hide Price' : hasCustomPrice ? 'Edit Date Price' : 'Set Date Price'}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveBatch(idx)}
+                          className="p-1.5 text-slate-400 hover:text-rose-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+                          title="Remove Date"
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveBatch(idx)}
-                      className="p-1.5 text-slate-400 hover:text-rose-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
-                      title="Remove Date"
-                    >
-                      <Trash2 size={14} />
-                    </button>
+                    {/* Specific Date Custom Price Editor */}
+                    {isExpanded && (
+                      <div className="px-3 pb-3 pt-2 border-t border-slate-800/80 bg-slate-950/60 rounded-b-xl space-y-2.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div>
+                            <div className="text-[11px] font-bold text-[#00b4d8]">
+                              Specific Price Override for: <span className="text-white">{dateStr}</span>
+                            </div>
+                            <div className="text-[10px] text-slate-400">
+                              These prices will override default Regular / Long Weekend prices for this exact date.
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => handleAddDatePriceTier(dateStr)}
+                              className="px-2.5 py-1 rounded-lg bg-[#00b4d8] hover:bg-[#0096c7] text-slate-950 font-bold text-[10px] flex items-center gap-1 cursor-pointer"
+                            >
+                              <Plus size={12} /> Add Tier
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleResetDatePricing(dateStr)}
+                              className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 border border-slate-700 text-[10px] font-bold cursor-pointer"
+                            >
+                              Reset to Default
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          {customPrices.map((tier, tIdx) => (
+                            <div
+                              key={tIdx}
+                              className="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-slate-900 p-2 rounded-lg border border-slate-800 items-center"
+                            >
+                              <div className="sm:col-span-4">
+                                <input
+                                  type="text"
+                                  value={tier.label}
+                                  onChange={(e) => handleUpdateDatePriceTier(dateStr, tIdx, 'label', e.target.value)}
+                                  placeholder="Package label (e.g. Ex-Udaipur)"
+                                  className="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#00b4d8]"
+                                />
+                              </div>
+                              <div className="sm:col-span-3">
+                                <input
+                                  type="text"
+                                  value={tier.price}
+                                  onChange={(e) => handleUpdateDatePriceTier(dateStr, tIdx, 'price', e.target.value)}
+                                  placeholder="₹10,499 / person"
+                                  className="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-emerald-300 font-bold focus:outline-none focus:border-[#00b4d8]"
+                                />
+                              </div>
+                              <div className="sm:col-span-4">
+                                <input
+                                  type="text"
+                                  value={tier.note || ''}
+                                  onChange={(e) => handleUpdateDatePriceTier(dateStr, tIdx, 'note', e.target.value)}
+                                  placeholder="Optional note"
+                                  className="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-300 focus:outline-none focus:border-[#00b4d8]"
+                                />
+                              </div>
+                              <div className="sm:col-span-1 flex justify-end">
+                                <button
+                                  type="button"
+                                  onClick={() => handleRemoveDatePriceTier(dateStr, tIdx)}
+                                  className="p-1.5 text-slate-400 hover:text-rose-400 rounded-lg cursor-pointer"
+                                  title="Delete Tier"
+                                >
+                                  <Trash2 size={13} />
+                                </button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )
               })

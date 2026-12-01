@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { isAuthenticatedAdmin } from '@/lib/admin-auth'
 import { getAllAdminTrips, saveAdminTrip } from '@/lib/trips-store'
+import { revalidateTripPages } from '@/lib/revalidate-trips'
 
 export async function GET(req: NextRequest) {
   try {
@@ -100,6 +101,8 @@ export async function POST(req: NextRequest) {
     if (!result.success) {
       return NextResponse.json({ success: false, error: result.error || 'Failed to save' }, { status: 400 })
     }
+
+    revalidateTripPages(result.trip?.slug)
 
     return NextResponse.json({
       success: true,

@@ -3,6 +3,8 @@ import { TripsPage } from '@/app/trips-page'
 import { xmasNewYearTrips } from '@/lib/travel-data'
 import { getPublicTripsForPage } from '@/lib/trips-store'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Xmas & New Year Trips 2026-2027 | Festive Group Escapes | Travel Tribes',
   description: 'Celebrate Christmas & New Year with Travel Tribes. Exclusive festive batches to Gokarna, Coorg, Hampi, Udaipur and Spiti with fireworks, beach countdowns and parties.',

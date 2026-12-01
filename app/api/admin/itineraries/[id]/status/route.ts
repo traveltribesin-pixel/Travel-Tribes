@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { isAuthenticatedAdmin } from '@/lib/admin-auth'
 import { toggleAdminTripStatus } from '@/lib/trips-store'
+import { revalidateTripPages } from '@/lib/revalidate-trips'
 
 export async function POST(
   req: NextRequest,
@@ -19,6 +20,8 @@ export async function POST(
     if (!result.success) {
       return NextResponse.json({ success: false, error: 'Could not toggle itinerary status' }, { status: 400 })
     }
+
+    revalidateTripPages(id)
 
     return NextResponse.json({
       success: true,

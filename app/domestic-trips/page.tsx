@@ -3,6 +3,8 @@ import { TripsPage } from '@/app/trips-page'
 import { trips } from '@/lib/travel-data'
 import { getPublicTripsForPage } from '@/lib/trips-store'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Domestic Group Trips & Backpacking in India | Travel Tribes',
   description: 'Explore the best of India with Travel Tribes. Curated group tours to Meghalaya, Spiti Valley, Gokarna, Kerala, Rajasthan and more with like-minded travellers.',

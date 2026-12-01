@@ -3,6 +3,8 @@ import { TripsPage } from '@/app/trips-page'
 import { trips, type Trip, isWeekendTrip } from '@/lib/travel-data'
 import { getPublicTripsForPage } from '@/lib/trips-store'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Weekend Getaways & Short Trips from Mumbai & Pune | Travel Tribes',
   description: 'Quick 2-3 day weekend escapes from Mumbai and Pune. Explore Bhandardara lakeside camping, beach treks, and scenic road trips with Travel Tribes.',

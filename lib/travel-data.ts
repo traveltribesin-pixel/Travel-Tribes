@@ -45,6 +45,7 @@ export type Trip = {
   regularPackages?: TripPricingOption[]
   longWeekendPackages?: TripPricingOption[]
   festivePackages?: TripPricingOption[]
+  datePricingOverrides?: Record<string, TripPricingOption[]>
   doubleSharingRate?: number
   festiveDoubleSharingRate?: number
 

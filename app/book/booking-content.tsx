@@ -40,14 +40,15 @@ export type TravellerInfo = {
   email?: string
 }
 
-export function BookingContent() {
+export function BookingContent({ initialTrips }: { initialTrips?: Trip[] }) {
+  const allTrips = initialTrips && initialTrips.length > 0 ? initialTrips : trips
   const searchParams = useSearchParams()
   const tripParam = searchParams.get('trip')
   const dateParam = searchParams.get('date')
   const guestsParam = searchParams.get('guests')
 
   // Find selected trip or default to first
-  const initialTrip = trips.find((t) => t.slug === tripParam) || trips[0]
+  const initialTrip = allTrips.find((t) => t.slug === tripParam) || allTrips[0]
   const [selectedTrip, setSelectedTrip] = useState<Trip>(initialTrip)
 
   // Dates - Filtered exclusively for upcoming active departures
@@ -170,9 +171,10 @@ export function BookingContent() {
       guests,
       isDoubleSharing,
       paymentType,
-      couponCode: appliedCoupon
+      couponCode: appliedCoupon,
+      tripOverride: selectedTrip
     })
-  }, [selectedTrip.slug, selectedDate, selectedPackageIndex, guests, isDoubleSharing, paymentType, appliedCoupon])
+  }, [selectedTrip, selectedDate, selectedPackageIndex, guests, isDoubleSharing, paymentType, appliedCoupon])
 
   // Auto-reset double sharing selection when navigating to a trip or package without double sharing add-on
   useEffect(() => {
@@ -257,7 +259,7 @@ export function BookingContent() {
   }
 
   const handleTripChange = (slug: string) => {
-    const found = trips.find((t) => t.slug === slug)
+    const found = allTrips.find((t) => t.slug === slug)
     if (found) {
       setSelectedTrip(found)
       const primary = getTripPrimaryDate(found)

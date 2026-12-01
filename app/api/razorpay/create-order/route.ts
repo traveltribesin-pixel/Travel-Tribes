@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { calculateBookingPricing, sanitizeGuests } from '@/lib/pricing-calculator'
+import { getStoredTripBySlug } from '@/lib/trips-store'
 import { getRazorpayInstance, getRazorpayKeys } from '@/lib/razorpay'
 import { sendLeadToThriviaCRM } from '@/lib/thrivia-crm'
 
@@ -123,6 +124,7 @@ export async function POST(req: NextRequest) {
       isDoubleSharing,
       paymentType,
       couponCode,
+      tripOverride: getStoredTripBySlug(tripSlug) || undefined,
     })
 
     if (pricing.amountToPayToday <= 0) {

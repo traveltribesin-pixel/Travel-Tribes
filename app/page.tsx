@@ -19,6 +19,8 @@ import { GallerySection } from '@/components/gallery-section'
 import { BlogSection } from '@/components/blog-section'
 import { HomeCtaSection } from '@/components/home-cta-section'
 
+export const dynamic = 'force-dynamic'
+
 export default function Home() {
   const homeUpcoming = getPublicTripsForPage('home-upcoming')
   const homeIntl = getPublicTripsForPage('home-international')

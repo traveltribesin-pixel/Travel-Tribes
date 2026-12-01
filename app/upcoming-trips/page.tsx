@@ -4,6 +4,8 @@ import { trips } from '@/lib/travel-data'
 import { getPublicTripsForPage } from '@/lib/trips-store'
 import { isTripUpcoming } from '@/lib/date-utils'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Upcoming Group Trips in India and Abroad | Travel with Strangers | Travel Tribes',
   description: 'Join curated group trips across India and international with Travel Tribes. Meet like-minded travellers, explore amazing destinations and create unforgettable memories.',

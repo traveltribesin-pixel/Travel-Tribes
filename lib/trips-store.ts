@@ -275,6 +275,7 @@ export function saveAdminTrip(tripInput: Partial<AdminTrip>): {
       regularPackages: tripInput.regularPackages || [],
       festivePackages: tripInput.festivePackages || [],
       longWeekendPackages: tripInput.longWeekendPackages || [],
+      datePricingOverrides: tripInput.datePricingOverrides || {},
       pricingOptions: tripInput.pricingOptions || [],
       doubleSharingRate: typeof tripInput.doubleSharingRate === 'number' ? tripInput.doubleSharingRate : 1500,
       festiveDoubleSharingRate: tripInput.festiveDoubleSharingRate,
