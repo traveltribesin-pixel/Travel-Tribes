@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { isAuthenticatedAdmin } from '@/lib/admin-auth'
-import { getAdminTripByIdOrSlug, saveAdminTrip, deleteAdminTrip } from '@/lib/trips-store'
+import { getAdminTripByIdOrSlugAsync, saveAdminTripAsync, deleteAdminTripAsync } from '@/lib/trips-store'
 import { revalidateTripPages } from '@/lib/revalidate-trips'
 
 export async function GET(
@@ -16,7 +16,7 @@ export async function GET(
     const resolvedParams = await params
     const id = resolvedParams.id
 
-    const trip = getAdminTripByIdOrSlug(id)
+    const trip = await getAdminTripByIdOrSlugAsync(id)
     if (!trip) {
       return NextResponse.json({ success: false, error: 'Itinerary not found' }, { status: 404 })
     }
@@ -46,7 +46,7 @@ export async function PUT(
       return NextResponse.json({ success: false, error: 'Invalid itinerary data' }, { status: 400 })
     }
 
-    const result = saveAdminTrip({ ...body, id })
+    const result = await saveAdminTripAsync({ ...body, id })
     if (!result.success) {
       return NextResponse.json({ success: false, error: result.error || 'Failed to update' }, { status: 400 })
     }
@@ -77,7 +77,7 @@ export async function DELETE(
     const resolvedParams = await params
     const id = resolvedParams.id
 
-    const result = deleteAdminTrip(id)
+    const result = await deleteAdminTripAsync(id)
     if (!result.success) {
       return NextResponse.json({ success: false, error: 'Itinerary not found or could not be deleted' }, { status: 404 })
     }

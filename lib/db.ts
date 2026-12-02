@@ -75,6 +75,32 @@ export async function checkMongoStatus(): Promise<{
 }
 
 /**
+ * Reads all itineraries from MongoDB. Auto-seeds from seedTrips if the collection is empty.
+ * Returns null if MongoDB is unavailable so caller can fall back to local JSON store.
+ */
+export async function getAllTripsFromMongo(seedTrips?: AdminTrip[]): Promise<AdminTrip[] | null> {
+  try {
+    const col = await getItinerariesCollection()
+    if (!col) return null
+
+    const docs = await col.find({}, { projection: { _id: 0 } }).toArray()
+    if (docs.length > 0) {
+      return docs as AdminTrip[]
+    }
+
+    if (seedTrips && seedTrips.length > 0) {
+      await syncAllItinerariesToMongo(seedTrips)
+      return seedTrips
+    }
+
+    return []
+  } catch (err: any) {
+    console.warn('[Database] Could not read itineraries from MongoDB:', err?.message || err)
+    return null
+  }
+}
+
+/**
  * Syncs a single trip to MongoDB (upsert by id)
  */
 export async function syncTripToMongo(trip: AdminTrip): Promise<boolean> {
@@ -82,9 +108,10 @@ export async function syncTripToMongo(trip: AdminTrip): Promise<boolean> {
     const col = await getItinerariesCollection()
     if (!col) return false
 
+    const { _id, ...cleanTrip } = trip as AdminTrip & { _id?: unknown }
     await col.updateOne(
-      { id: trip.id },
-      { $set: trip },
+      { id: cleanTrip.id },
+      { $set: cleanTrip },
       { upsert: true }
     )
     return true
@@ -134,9 +161,10 @@ export async function syncAllItinerariesToMongo(trips: AdminTrip[]): Promise<{
 
     let synced = 0
     for (const trip of trips) {
+      const { _id, ...cleanTrip } = trip as AdminTrip & { _id?: unknown }
       await col.updateOne(
-        { id: trip.id },
-        { $set: trip },
+        { id: cleanTrip.id },
+        { $set: cleanTrip },
         { upsert: true }
       )
       synced++

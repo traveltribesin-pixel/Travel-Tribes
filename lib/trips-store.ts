@@ -3,7 +3,7 @@ import os from 'os'
 import path from 'path'
 import { trips as baseStaticTrips, type Trip, type TripPricingOption, isWeekendTrip } from './travel-data'
 import { TRIP_THRIVIA_EVENTS } from './thrivia-events'
-import { syncTripToMongo, deleteTripFromMongo, syncAllItinerariesToMongo } from './db'
+import { syncTripToMongo, deleteTripFromMongo, syncAllItinerariesToMongo, getAllTripsFromMongo } from './db'
 
 export interface TripPlacements {
   showOnHome: boolean
@@ -406,23 +406,20 @@ export function toggleAdminTripStatus(idOrSlug: string): { success: boolean; sta
   }
 }
 
-/**
- * Resolves published public trips for any specific page and section on the website
- */
-export function getPublicTripsForPage(
-  pageKey:
-    | 'home-upcoming'
-    | 'home-international'
-    | 'home-festive'
-    | 'upcoming'
-    | 'domestic'
-    | 'international'
-    | 'weekend'
-    | 'festive'
-    | 'corporate'
-    | 'all'
-): AdminTrip[] {
-  const all = getAllAdminTrips().filter((t) => t.status === 'published')
+export type PublicPageKey =
+  | 'home-upcoming'
+  | 'home-international'
+  | 'home-festive'
+  | 'upcoming'
+  | 'domestic'
+  | 'international'
+  | 'weekend'
+  | 'festive'
+  | 'corporate'
+  | 'all'
+
+function filterTripsForPage(allTrips: AdminTrip[], pageKey: PublicPageKey): AdminTrip[] {
+  const all = allTrips.filter((t) => t.status === 'published')
 
   switch (pageKey) {
     case 'home-upcoming':
@@ -462,6 +459,220 @@ export function getPublicTripsForPage(
     default:
       return all
   }
+}
+
+/**
+ * Resolves published public trips for any specific page and section on the website (sync local)
+ */
+export function getPublicTripsForPage(pageKey: PublicPageKey): AdminTrip[] {
+  return filterTripsForPage(getAllAdminTrips(), pageKey)
+}
+
+/**
+ * Loads all admin trips with MongoDB as primary source (auto-seeding if empty) and local JSON fallback
+ */
+export async function getAllAdminTripsAsync(): Promise<AdminTrip[]> {
+  const localTrips = getAllAdminTrips()
+  const mongoTrips = await getAllTripsFromMongo(localTrips)
+  if (mongoTrips && mongoTrips.length > 0) {
+    return mongoTrips
+  }
+  return localTrips
+}
+
+export async function getAdminTripByIdOrSlugAsync(idOrSlug: string): Promise<AdminTrip | null> {
+  if (!idOrSlug) return null
+  const tripsList = await getAllAdminTripsAsync()
+  const lower = idOrSlug.trim().toLowerCase()
+  return tripsList.find((t) => t.id.toLowerCase() === lower || t.slug.toLowerCase() === lower) || null
+}
+
+/**
+ * Async version of saveAdminTrip that awaits MongoDB persistence (required for serverless/Vercel)
+ */
+export async function saveAdminTripAsync(tripInput: Partial<AdminTrip>): Promise<{
+  success: boolean
+  trip: AdminTrip
+  isNew: boolean
+  mongoSynced?: boolean
+  error?: string
+}> {
+  try {
+    const list = await getAllAdminTripsAsync()
+    const nowIso = new Date().toISOString()
+
+    const rawSlug = (tripInput.slug || tripInput.title || 'untitled-trip')
+      .toLowerCase()
+      .trim()
+      .replace(/[^\w\s-]/g, '')
+      .replace(/[\s_-]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+
+    const id = tripInput.id || rawSlug
+    const existingIndex = list.findIndex(
+      (t) => t.id.toLowerCase() === id.toLowerCase() || t.slug.toLowerCase() === rawSlug.toLowerCase()
+    )
+    const isNew = existingIndex === -1
+
+    const defaultPlacements: TripPlacements = {
+      showOnHome: true,
+      homeSection: tripInput.region === 'International' ? 'international' : 'upcoming',
+      homeOrder: 10,
+      showOnUpcoming: true,
+      showOnWeekend: tripInput.region === 'Weekend',
+      showOnDomestic: tripInput.region === 'Domestic',
+      showOnInternational: tripInput.region === 'International',
+      showOnFestive: tripInput.region === 'Xmas & New Year',
+      showOnCorporate: false,
+      isFeatured: false
+    }
+
+    const mergedPlacements: TripPlacements = {
+      ...defaultPlacements,
+      ...(existingIndex >= 0 ? list[existingIndex].placements : {}),
+      ...(tripInput.placements || {})
+    }
+
+    const completeTrip: AdminTrip = {
+      id,
+      slug: tripInput.slug || rawSlug,
+      title: tripInput.title?.trim() || 'Untitled Trip',
+      location: tripInput.location?.trim() || 'India',
+      region: (tripInput.region as any) || 'Domestic',
+      date: tripInput.date || tripInput.dates?.[0] || 'Upcoming',
+      dates: tripInput.dates && tripInput.dates.length > 0 ? tripInput.dates : [tripInput.date || 'Upcoming'],
+      duration: tripInput.duration?.trim() || '3N/4D',
+      price: tripInput.price?.trim() || '₹9,999',
+      originalPrice: tripInput.originalPrice?.trim() || undefined,
+      image: tripInput.image?.trim() || '/image/travel-tribes-og-group.jpg',
+      alt: tripInput.alt?.trim() || `${tripInput.title || 'Trip'} Cover Image`,
+      tag: tripInput.tag?.trim() || 'Backpacking Trip',
+      description: tripInput.description?.trim() || '',
+      spots: tripInput.spots?.trim() || 'Available',
+      bookingAmount: tripInput.bookingAmount?.trim() || '₹4,000 / person',
+      pdfUrl: tripInput.pdfUrl?.trim() || undefined,
+      thriviaEventId: tripInput.thriviaEventId?.trim() || undefined,
+      isWeekend: Boolean(tripInput.isWeekend ?? tripInput.region === 'Weekend'),
+      status: tripInput.status || 'published',
+      placements: mergedPlacements,
+      highlights: tripInput.highlights || [],
+      itinerary: tripInput.itinerary || [],
+      inclusions: tripInput.inclusions || [],
+      exclusions: tripInput.exclusions || [],
+      thingsToCarry: tripInput.thingsToCarry || [],
+      policies: tripInput.policies || [],
+      gallery: tripInput.gallery || [],
+      reviews: tripInput.reviews || [],
+      regularPackages: tripInput.regularPackages || [],
+      festivePackages: tripInput.festivePackages || [],
+      longWeekendPackages: tripInput.longWeekendPackages || [],
+      datePricingOverrides: tripInput.datePricingOverrides || {},
+      pricingOptions: tripInput.pricingOptions || [],
+      doubleSharingRate: typeof tripInput.doubleSharingRate === 'number' ? tripInput.doubleSharingRate : 1500,
+      festiveDoubleSharingRate: tripInput.festiveDoubleSharingRate,
+      seoDescription: tripInput.seoDescription?.trim() || undefined,
+      seoKeywords: tripInput.seoKeywords || [],
+      createdAt: isNew ? nowIso : list[existingIndex].createdAt || nowIso,
+      updatedAt: nowIso,
+      isCustomOrAdminCreated: isNew ? true : list[existingIndex].isCustomOrAdminCreated ?? true
+    }
+
+    if (isNew) {
+      list.unshift(completeTrip)
+    } else {
+      list[existingIndex] = completeTrip
+    }
+
+    saveAdminTripsStore(list)
+    const mongoSynced = await syncTripToMongo(completeTrip)
+
+    return { success: true, trip: completeTrip, isNew, mongoSynced }
+  } catch (err: any) {
+    console.error('Error saving admin trip async:', err)
+    return {
+      success: false,
+      trip: tripInput as AdminTrip,
+      isNew: false,
+      error: err.message || 'Failed to save itinerary'
+    }
+  }
+}
+
+export async function deleteAdminTripAsync(idOrSlug: string): Promise<{ success: boolean; deletedSlug?: string }> {
+  try {
+    const list = await getAllAdminTripsAsync()
+    const lower = idOrSlug.trim().toLowerCase()
+    const idx = list.findIndex((t) => t.id.toLowerCase() === lower || t.slug.toLowerCase() === lower)
+    if (idx === -1) return { success: false }
+
+    const [deleted] = list.splice(idx, 1)
+    saveAdminTripsStore(list)
+    await deleteTripFromMongo(deleted.id || deleted.slug)
+
+    return { success: true, deletedSlug: deleted.slug }
+  } catch (err) {
+    console.error('Error deleting trip async:', err)
+    return { success: false }
+  }
+}
+
+export async function duplicateAdminTripAsync(idOrSlug: string): Promise<{ success: boolean; trip?: AdminTrip }> {
+  try {
+    const orig = await getAdminTripByIdOrSlugAsync(idOrSlug)
+    if (!orig) return { success: false }
+
+    const newSlug = `${orig.slug}-copy-${Date.now().toString().slice(-4)}`
+    const duplicated: Partial<AdminTrip> = {
+      ...orig,
+      id: newSlug,
+      slug: newSlug,
+      title: `${orig.title} (Copy)`,
+      status: 'draft',
+      isCustomOrAdminCreated: true
+    }
+
+    const res = await saveAdminTripAsync(duplicated)
+    return { success: res.success, trip: res.trip }
+  } catch (err) {
+    console.error('Error duplicating trip async:', err)
+    return { success: false }
+  }
+}
+
+export async function toggleAdminTripStatusAsync(idOrSlug: string): Promise<{ success: boolean; status?: string }> {
+  try {
+    const list = await getAllAdminTripsAsync()
+    const lower = idOrSlug.trim().toLowerCase()
+    const idx = list.findIndex((t) => t.id.toLowerCase() === lower || t.slug.toLowerCase() === lower)
+    if (idx === -1) return { success: false }
+
+    const trip = list[idx]
+    const newStatus = trip.status === 'published' ? 'draft' : 'published'
+    trip.status = newStatus
+    trip.updatedAt = new Date().toISOString()
+
+    list[idx] = trip
+    saveAdminTripsStore(list)
+    await syncTripToMongo(trip)
+
+    return { success: true, status: newStatus }
+  } catch (err) {
+    console.error('Error toggling trip status async:', err)
+    return { success: false }
+  }
+}
+
+export async function getPublicTripsForPageAsync(pageKey: PublicPageKey): Promise<AdminTrip[]> {
+  const all = await getAllAdminTripsAsync()
+  return filterTripsForPage(all, pageKey)
+}
+
+export async function getStoredTripBySlugAsync(slug: string): Promise<AdminTrip | null> {
+  if (!slug) return null
+  const tripsList = await getAllAdminTripsAsync()
+  const lower = slug.trim().toLowerCase()
+  const found = tripsList.find((t) => t.slug.toLowerCase() === lower)
+  return found || null
 }
 
 /**

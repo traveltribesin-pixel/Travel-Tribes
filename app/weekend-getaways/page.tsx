@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { TripsPage } from '@/app/trips-page'
 import { trips, type Trip, isWeekendTrip } from '@/lib/travel-data'
-import { getPublicTripsForPage } from '@/lib/trips-store'
+import { getPublicTripsForPageAsync } from '@/lib/trips-store'
 
 export const dynamic = 'force-dynamic'
 
@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   }
 }
 
-export default function Page() {
-  const storeTrips = getPublicTripsForPage('weekend')
+export default async function Page() {
+  const storeTrips = await getPublicTripsForPageAsync('weekend')
   const weekendTrips: Trip[] = storeTrips.length > 0 ? storeTrips : trips.filter((t) => isWeekendTrip(t))
   return (
     <TripsPage

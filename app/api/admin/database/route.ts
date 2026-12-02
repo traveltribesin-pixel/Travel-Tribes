@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { isAuthenticatedAdmin } from '@/lib/admin-auth'
 import { checkMongoStatus } from '@/lib/db'
-import { getAllAdminTrips, syncAllTripsToDatabase } from '@/lib/trips-store'
+import { getAllAdminTripsAsync, syncAllTripsToDatabase } from '@/lib/trips-store'
 
 export async function GET(req: NextRequest) {
   try {
@@ -11,7 +11,7 @@ export async function GET(req: NextRequest) {
     }
 
     const mongoStatus = await checkMongoStatus()
-    const allTrips = getAllAdminTrips()
+    const allTrips = await getAllAdminTripsAsync()
 
     return NextResponse.json({
       success: true,

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { isAuthenticatedAdmin } from '@/lib/admin-auth'
-import { duplicateAdminTrip } from '@/lib/trips-store'
+import { duplicateAdminTripAsync } from '@/lib/trips-store'
 
 export async function POST(
   req: NextRequest,
@@ -15,7 +15,7 @@ export async function POST(
     const resolvedParams = await params
     const id = resolvedParams.id
 
-    const result = duplicateAdminTrip(id)
+    const result = await duplicateAdminTripAsync(id)
     if (!result.success || !result.trip) {
       return NextResponse.json({ success: false, error: 'Could not duplicate itinerary' }, { status: 400 })
     }

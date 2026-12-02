@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { verifyRazorpaySignature, getRazorpayInstance } from '@/lib/razorpay'
 import { calculateBookingPricing, sanitizeGuests } from '@/lib/pricing-calculator'
-import { getStoredTripBySlug } from '@/lib/trips-store'
+import { getStoredTripBySlugAsync } from '@/lib/trips-store'
 import { sendEmail, getAdminEmails } from '@/lib/mail'
 import { appendToGoogleSheet } from '@/lib/google-sheets'
 import { sendLeadToThriviaCRM } from '@/lib/thrivia-crm'
@@ -159,7 +159,7 @@ export async function POST(req: NextRequest) {
       isDoubleSharing,
       paymentType,
       couponCode,
-      tripOverride: getStoredTripBySlug(tripSlug) || undefined,
+      tripOverride: (await getStoredTripBySlugAsync(tripSlug)) || undefined,
     })
 
     const expectedAmountInPaise = Math.round(authoritativePricing.amountToPayToday * 100)

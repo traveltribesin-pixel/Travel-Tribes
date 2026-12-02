@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import { BookingContent } from './booking-content'
-import { getPublicTripsForPage } from '@/lib/trips-store'
+import { getPublicTripsForPageAsync } from '@/lib/trips-store'
 
 export const dynamic = 'force-dynamic'
 
@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   description: 'Reserve your spot for epic backpacking trips across India with Travel Tribes.'
 }
 
-export default function BookPage() {
-  const dynamicTrips = getPublicTripsForPage('all')
+export default async function BookPage() {
+  const dynamicTrips = await getPublicTripsForPageAsync('all')
   return (
     <Suspense
       fallback={

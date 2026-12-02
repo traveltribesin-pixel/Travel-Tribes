@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { TripsPage } from '@/app/trips-page'
 import { xmasNewYearTrips } from '@/lib/travel-data'
-import { getPublicTripsForPage } from '@/lib/trips-store'
+import { getPublicTripsForPageAsync } from '@/lib/trips-store'
 
 export const dynamic = 'force-dynamic'
 
@@ -21,8 +21,8 @@ const categories = [
   { value: 'International', title: 'International' },
 ]
 
-export default function Page() {
-  const storeTrips = getPublicTripsForPage('festive')
+export default async function Page() {
+  const storeTrips = await getPublicTripsForPageAsync('festive')
   const sourceTrips = storeTrips.length > 0 ? storeTrips : xmasNewYearTrips
   const sortedXmasTrips = [
     ...sourceTrips.filter((t) => t.slug === 'spiti-valley-xmas-new-year-mumbai'),

@@ -1,5 +1,5 @@
 import { PageFrame } from '@/components/site-shell'
-import { getPublicTripsForPage } from '@/lib/trips-store'
+import { getPublicTripsForPageAsync } from '@/lib/trips-store'
 import { Newsletter } from '@/components/trip-components'
 import { HeroSection } from '@/components/hero-section'
 import { BrandValuesSection } from '@/components/brand-values-section'
@@ -21,10 +21,12 @@ import { HomeCtaSection } from '@/components/home-cta-section'
 
 export const dynamic = 'force-dynamic'
 
-export default function Home() {
-  const homeUpcoming = getPublicTripsForPage('home-upcoming')
-  const homeIntl = getPublicTripsForPage('home-international')
-  const homeDomestic = getPublicTripsForPage('domestic')
+export default async function Home() {
+  const [homeUpcoming, homeIntl, homeDomestic] = await Promise.all([
+    getPublicTripsForPageAsync('home-upcoming'),
+    getPublicTripsForPageAsync('home-international'),
+    getPublicTripsForPageAsync('domestic')
+  ])
 
   return (
     <PageFrame>

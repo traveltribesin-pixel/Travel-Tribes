@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { isAuthenticatedAdmin } from '@/lib/admin-auth'
-import { getAllAdminTrips, saveAdminTrip } from '@/lib/trips-store'
+import { getAllAdminTripsAsync, saveAdminTripAsync } from '@/lib/trips-store'
 import { revalidateTripPages } from '@/lib/revalidate-trips'
 
 export async function GET(req: NextRequest) {
@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'Unauthorized admin access' }, { status: 401 })
     }
 
-    const trips = getAllAdminTrips()
+    const trips = await getAllAdminTripsAsync()
     const { searchParams } = new URL(req.url)
     const search = searchParams.get('q')?.toLowerCase()
     const region = searchParams.get('region')
@@ -97,7 +97,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'Trip Title and Starting Price are required' }, { status: 400 })
     }
 
-    const result = saveAdminTrip(body)
+    const result = await saveAdminTripAsync(body)
     if (!result.success) {
       return NextResponse.json({ success: false, error: result.error || 'Failed to save' }, { status: 400 })
     }
