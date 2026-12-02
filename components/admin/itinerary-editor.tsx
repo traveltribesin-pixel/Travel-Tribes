@@ -564,13 +564,20 @@ export function ItineraryEditor({ initialData, isNew = false }: ItineraryEditorP
         setFormData(data.trip)
       }
 
-      setMessage({
-        type: 'success',
-        text:
-          (data.trip?.status || preparedData.status) === 'published'
-            ? 'Itinerary saved & published live on website!'
-            : 'Itinerary saved as draft!'
-      })
+      if (data.mongoSynced === false) {
+        setMessage({
+          type: 'error',
+          text: 'Saved locally, but MongoDB is NOT connected! Live website on Vercel will not update until a valid MONGODB_URI is set.'
+        })
+      } else {
+        setMessage({
+          type: 'success',
+          text:
+            (data.trip?.status || preparedData.status) === 'published'
+              ? 'Itinerary saved & published live to MongoDB!'
+              : 'Itinerary saved as draft to MongoDB!'
+        })
+      }
 
       router.refresh()
 

@@ -56,7 +56,8 @@ export async function PUT(
     return NextResponse.json({
       success: true,
       message: 'Itinerary updated successfully',
-      trip: result.trip
+      trip: result.trip,
+      mongoSynced: result.mongoSynced
     })
   } catch (error: any) {
     console.error('API Admin Itinerary PUT error:', error)

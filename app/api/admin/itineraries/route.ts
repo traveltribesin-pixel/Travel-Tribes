@@ -108,7 +108,8 @@ export async function POST(req: NextRequest) {
       success: true,
       message: result.isNew ? 'Itinerary created successfully' : 'Itinerary updated successfully',
       trip: result.trip,
-      isNew: result.isNew
+      isNew: result.isNew,
+      mongoSynced: result.mongoSynced
     })
   } catch (error: any) {
     console.error('API Admin Itineraries POST error:', error)
