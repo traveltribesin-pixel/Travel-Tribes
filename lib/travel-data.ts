@@ -5470,7 +5470,7 @@ const baseTrips: Trip[] = [
       'Dec 03–07, 2026',
       'Dec 10–14, 2026',
       'Dec 17–21, 2026',
-      'Dec 24–28, 2026 (Christmas Special - Sold Out)',
+      'Dec 24–28, 2026 (Christmas Special)',
       'Dec 29–Jan 02, 2027 (New Year Special)',
       'Jan 14–18, 2027 (Long Weekend)',
       'Jan 23–27, 2027 (Long Weekend)',

@@ -6894,7 +6894,7 @@
         "Dec 03–07, 2026",
         "Dec 10–14, 2026",
         "Dec 17–21, 2026",
-        "Dec 24–28, 2026 (Christmas Special - Sold Out)",
+        "Dec 24–28, 2026 (Christmas Special)",
         "Dec 29–Jan 02, 2027 (New Year Special)",
         "Jan 14–18, 2027 (Long Weekend)",
         "Jan 23–27, 2027 (Long Weekend)",
@@ -7281,7 +7281,7 @@
       },
       "thriviaEventId": "6ad31a31a4173ffeb1395a65",
       "createdAt": "2026-11-23T10:28:43.047Z",
-      "updatedAt": "2026-12-01T15:17:57.304Z",
+      "updatedAt": "2026-12-02T05:58:20.970Z",
       "isCustomOrAdminCreated": false
     },
     {
@@ -10393,5 +10393,5 @@
       "isCustomOrAdminCreated": false
     }
   ],
-  "updatedAt": "2026-12-01T15:17:57.304Z"
+  "updatedAt": "2026-12-02T05:58:21.070Z"
 }
