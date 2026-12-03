@@ -8,8 +8,6 @@ interface SendMailOptions {
   replyTo?: string
 }
 
-let cachedTransporter: Transporter | null = null
-
 export function getTransporter(): Transporter | null {
   const user = (process.env.SMTP_EMAIL || process.env.GMAIL_USER || '').trim()
   const pass = (process.env.SMTP_PASSWORD || process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '')
@@ -18,26 +16,21 @@ export function getTransporter(): Transporter | null {
     return null
   }
 
-  if (!cachedTransporter) {
-    cachedTransporter = nodemailer.createTransport({
-      service: 'gmail',
-      host: process.env.SMTP_HOST || 'smtp.gmail.com',
-      port: Number(process.env.SMTP_PORT) || 465,
-      secure: true,
-      auth: {
-        user,
-        pass,
-      },
-      pool: true,
-      maxConnections: 3,
-      maxMessages: 100,
-      connectionTimeout: 10000,
-      greetingTimeout: 10000,
-      socketTimeout: 15000,
-    })
-  }
-
-  return cachedTransporter
+  // Create a fresh non-pooled transporter per invocation so serverless lambdas (Vercel/Render)
+  // never reuse stale/closed Gmail sockets across frozen containers.
+  const port = Number(process.env.SMTP_PORT) || 465
+  return nodemailer.createTransport({
+    host: process.env.SMTP_HOST || 'smtp.gmail.com',
+    port,
+    secure: port === 465,
+    auth: {
+      user,
+      pass,
+    },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
+  })
 }
 
 /**
