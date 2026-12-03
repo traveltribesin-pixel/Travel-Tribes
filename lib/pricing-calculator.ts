@@ -352,10 +352,13 @@ export function calculateBookingPricing(params: {
   const rawAdvanceTotal = advancePerPerson * guests
   const advanceTotal = Math.min(rawAdvanceTotal, grandTotal)
 
-  // 9. Payment Type & Discount (₹500 off per person strictly for full payment on eligible non-weekend trips)
-  // CRITICAL BUSINESS RULE: Trips that are Weekend Getaways are strictly NOT eligible for the ₹500 full payment discount anywhere!
+  // 9. Payment Type & Discount (₹500 off per person strictly for full payment on eligible non-weekend trips without a coupon)
+  // CRITICAL BUSINESS RULE:
+  // 1) Weekend Getaways are strictly NOT eligible for the ₹500 full payment discount anywhere.
+  // 2) If a valid coupon code is applied, the ₹500 full payment discount MUST NOT be applied (both discounts never stack).
   const isWeekend = isWeekendTrip(trip)
-  const isFullPaymentDiscountEligible = !isWeekend
+  const hasValidCoupon = couponValidation.valid && couponDiscount > 0
+  const isFullPaymentDiscountEligible = !isWeekend && !hasValidCoupon
 
   const paymentType: 'advance' | 'full' = params.paymentType === 'full' ? 'full' : 'advance'
   const isFullPayment = paymentType === 'full'

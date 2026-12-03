@@ -1077,7 +1077,7 @@ export function BookingContent({ initialTrips }: { initialTrips?: Trip[] }) {
 
                   <div className="flex justify-between items-center pt-2 border-t border-slate-100">
                     <span className="text-slate-600 font-medium">Trip Subtotal</span>
-                    <span className={`font-bold ${isFullPayment ? 'line-through text-slate-400' : 'text-slate-800'}`}>
+                    <span className={`font-bold ${isFullPayment && fullPaymentDiscount > 0 ? 'line-through text-slate-400' : 'text-slate-800'}`}>
                       ₹{grandTotal.toLocaleString('en-IN')}
                     </span>
                   </div>
