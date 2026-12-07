@@ -3,6 +3,8 @@ import type { AdminTrip } from './trips-store'
 
 let cachedClient: MongoClient | null = null
 let cachedDb: Db | null = null
+let lastMongoFailureAt = 0
+const MONGO_RETRY_COOLDOWN_MS = 60000
 
 const MONGODB_URI = process.env.MONGODB_URI || ''
 
@@ -15,22 +17,28 @@ export async function getMongoDb(): Promise<Db | null> {
     return cachedDb
   }
 
+  if (lastMongoFailureAt && Date.now() - lastMongoFailureAt < MONGO_RETRY_COOLDOWN_MS) {
+    return null
+  }
+
   try {
     if (!cachedClient) {
       cachedClient = new MongoClient(MONGODB_URI, {
-        serverSelectionTimeoutMS: 4000,
-        connectTimeoutMS: 4000,
-        maxPoolSize: 10
+        serverSelectionTimeoutMS: 2500,
+        connectTimeoutMS: 2500,
+        maxPoolSize: 5
       })
       await cachedClient.connect()
     }
 
     cachedDb = cachedClient.db()
+    lastMongoFailureAt = 0
     return cachedDb
   } catch (error: any) {
     console.warn('[Database] MongoDB connection not available, operating in resilient local mode:', error?.message || error)
     cachedClient = null
     cachedDb = null
+    lastMongoFailureAt = Date.now()
     return null
   }
 }
