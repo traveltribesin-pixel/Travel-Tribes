@@ -2,6 +2,7 @@
  * Google Sheets Auto-Sync Helper
  * Sends form submissions asynchronously to Google Apps Script Webhook
  */
+import { ensureIpv4First } from './network'
 
 export async function appendToGoogleSheet(data: Record<string, any>): Promise<{ success: boolean; error?: string }> {
   const webhookUrl = process.env.GOOGLE_SHEET_WEBHOOK_URL
@@ -12,6 +13,7 @@ export async function appendToGoogleSheet(data: Record<string, any>): Promise<{ 
   }
 
   try {
+    ensureIpv4First()
     const payload = {
       ...data,
       timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
@@ -24,7 +26,8 @@ export async function appendToGoogleSheet(data: Record<string, any>): Promise<{ 
         'Content-Type': 'application/json'
       },
       body: JSON.stringify(payload),
-      redirect: 'follow'
+      redirect: 'follow',
+      signal: AbortSignal.timeout(12000)
     })
 
     if (!response.ok) {

@@ -3,6 +3,7 @@
  * Dispatches captured leads, inquiries, and booking records to Thrivia CRM (thrivia.io).
  * Endpoint: https://api.thrivia.io/api/webforms/ingest
  */
+import { ensureIpv4First } from './network'
 
 export interface ThriviaLeadInput {
   name: string
@@ -103,13 +104,15 @@ export async function sendLeadToThriviaCRM(
   }
 
   try {
+    ensureIpv4First()
     const res = await fetch(endpoint, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'X-Thrivia-Key': apiKey
       },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(12000)
     })
 
     const resJson = await res.json().catch(() => null)

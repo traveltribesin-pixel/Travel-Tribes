@@ -182,7 +182,7 @@ export async function POST(req: NextRequest) {
     const order = await razorpay.orders.create(orderOptions)
 
     // Push Lead to Thrivia CRM so sales team can follow up even if user drops before payment completion
-    sendLeadToThriviaCRM({
+    await sendLeadToThriviaCRM({
       name: fullName,
       phone,
       email,

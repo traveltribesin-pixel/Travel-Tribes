@@ -1,4 +1,5 @@
 import nodemailer, { type Transporter } from 'nodemailer'
+import { ensureIpv4First } from './network'
 
 interface SendMailOptions {
   to: string | string[]
@@ -9,6 +10,7 @@ interface SendMailOptions {
 }
 
 export function getTransporter(): Transporter | null {
+  ensureIpv4First()
   const user = (process.env.SMTP_EMAIL || process.env.GMAIL_USER || '').trim()
   const pass = (process.env.SMTP_PASSWORD || process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '')
 
