@@ -27,7 +27,9 @@ import {
   Shield,
   Star,
   ExternalLink,
+  ChevronLeft,
   ChevronRight,
+  GripVertical,
   Globe,
   Sliders,
   Check
@@ -477,6 +479,8 @@ export function ItineraryEditor({ initialData, isNew = false }: ItineraryEditorP
   // Gallery items management
   const [newGalleryImg, setNewGalleryImg] = useState('')
   const [newGalleryAlt, setNewGalleryAlt] = useState('')
+  const [draggedGalleryIndex, setDraggedGalleryIndex] = useState<number | null>(null)
+  const [dragOverGalleryIndex, setDragOverGalleryIndex] = useState<number | null>(null)
 
   const handleAddGalleryItem = () => {
     if (!newGalleryImg.trim()) return
@@ -489,6 +493,22 @@ export function ItineraryEditor({ initialData, isNew = false }: ItineraryEditorP
 
   const handleRemoveGalleryItem = (index: number) => {
     const current = (formData.gallery || []).filter((_, i) => i !== index)
+    setFormData((prev) => ({ ...prev, gallery: current }))
+  }
+
+  const handleMoveGalleryItem = (fromIndex: number, toIndex: number) => {
+    const current = [...(formData.gallery || [])]
+    if (
+      fromIndex === toIndex ||
+      fromIndex < 0 ||
+      toIndex < 0 ||
+      fromIndex >= current.length ||
+      toIndex >= current.length
+    ) {
+      return
+    }
+    const [moved] = current.splice(fromIndex, 1)
+    current.splice(toIndex, 0, moved)
     setFormData((prev) => ({ ...prev, gallery: current }))
   }
 
@@ -1628,7 +1648,9 @@ export function ItineraryEditor({ initialData, isNew = false }: ItineraryEditorP
             <div className="flex items-center justify-between">
               <div>
                 <div className="text-xs font-bold text-white">Pictures Perfect Photo Gallery</div>
-                <div className="text-[10px] text-slate-400">Curated photo slider on the itinerary page</div>
+                <div className="text-[10px] text-slate-400">
+                  Curated photo slider on the itinerary page · Drag cards or use arrows to reorder
+                </div>
               </div>
             </div>
 
@@ -1661,21 +1683,91 @@ export function ItineraryEditor({ initialData, isNew = false }: ItineraryEditorP
 
             {/* Gallery Items Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {(formData.gallery || []).map((item, idx) => (
-                <div key={idx} className="relative group rounded-xl overflow-hidden border border-slate-700 bg-slate-900 h-28">
-                  <img src={item.image} alt={item.alt} className="w-full h-full object-cover" />
-                  <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity p-2 flex flex-col justify-between text-[10px] text-white">
-                    <p className="truncate">{item.alt}</p>
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveGalleryItem(idx)}
-                      className="self-end p-1 text-rose-400 hover:text-rose-300"
-                    >
-                      <Trash2 size={13} />
-                    </button>
+              {(formData.gallery || []).map((item, idx) => {
+                const isDragging = draggedGalleryIndex === idx
+                const isDragOver = dragOverGalleryIndex === idx && draggedGalleryIndex !== idx
+                const totalItems = (formData.gallery || []).length
+                return (
+                  <div
+                    key={`${item.image}-${idx}`}
+                    draggable
+                    onDragStart={(e) => {
+                      setDraggedGalleryIndex(idx)
+                      e.dataTransfer.effectAllowed = 'move'
+                    }}
+                    onDragOver={(e) => {
+                      e.preventDefault()
+                      e.dataTransfer.dropEffect = 'move'
+                      if (dragOverGalleryIndex !== idx) {
+                        setDragOverGalleryIndex(idx)
+                      }
+                    }}
+                    onDrop={(e) => {
+                      e.preventDefault()
+                      if (draggedGalleryIndex !== null && draggedGalleryIndex !== idx) {
+                        handleMoveGalleryItem(draggedGalleryIndex, idx)
+                      }
+                      setDraggedGalleryIndex(null)
+                      setDragOverGalleryIndex(null)
+                    }}
+                    onDragEnd={() => {
+                      setDraggedGalleryIndex(null)
+                      setDragOverGalleryIndex(null)
+                    }}
+                    className={`relative group rounded-xl overflow-hidden border bg-slate-900 h-28 cursor-grab active:cursor-grabbing transition-all select-none ${
+                      isDragging
+                        ? 'opacity-50 scale-[0.98] border-[#00b4d8]'
+                        : isDragOver
+                          ? 'border-[#00b4d8] ring-2 ring-[#00b4d8]/50 scale-[1.02]'
+                          : 'border-slate-700'
+                    }`}
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      draggable={false}
+                      className="w-full h-full object-cover pointer-events-none"
+                    />
+                    <div className="absolute top-1.5 left-1.5 z-10 flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-black/70 text-[10px] font-bold text-white border border-white/10">
+                      <GripVertical size={11} className="text-[#00b4d8]" />
+                      <span>#{idx + 1}</span>
+                    </div>
+                    <div className="absolute inset-0 bg-black/65 opacity-0 group-hover:opacity-100 transition-opacity p-2 pt-7 flex flex-col justify-between text-[10px] text-white">
+                      <p className="truncate">{item.alt}</p>
+                      <div className="flex items-center justify-between gap-1">
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            disabled={idx === 0}
+                            onClick={() => handleMoveGalleryItem(idx, idx - 1)}
+                            title="Move left"
+                            className="p-1 rounded bg-slate-800/90 hover:bg-slate-700 text-slate-200 disabled:opacity-30 cursor-pointer"
+                          >
+                            <ChevronLeft size={12} />
+                          </button>
+                          <button
+                            type="button"
+                            disabled={idx === totalItems - 1}
+                            onClick={() => handleMoveGalleryItem(idx, idx + 1)}
+                            title="Move right"
+                            className="p-1 rounded bg-slate-800/90 hover:bg-slate-700 text-slate-200 disabled:opacity-30 cursor-pointer"
+                          >
+                            <ChevronRight size={12} />
+                          </button>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveGalleryItem(idx)}
+                          title="Remove photo"
+                          className="p-1 rounded bg-slate-800/90 hover:bg-rose-500/20 text-rose-400 hover:text-rose-300 cursor-pointer"
+                        >
+                          <Trash2 size={13} />
+                        </button>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              ))}
+                )
+              })}
             </div>
           </div>
         </div>

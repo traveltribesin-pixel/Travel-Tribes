@@ -3,24 +3,25 @@
 import { useState, useRef, useEffect, useCallback, useMemo } from 'react'
 import { Star, ChevronLeft, ChevronRight, MessageSquareQuote } from 'lucide-react'
 import { testimonials } from '@/lib/travel-data'
+import type { TripReview } from '@/lib/travel-data'
 import { ReviewCard } from '@/components/trip-components'
 
-export function ReviewsSection() {
+export function ReviewsSection({ reviews = testimonials }: { reviews?: TripReview[] } = {}) {
   const [selectedDestination, setSelectedDestination] = useState<string>('All')
   const [isPaused, setIsPaused] = useState(false)
   const sliderRef = useRef<HTMLDivElement>(null)
 
   const filterTabs = [
-    { label: 'All Reviews', value: 'All', count: testimonials.length },
-    { label: 'Gokarna', value: 'Gokarna', count: testimonials.filter(t => t.detail?.includes('Gokarna')).length },
-    { label: 'Coorg', value: 'Coorg', count: testimonials.filter(t => t.detail?.includes('Coorg')).length },
-    { label: 'Udaipur', value: 'Udaipur', count: testimonials.filter(t => t.detail?.includes('Udaipur')).length },
+    { label: 'All Reviews', value: 'All', count: reviews.length },
+    { label: 'Gokarna', value: 'Gokarna', count: reviews.filter(t => t.detail?.includes('Gokarna')).length },
+    { label: 'Coorg', value: 'Coorg', count: reviews.filter(t => t.detail?.includes('Coorg')).length },
+    { label: 'Udaipur', value: 'Udaipur', count: reviews.filter(t => t.detail?.includes('Udaipur')).length },
   ]
 
   const filteredReviews = useMemo(() => {
-    if (selectedDestination === 'All') return testimonials
-    return testimonials.filter(t => t.detail?.toLowerCase().includes(selectedDestination.toLowerCase()))
-  }, [selectedDestination])
+    if (selectedDestination === 'All') return reviews
+    return reviews.filter(t => t.detail?.toLowerCase().includes(selectedDestination.toLowerCase()))
+  }, [selectedDestination, reviews])
 
   const slide = useCallback((direction: 'left' | 'right') => {
     if (!sliderRef.current) return

@@ -2,10 +2,9 @@
   "itineraries": [
     {
       "id": "bhandardara-lakeside-camping",
-      "slug": "bhandardara-lakeside-camping",
-      "title": "Bhandardara Lakeside Camping",
-      "location": "Bhandardara · Arthur Lake · Kasara · Maharashtra",
-      "region": "Weekend",
+      "alt": "Bhandardara Lakeside Camping — Arthur Lake Sunset Views, Tents & Bonfire",
+      "bookingAmount": "₹500 / person",
+      "createdAt": "2026-11-22T12:28:43.046Z",
       "date": "Nov 07–08, 2026",
       "dates": [
         "Nov 07–08, 2026",
@@ -26,29 +25,50 @@
         "Feb 20–21, 2027",
         "Feb 27–28, 2027"
       ],
-      "duration": "2D/1N",
-      "price": "₹1,299",
-      "image": "/image/Bhandardara/arthur_lake_sunset.jpg",
-      "alt": "Bhandardara Lakeside Camping — Arthur Lake Sunset Views, Tents & Bonfire",
-      "tag": "Weekend Escape",
       "description": "Experience the perfect weekend escape with Travel Tribes at Bhandardara Lakeside Camping! Stay at a beautiful lakefront campsite with stunning sunset views, peaceful surroundings, and mountains all around. Enjoy a relaxing lakeside experience with boating, a refreshing lake dip, delicious homely meals, BBQ starters, and a cozy bonfire under the stars. Spend the evening enjoying live music, fun engagement activities, indoor games, and conversations with fellow travellers. Whether you’re travelling solo, with your partner, or with friends, Bhandardara Lakeside Camping is the perfect way to unwind, connect with nature, and find your tribe.",
-      "spots": "Available",
-      "bookingAmount": "₹999 / person",
-      "thriviaEventId": "6af348849b85caba6f0e86c1",
-      "isWeekend": true,
-      "status": "published",
-      "placements": {
-        "showOnHome": true,
-        "homeSection": "upcoming",
-        "homeOrder": 10,
-        "showOnUpcoming": true,
-        "showOnWeekend": true,
-        "showOnDomestic": false,
-        "showOnInternational": false,
-        "showOnFestive": false,
-        "showOnCorporate": false,
-        "isFeatured": false
-      },
+      "doubleSharingRate": 0,
+      "duration": "2D/1N",
+      "exclusions": [
+        "Travel expenses to and from the campsite for direct-to-campsite participants",
+        "Lunch on Day 1 and Day 2",
+        "Personal purchases, including snacks, bottled water, and soft drinks",
+        "Additional boating or adventure activities not mentioned in the inclusions",
+        "Medical or emergency expenses",
+        "Extra bedding or private tent requests, where additional charges apply",
+        "Personal insurance",
+        "GST 5%",
+        "Anything not specifically mentioned under inclusions"
+      ],
+      "gallery": [
+        {
+          "image": "/image/Bhandardara/arthur_lake_sunset.jpg",
+          "alt": "Sunset View over Arthur Lake, Bhandardara"
+        },
+        {
+          "image": "/image/Bhandardara/arthur_lake_panoramic.jpg",
+          "alt": "Arthur Lake Waterfront & Mountains"
+        },
+        {
+          "image": "/image/Bhandardara/lake_shore.jpg",
+          "alt": "Lakeside Camping Tents by Arthur Lake"
+        },
+        {
+          "image": "/image/Bhandardara/bhandardara_sunrise.jpg",
+          "alt": "Sunrise over Bhandardara Backwaters"
+        },
+        {
+          "image": "/image/Bhandardara/arthur_lake_waters.jpg",
+          "alt": "Boating and Waters of Arthur Lake"
+        },
+        {
+          "image": "/image/Bhandardara/bonfire.jpg",
+          "alt": "Bonfire & Acoustic Jamming Under the Stars"
+        },
+        {
+          "image": "/image/Bhandardara/bhandardara_landscape.jpg",
+          "alt": "Scenic Sahyadri Mountains at Bhandardara"
+        }
+      ],
       "highlights": [
         "Beautiful lakeside campsite with scenic sunset views",
         "Comfortable tent stay with bedding",
@@ -65,6 +85,26 @@
         "Kasara station pickup and drop option",
         "Free parking for direct travellers"
       ],
+      "image": "/image/Bhandardara/arthur_lake_sunset.jpg",
+      "inclusions": [
+        "Kasara Station to campsite and return transportation for Kasara package participants",
+        "Lakeside tent accommodation on a double-sharing basis",
+        "Foam mattress, and blanket",
+        "Evening hi-tea and snacks",
+        "Veg/non-veg BBQ starters",
+        "Unlimited veg/non-veg dinner",
+        "Breakfast",
+        "Boating experience at Bhandardara Lake",
+        "Bonfire session under the stars",
+        "Group engagement activities and icebreakers",
+        "Clean washrooms at the campsite",
+        "Lakefront campsite with scenic sunset views",
+        "Expert coordinators and support team throughout the trip",
+        "Free parking for direct travellers",
+        "Lakeside Swimming with Life Jacket"
+      ],
+      "isCustomOrAdminCreated": false,
+      "isWeekend": true,
       "itinerary": [
         {
           "id": "bhandardara-day-1",
@@ -100,42 +140,19 @@
           ]
         }
       ],
-      "inclusions": [
-        "Kasara Station to campsite and return transportation for Kasara package participants",
-        "Lakeside tent accommodation on a double-sharing basis",
-        "Foam mattress, and blanket",
-        "Evening hi-tea and snacks",
-        "Veg/non-veg BBQ starters",
-        "Unlimited veg/non-veg dinner",
-        "Breakfast",
-        "Boating experience at Bhandardara Lake",
-        "Bonfire session under the stars",
-        "Group engagement activities and icebreakers",
-        "Clean washrooms at the campsite",
-        "Lakefront campsite with scenic sunset views",
-        "Expert coordinators and support team throughout the trip",
-        "Free parking for direct travellers",
-        "Lakeside Swimming with Life Jacket"
-      ],
-      "exclusions": [
-        "Travel expenses to and from the campsite for direct-to-campsite participants",
-        "Lunch on Day 1 and Day 2",
-        "Personal purchases, including snacks, bottled water, and soft drinks",
-        "Additional boating or adventure activities not mentioned in the inclusions",
-        "Medical or emergency expenses",
-        "Extra bedding or private tent requests, where additional charges apply",
-        "Personal insurance",
-        "GST 5%",
-        "Anything not specifically mentioned under inclusions"
-      ],
-      "thingsToCarry": [
-        "Valid government-issued photo ID",
-        "Extra clothes",
-        "A jacket or hoodie",
-        "A towel and toiletries",
-        "Personal medicines",
-        "Power bank"
-      ],
+      "location": "Bhandardara · Arthur Lake · Kasara · Maharashtra",
+      "placements": {
+        "showOnHome": true,
+        "homeSection": "upcoming",
+        "homeOrder": 10,
+        "showOnUpcoming": true,
+        "showOnWeekend": true,
+        "showOnDomestic": false,
+        "showOnInternational": false,
+        "showOnFestive": false,
+        "showOnCorporate": false,
+        "isFeatured": false
+      },
       "policies": [
         "Carry valid government-issued photo ID.",
         "Tent accommodation is on a sharing basis. Private tent requests are subject to availability and may incur additional charges.",
@@ -151,54 +168,7 @@
         "Participants are responsible for their personal belongings.",
         "Any damage to campsite property may be chargeable."
       ],
-      "gallery": [
-        {
-          "image": "/image/Bhandardara/arthur_lake_sunset.jpg",
-          "alt": "Sunset View over Arthur Lake, Bhandardara"
-        },
-        {
-          "image": "/image/Bhandardara/arthur_lake_panoramic.jpg",
-          "alt": "Arthur Lake Waterfront & Mountains"
-        },
-        {
-          "image": "/image/Bhandardara/lake_shore.jpg",
-          "alt": "Lakeside Camping Tents by Arthur Lake"
-        },
-        {
-          "image": "/image/Bhandardara/bhandardara_sunrise.jpg",
-          "alt": "Sunrise over Bhandardara Backwaters"
-        },
-        {
-          "image": "/image/Bhandardara/arthur_lake_waters.jpg",
-          "alt": "Boating and Waters of Arthur Lake"
-        },
-        {
-          "image": "/image/Bhandardara/bonfire.jpg",
-          "alt": "Bonfire & Acoustic Jamming Under the Stars"
-        },
-        {
-          "image": "/image/Bhandardara/bhandardara_landscape.jpg",
-          "alt": "Scenic Sahyadri Mountains at Bhandardara"
-        }
-      ],
-      "reviews": [],
-      "regularPackages": [
-        {
-          "label": "Direct to Campsite",
-          "price": "₹1,299 / person"
-        },
-        {
-          "label": "Kasara Pickup and Drop",
-          "price": "₹1,899 / person"
-        },
-        {
-          "label": "Mumbai to Mumbai",
-          "price": "₹2,699 / person"
-        }
-      ],
-      "festivePackages": [],
-      "longWeekendPackages": [],
-      "datePricingOverrides": {},
+      "price": "₹1,299",
       "pricingOptions": [
         {
           "label": "Direct to Campsite",
@@ -213,7 +183,21 @@
           "price": "₹2,699 / person"
         }
       ],
-      "doubleSharingRate": 0,
+      "region": "Weekend",
+      "regularPackages": [
+        {
+          "label": "Direct to Campsite",
+          "price": "₹1,299 / person"
+        },
+        {
+          "label": "Kasara Pickup and Drop",
+          "price": "₹1,899 / person"
+        },
+        {
+          "label": "Mumbai to Mumbai",
+          "price": "₹2,699 / person"
+        }
+      ],
       "seoDescription": "Escape to Bhandardara Lakeside Camping with Travel Tribes. Enjoy a scenic lakeside tent stay, boating, sunset views, BBQ starters, bonfire, live music, games, dinner, and breakfast. Choose the Kasara pickup-and-drop package or travel directly to the campsite for a relaxing weekend surrounded by nature.",
       "seoKeywords": [
         "Bhandardara camping",
@@ -227,15 +211,35 @@
         "group camping near Mumbai",
         "Travel Tribes camping"
       ],
-      "createdAt": "2026-11-22T12:28:43.046Z",
-      "updatedAt": "2026-12-02T09:34:28.284Z",
-      "isCustomOrAdminCreated": false
+      "slug": "bhandardara-lakeside-camping",
+      "status": "published",
+      "tag": "Weekend Escape",
+      "thingsToCarry": [
+        "Valid government-issued photo ID",
+        "Extra clothes",
+        "A jacket or hoodie",
+        "A towel and toiletries",
+        "Personal medicines",
+        "Power bank"
+      ],
+      "thriviaEventId": "6af348849b85caba6f0e86c1",
+      "title": "Bhandardara Lakeside Camping",
+      "updatedAt": "2026-12-09T13:18:20.461Z",
+      "datePricingOverrides": {},
+      "festiveDoubleSharingRate": null,
+      "festivePackages": [],
+      "longWeekendPackages": [],
+      "originalPrice": null,
+      "pdfUrl": null,
+      "reviews": [],
+      "spots": "Available"
     },
     {
       "id": "alibaug-private-beach-camping",
-      "alt": "Alibaug Private Beach Camping — Revdanda Beach Sunset, Tents & Bonfire",
-      "bookingAmount": "₹999 / person",
-      "createdAt": "2026-11-22T13:28:43.046Z",
+      "slug": "alibaug-private-beach-camping",
+      "title": "Alibaug Private Beach Camping",
+      "location": "Alibaug · Beach · Mandwa · Maharashtra",
+      "region": "Weekend",
       "date": "Nov 07–08, 2026",
       "dates": [
         "Nov 07–08, 2026",
@@ -256,48 +260,29 @@
         "Feb 20–21, 2027",
         "Feb 27–28, 2027"
       ],
-      "description": "Escape the city and experience a memorable beachside getaway with Travel Tribes at Alibaug Private Beach Camping. Enjoy golden sands, calming waves, beautiful sunsets, and a peaceful stay close to nature.\n\nSpend your evening with live music, a Bollywood DJ night, an open-sky movie screening, a bonfire, and fun group activities. Enjoy freshly prepared meals with separate vegetarian and non-vegetarian food counters, along with comfortable tents and clean washroom facilities.\n\nWhether you're travelling solo, with friends, or with your partner, this experience is all about relaxing by the beach, meeting like-minded travellers, and turning strangers into friends.",
-      "doubleSharingRate": 0,
       "duration": "2D/1N",
-      "exclusions": [
-        "Personal expenses",
-        "Travel and transportation for direct-to-campsite participants",
-        "Personal insurance of any kind",
-        "Medical expenses, hospitalisation, evacuation, and related costs",
-        "Water sports or other activities not specifically included",
-        "Any item not mentioned in the inclusions",
-        "5% GST"
-      ],
-      "gallery": [
-        {
-          "image": "/image/Alibaug/alibaug_sunset_sea.jpg",
-          "alt": "Alibaug Beach Sunset over Arabian Sea"
-        },
-        {
-          "image": "/image/Alibaug/revdanda_fort_beach1.jpg",
-          "alt": "Historic Revdanda Beach & Fort Outer Walls"
-        },
-        {
-          "image": "/image/Alibaug/alibaug_coastline.jpg",
-          "alt": "Golden Sand Coastline at Alibaug"
-        },
-        {
-          "image": "/image/Alibaug/alibaug_beach_wide.jpg",
-          "alt": "Peaceful Shoreline & Gentle Ocean Waves"
-        },
-        {
-          "image": "/image/Alibaug/beach_bonfire.jpg",
-          "alt": "Beachside Bonfire & DJ Jamming Night"
-        },
-        {
-          "image": "/image/Alibaug/revdanda_fort_beach2.jpg",
-          "alt": "Revdanda Seashore Fort Heritage"
-        },
-        {
-          "image": "/image/Alibaug/alibaug_golden_sand.jpg",
-          "alt": "Cozy Beach Tents on Golden Sand"
-        }
-      ],
+      "price": "₹1,299",
+      "image": "https://res.cloudinary.com/z8at3u4b/image/upload/v1796823500/WhatsApp_Image_2026-12-09_at_7.00.02_PM.jpg",
+      "alt": "Alibaug Private Beach Camping — Revdanda Beach Sunset, Tents & Bonfire",
+      "tag": "Beach Camping",
+      "description": "Escape the city and experience a memorable beachside getaway with Travel Tribes at Alibaug Private Beach Camping. Enjoy golden sands, calming waves, beautiful sunsets, and a peaceful stay close to nature.\n\nSpend your evening with live music, a Bollywood DJ night, an open-sky movie screening, a bonfire, and fun group activities. Enjoy freshly prepared meals with separate vegetarian and non-vegetarian food counters, along with comfortable tents and clean washroom facilities.\n\nWhether you're travelling solo, with friends, or with your partner, this experience is all about relaxing by the beach, meeting like-minded travellers, and turning strangers into friends.",
+      "spots": "Available",
+      "bookingAmount": "₹500 / person",
+      "thriviaEventId": "6ae065f1093de04ff7ddf008",
+      "isWeekend": true,
+      "status": "published",
+      "placements": {
+        "showOnHome": true,
+        "homeSection": "upcoming",
+        "homeOrder": 10,
+        "showOnUpcoming": true,
+        "showOnWeekend": true,
+        "showOnDomestic": false,
+        "showOnInternational": false,
+        "showOnFestive": false,
+        "showOnCorporate": false,
+        "isFeatured": false
+      },
       "highlights": [
         "Private beach camping experience at Alibaug",
         "Scenic sunset and relaxing beach walks",
@@ -313,21 +298,6 @@
         "Clean, separate male and female washrooms with shower facilities",
         "Solo-traveller-friendly community experience"
       ],
-      "image": "/image/Alibaug/alibaug_sunset_sea.jpg",
-      "inclusions": [
-        "One-night tent accommodation on a two-person sharing basis",
-        "Mattresses, blankets, bedsheets, and pillows",
-        "Four meal servings: evening hi-tea and snacks, BBQ starters, dinner, and breakfast",
-        "Live music session",
-        "Bollywood DJ night",
-        "Outdoor movie screening",
-        "Campfire session",
-        "Board games and engagement activities",
-        "Western toilets and drinking water",
-        "Transportation, only for participants booking a transportation package"
-      ],
-      "isCustomOrAdminCreated": false,
-      "isWeekend": true,
       "itinerary": [
         {
           "id": "alibaug-day-1",
@@ -362,19 +332,35 @@
           ]
         }
       ],
-      "location": "Alibaug · Revdanda Beach · Mandwa · Maharashtra",
-      "placements": {
-        "showOnHome": true,
-        "homeSection": "upcoming",
-        "homeOrder": 10,
-        "showOnUpcoming": true,
-        "showOnWeekend": true,
-        "showOnDomestic": false,
-        "showOnInternational": false,
-        "showOnFestive": false,
-        "showOnCorporate": false,
-        "isFeatured": false
-      },
+      "inclusions": [
+        "One-night tent accommodation on a two-person sharing basis",
+        "Mattresses, blankets, bedsheets, and pillows",
+        "Four meal servings: evening hi-tea and snacks, BBQ starters, dinner, and breakfast",
+        "Live music session",
+        "Bollywood DJ night",
+        "Outdoor movie screening",
+        "Campfire session",
+        "Board games and engagement activities",
+        "Western toilets and drinking water",
+        "Transportation, only for participants booking a transportation package"
+      ],
+      "exclusions": [
+        "Personal expenses",
+        "Travel and transportation for direct-to-campsite participants",
+        "Personal insurance of any kind",
+        "Medical expenses, hospitalisation, evacuation, and related costs",
+        "Water sports or other activities not specifically included",
+        "Any item not mentioned in the inclusions",
+        "5% GST"
+      ],
+      "thingsToCarry": [
+        "Valid government-issued photo ID",
+        "Extra clothes",
+        "A towel and toiletries",
+        "Sunscreen and a cap",
+        "Personal medicines",
+        "Power bank"
+      ],
       "policies": [
         "Carry a valid government-issued photo ID.",
         "Tent accommodation is on a two-person sharing basis. Special requests are subject to availability.",
@@ -392,18 +378,41 @@
         "No refunds are provided for no-shows or last-minute cancellations on the day of departure.",
         "Advance payments are non-refundable but may be transferred to a future batch, subject to the stated terms."
       ],
-      "price": "₹1,299",
-      "pricingOptions": [
+      "gallery": [
         {
-          "label": "Direct-to-Campsite Package",
-          "price": "₹1,299 / person"
+          "image": "https://res.cloudinary.com/z8at3u4b/image/upload/v1796823500/WhatsApp_Image_2026-12-09_at_7.00.02_PM.jpg",
+          "alt": "Alibaug Private Beach Camping"
         },
         {
-          "label": "Mandwa Jetty to Mandwa Jetty Package",
-          "price": "₹1,599 / person"
+          "image": "/image/Alibaug/alibaug_sunset_sea.jpg",
+          "alt": "Alibaug Beach Sunset over Arabian Sea"
+        },
+        {
+          "image": "/image/Alibaug/revdanda_fort_beach1.jpg",
+          "alt": "Historic Revdanda Beach & Fort Outer Walls"
+        },
+        {
+          "image": "/image/Alibaug/alibaug_coastline.jpg",
+          "alt": "Golden Sand Coastline at Alibaug"
+        },
+        {
+          "image": "/image/Alibaug/alibaug_beach_wide.jpg",
+          "alt": "Peaceful Shoreline & Gentle Ocean Waves"
+        },
+        {
+          "image": "/image/Alibaug/beach_bonfire.jpg",
+          "alt": "Beachside Bonfire & DJ Jamming Night"
+        },
+        {
+          "image": "/image/Alibaug/revdanda_fort_beach2.jpg",
+          "alt": "Revdanda Seashore Fort Heritage"
+        },
+        {
+          "image": "/image/Alibaug/alibaug_golden_sand.jpg",
+          "alt": "Cozy Beach Tents on Golden Sand"
         }
       ],
-      "region": "Weekend",
+      "reviews": [],
       "regularPackages": [
         {
           "label": "Direct-to-Campsite Package",
@@ -414,6 +423,21 @@
           "price": "₹1,599 / person"
         }
       ],
+      "festivePackages": [],
+      "longWeekendPackages": [],
+      "datePricingOverrides": {},
+      "pricingOptions": [
+        {
+          "label": "Direct-to-Campsite Package",
+          "price": "₹1,299 / person"
+        },
+        {
+          "label": "Mandwa Jetty to Mandwa Jetty Package",
+          "price": "₹1,599 / person"
+        }
+      ],
+      "doubleSharingRate": 0,
+      "festiveDoubleSharingRate": null,
       "seoDescription": "Experience Alibaug Private Beach Camping with Travel Tribes at Alibaug Beach. Enjoy a comfortable tent stay, sunset views, live music, Bollywood DJ night, bonfire, open-sky movie screening, BBQ, dinner, breakfast, and beachside fun.",
       "seoKeywords": [
         "Alibaug beach camping",
@@ -427,25 +451,14 @@
         "DJ night beach camping",
         "Travel Tribes Alibaug"
       ],
-      "slug": "alibaug-private-beach-camping",
-      "status": "published",
-      "tag": "Beach Camping",
-      "thingsToCarry": [
-        "Valid government-issued photo ID",
-        "Extra clothes",
-        "A towel and toiletries",
-        "Sunscreen and a cap",
-        "Personal medicines",
-        "Power bank"
-      ],
-      "thriviaEventId": "6ae065f1093de04ff7ddf008",
-      "title": "Alibaug Private Beach Camping",
-      "updatedAt": "2026-11-23T21:28:43.046Z"
+      "createdAt": "2026-11-22T13:28:43.046Z",
+      "updatedAt": "2026-12-09T18:20:48.516Z",
+      "isCustomOrAdminCreated": false
     },
     {
       "id": "stargazing-and-camping-in-sandhan-valley",
       "alt": "Stargazing and Camping in Sandhan Valley — Valley of Shadows & Kokankada",
-      "bookingAmount": "₹999 / person",
+      "bookingAmount": "₹500 / person",
       "createdAt": "2026-11-22T14:28:43.046Z",
       "date": "Nov 07–08, 2026",
       "dates": [
@@ -651,7 +664,15 @@
       ],
       "thriviaEventId": "6ae05e04093de04ff7dda5d4",
       "title": "Stargazing and Camping in Sandhan Valley",
-      "updatedAt": "2026-11-23T21:28:43.046Z"
+      "updatedAt": "2026-12-09T13:41:20.938Z",
+      "datePricingOverrides": {},
+      "festiveDoubleSharingRate": null,
+      "festivePackages": [],
+      "longWeekendPackages": [],
+      "originalPrice": null,
+      "pdfUrl": null,
+      "reviews": [],
+      "spots": "Available"
     },
     {
       "id": "rajasthan-new-year-special",
@@ -975,9 +996,9 @@
       "alt": "Himachal New Year Special — Snowy Manali Promenade & New Year Fireworks",
       "bookingAmount": "₹5,000 / person",
       "createdAt": "2026-11-22T16:28:43.046Z",
-      "date": "Dec 27, 2026 – Jan 04, 2027",
+      "date": "Dec 27, 2026 – Jan 04, 2027 (New Year Special - Sold Out)",
       "dates": [
-        "Dec 27, 2026 – Jan 04, 2027 (New Year Special)"
+        "Dec 27, 2026 – Jan 04, 2027 (New Year Special - Sold Out)"
       ],
       "description": "Welcome the New Year amidst the beautiful mountains of Himachal Pradesh! From Shimla’s colonial charm and Manali’s snow-covered landscapes to Kasol’s riverside vibes and Amritsar’s iconic Golden Temple, this group trip brings together mountain adventures, scenic road journeys, cultural experiences, and festive celebrations.\n\nEnjoy river rafting in Kullu, explore the charming streets of Shimla and Kasol, experience Manali’s winter atmosphere, and celebrate New Year’s Eve with a gala dinner, DJ night, and fireworks.\n\nTravel with like-minded people, make new friends, and begin the New Year with unforgettable memories in the mountains.",
       "doubleSharingRate": 0,
@@ -1296,7 +1317,14 @@
       ],
       "thriviaEventId": "6af313529b85caba6f0b8045",
       "title": "Himachal New Year Special",
-      "updatedAt": "2026-11-23T21:28:43.046Z"
+      "updatedAt": "2026-12-09T11:25:52.272Z",
+      "datePricingOverrides": {},
+      "festiveDoubleSharingRate": null,
+      "isWeekend": false,
+      "longWeekendPackages": [],
+      "originalPrice": null,
+      "pdfUrl": null,
+      "spots": "Available"
     },
     {
       "id": "spiti-valley-xmas-new-year-mumbai",
@@ -1925,9 +1953,9 @@
       "alt": "Coorg with Mysore New Year Special — Mysore Palace Illuminated with Fireworks",
       "bookingAmount": "₹5,000 / person",
       "createdAt": "2026-11-22T19:28:43.046Z",
-      "date": "Dec 28–Jan 02, 2027 (New Year Special)",
+      "date": "Dec 28–Jan 02, 2027 (New Year Special - Sold Out)",
       "dates": [
-        "Dec 28–Jan 02, 2027 (New Year Special)"
+        "Dec 28–Jan 02, 2027 (New Year Special - Sold Out)"
       ],
       "description": "Looking for the perfect New Year trip from Mumbai? Join Travel Tribes for a 5N/6D Coorg & Mysore New Year Special packed with lush coffee plantations, misty hills, Abbey Falls, Mandalpatti, elephant encounters and the beautiful Namdroling Monastery. End the year with a one-of-a-kind New Year celebration at Mysore Palace, featuring fireworks and a royal show. Come solo. Meet strangers. Explore Coorg. Celebrate like royalty. Find your tribe.",
       "doubleSharingRate": 2000,
@@ -2238,7 +2266,13 @@
       ],
       "thriviaEventId": "6ad31a32a4173ffeb1395cf6",
       "title": "Coorg with Mysore — New Year Special",
-      "updatedAt": "2026-12-01T15:17:57.268Z"
+      "updatedAt": "2026-12-03T21:26:14.022Z",
+      "datePricingOverrides": {},
+      "festiveDoubleSharingRate": null,
+      "isWeekend": false,
+      "longWeekendPackages": [],
+      "originalPrice": null,
+      "spots": "Available"
     },
     {
       "id": "meghalaya-backpacking",
@@ -10398,5 +10432,5 @@
       "updatedAt": "2026-11-23T21:28:43.048Z"
     }
   ],
-  "updatedAt": "2026-12-02T09:34:28.284Z"
+  "updatedAt": "2026-12-09T18:20:48.516Z"
 }

@@ -2,13 +2,12 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import Image from 'next/image'
-import { Lock, Mail, ArrowRight, ShieldCheck, Sparkles, KeyRound } from 'lucide-react'
+import { Lock, Mail, ArrowRight, ShieldCheck } from 'lucide-react'
 
 export default function AdminLoginPage() {
   const router = useRouter()
-  const [username, setUsername] = useState('admin@traveltribes.in')
-  const [password, setPassword] = useState('tribe@admin2027')
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -79,9 +78,10 @@ export default function AdminLoginPage() {
                 <input
                   type="text"
                   required
+                  autoComplete="username"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="admin@traveltribes.in"
+                  placeholder="Enter admin username or email"
                   className="w-full pl-10 pr-4 py-3 bg-slate-800/80 border border-slate-700 rounded-xl text-white text-sm placeholder-slate-500 focus:outline-none focus:border-[#00b4d8] focus:ring-1 focus:ring-[#00b4d8] transition-all"
                 />
               </div>
@@ -96,21 +96,12 @@ export default function AdminLoginPage() {
                 <input
                   type="password"
                   required
+                  autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
                   className="w-full pl-10 pr-4 py-3 bg-slate-800/80 border border-slate-700 rounded-xl text-white text-sm placeholder-slate-500 focus:outline-none focus:border-[#00b4d8] focus:ring-1 focus:ring-[#00b4d8] transition-all"
                 />
-              </div>
-            </div>
-
-            {/* Quick Demo Credentials Info */}
-            <div className="p-3 bg-[#00b4d8]/10 border border-[#00b4d8]/20 rounded-xl text-xs text-slate-300 flex items-start gap-2.5">
-              <KeyRound className="w-4 h-4 text-[#00b4d8] shrink-0 mt-0.5" />
-              <div>
-                <p className="font-semibold text-white">Default Admin Credentials:</p>
-                <p className="text-slate-300 mt-0.5">User: <code className="text-[#00b4d8]">admin@traveltribes.in</code></p>
-                <p className="text-slate-300">Pass: <code className="text-[#00b4d8]">tribe@admin2027</code></p>
               </div>
             </div>
 

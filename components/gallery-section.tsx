@@ -222,22 +222,29 @@ function SwipeableGalleryRow({
   )
 }
 
-export function GallerySection() {
+export function GallerySection({
+  row1 = galleryRow1,
+  row2 = galleryRow2,
+}: {
+  row1?: GalleryItem[]
+  row2?: GalleryItem[]
+} = {}) {
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null)
+  const allPhotos = [...row1, ...row2]
 
   // Handle keyboard navigation for lightbox
   useEffect(() => {
-    if (selectedPhotoIndex === null) return
+    if (selectedPhotoIndex === null || allPhotos.length === 0) return
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSelectedPhotoIndex(null)
-      if (e.key === 'ArrowRight') setSelectedPhotoIndex((prev) => (prev !== null ? (prev + 1) % gallery.length : 0))
-      if (e.key === 'ArrowLeft') setSelectedPhotoIndex((prev) => (prev !== null ? (prev - 1 + gallery.length) % gallery.length : 0))
+      if (e.key === 'ArrowRight') setSelectedPhotoIndex((prev) => (prev !== null ? (prev + 1) % allPhotos.length : 0))
+      if (e.key === 'ArrowLeft') setSelectedPhotoIndex((prev) => (prev !== null ? (prev - 1 + allPhotos.length) % allPhotos.length : 0))
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [selectedPhotoIndex])
+  }, [selectedPhotoIndex, allPhotos.length])
 
   return (
     <section className="w-full py-8 sm:py-10 relative overflow-hidden bg-[var(--background)]">
@@ -265,7 +272,7 @@ export function GallerySection() {
 
         {/* Row 1 (Top Row): Sliding to the Right + Manual Swipe */}
         <SwipeableGalleryRow
-          items={galleryRow1}
+          items={row1}
           direction="right"
           baseIndex={0}
           onSelectPhoto={setSelectedPhotoIndex}
@@ -274,9 +281,9 @@ export function GallerySection() {
 
         {/* Row 2 (Bottom Row): Sliding to the Left + Manual Swipe */}
         <SwipeableGalleryRow
-          items={galleryRow2}
+          items={row2}
           direction="left"
-          baseIndex={galleryRow1.length}
+          baseIndex={row1.length}
           onSelectPhoto={setSelectedPhotoIndex}
           speed={0.65}
         />
@@ -284,7 +291,7 @@ export function GallerySection() {
 
       {/* Clean Lightbox Modal */}
       <AnimatePresence>
-        {selectedPhotoIndex !== null && (
+        {selectedPhotoIndex !== null && allPhotos[selectedPhotoIndex] && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -305,7 +312,7 @@ export function GallerySection() {
             <button
               onClick={(e) => {
                 e.stopPropagation()
-                setSelectedPhotoIndex((selectedPhotoIndex - 1 + gallery.length) % gallery.length)
+                setSelectedPhotoIndex((selectedPhotoIndex - 1 + allPhotos.length) % allPhotos.length)
               }}
               className="absolute left-4 sm:left-8 z-20 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition-colors border border-white/20 cursor-pointer"
               aria-label="Previous photo"
@@ -317,7 +324,7 @@ export function GallerySection() {
             <button
               onClick={(e) => {
                 e.stopPropagation()
-                setSelectedPhotoIndex((selectedPhotoIndex + 1) % gallery.length)
+                setSelectedPhotoIndex((selectedPhotoIndex + 1) % allPhotos.length)
               }}
               className="absolute right-4 sm:right-8 z-20 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition-colors border border-white/20 cursor-pointer"
               aria-label="Next photo"
@@ -337,8 +344,8 @@ export function GallerySection() {
             >
               <div className="relative w-full h-[65vh] sm:h-[78vh]">
                 <Image
-                  src={gallery[selectedPhotoIndex].image}
-                  alt={gallery[selectedPhotoIndex].alt}
+                  src={allPhotos[selectedPhotoIndex].image}
+                  alt={allPhotos[selectedPhotoIndex].alt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 1024px"
                   className="object-contain"

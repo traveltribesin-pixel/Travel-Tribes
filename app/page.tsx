@@ -1,5 +1,6 @@
 import { PageFrame } from '@/components/site-shell'
 import { getPublicTripsForPageAsync } from '@/lib/trips-store'
+import { getPublicGalleryAsync, getPublicReviewsAsync } from '@/lib/cms-store'
 import { Newsletter } from '@/components/trip-components'
 import { HeroSection } from '@/components/hero-section'
 import { BrandValuesSection } from '@/components/brand-values-section'
@@ -22,10 +23,12 @@ import { HomeCtaSection } from '@/components/home-cta-section'
 export const dynamic = 'force-dynamic'
 
 export default async function Home() {
-  const [homeUpcoming, homeIntl, homeDomestic] = await Promise.all([
+  const [homeUpcoming, homeIntl, homeDomestic, publicGallery, publicReviews] = await Promise.all([
     getPublicTripsForPageAsync('home-upcoming'),
     getPublicTripsForPageAsync('home-international'),
-    getPublicTripsForPageAsync('domestic')
+    getPublicTripsForPageAsync('domestic'),
+    getPublicGalleryAsync(),
+    getPublicReviewsAsync(),
   ])
 
   return (
@@ -60,13 +63,13 @@ export default async function Home() {
         {/* <HoneymoonEscapesSection /> */}
 
         {/* 11. Photo Gallery */}
-        <GallerySection />
+        <GallerySection row1={publicGallery.row1} row2={publicGallery.row2} />
 
         {/* 8. Interactive Video Gallery & Tribe Reels */}
         <VideoGallerySection />
 
         {/* 9. Travellers Reviews */}
-        <ReviewsSection />
+        <ReviewsSection reviews={publicReviews} />
 
         {/* 10. Can't find your trip? Make your own (Custom Trip Builder) */}
         <CustomTripBuilderSection />

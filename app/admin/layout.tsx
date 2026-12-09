@@ -9,11 +9,15 @@ import {
   ExternalLink,
   Menu,
   X,
-  Database
+  Database,
+  Images,
+  MessageSquareQuote
 } from 'lucide-react'
 
 const NAV_ITEMS = [
   { href: '/admin/itineraries', label: 'Itineraries CMS 🗺️', icon: Compass },
+  { href: '/admin/gallery', label: 'Gallery CMS 📸', icon: Images },
+  { href: '/admin/reviews', label: 'Reviews CMS ⭐', icon: MessageSquareQuote },
 ]
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
