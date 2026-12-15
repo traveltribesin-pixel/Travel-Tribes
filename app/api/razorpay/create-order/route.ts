@@ -127,6 +127,16 @@ export async function POST(req: NextRequest) {
       tripOverride: (await getStoredTripBySlugAsync(tripSlug)) || undefined,
     })
 
+    if (date.toLowerCase().includes('sold out') || pricing.isSelectedPackageSoldOut) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'Selected package is sold out for this date. Please choose another package or date.',
+        },
+        { status: 400 }
+      )
+    }
+
     if (pricing.amountToPayToday <= 0) {
       return NextResponse.json(
         { success: false, error: 'Calculated payment amount is invalid.' },

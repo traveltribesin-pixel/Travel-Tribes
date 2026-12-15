@@ -15,6 +15,7 @@ export type TripPricingOption = {
   label: string
   price: string
   note?: string
+  soldOut?: boolean
 }
 
 export type Trip = {

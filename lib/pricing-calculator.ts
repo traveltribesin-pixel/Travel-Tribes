@@ -34,6 +34,7 @@ export interface PricingBreakdown {
   isFullPayment: boolean
   isLongWeekend: boolean
   isFestive: boolean
+  isSelectedPackageSoldOut?: boolean
   currency: string
   availablePackages: TripPricingOption[]
 }
@@ -305,6 +306,7 @@ export function calculateBookingPricing(params: {
   let selectedPackageIndex = 0
   let packageLabel = 'Standard Package'
   let basePricePerPerson = parseNumericPrice(trip.price, 8499)
+  let isSelectedPackageSoldOut = false
 
   if (packages.length > 0) {
     const rawIdx = typeof params.packageIndex === 'number' ? Math.floor(params.packageIndex) : 0
@@ -312,6 +314,7 @@ export function calculateBookingPricing(params: {
     const selectedOption = packages[selectedPackageIndex]
     packageLabel = selectedOption.label
     basePricePerPerson = parseNumericPrice(selectedOption.price, basePricePerPerson)
+    isSelectedPackageSoldOut = Boolean(selectedOption.soldOut)
   }
 
   // 5. Double sharing calculation
@@ -403,6 +406,7 @@ export function calculateBookingPricing(params: {
     isFullPayment,
     isLongWeekend,
     isFestive,
+    isSelectedPackageSoldOut,
     currency: 'INR',
     availablePackages: packages,
   })

@@ -343,11 +343,35 @@ export function ItineraryEditor({ initialData, isNew = false }: ItineraryEditorP
           ? formData.regularPackages
           : [{ label: 'Standard Package', price: formData.price || '₹9,999 / person', note: '' }]
 
+      const seeded = seedSource.map((p) => ({ ...p }))
+      const hasTrainOption = seeded.some((p) => {
+        const l = p.label.toLowerCase()
+        return l.includes('train') || l.includes('3ac') || l.includes('non-ac') || l.includes('sleeper') || l.includes('2ac')
+      })
+      const hasDouble = seeded.some((p) => p.label.toLowerCase().includes('double'))
+      const doubleRate =
+        isFestive && typeof formData.festiveDoubleSharingRate === 'number'
+          ? formData.festiveDoubleSharingRate
+          : typeof formData.doubleSharingRate === 'number'
+          ? formData.doubleSharingRate
+          : 0
+      if (!hasTrainOption && !hasDouble && doubleRate > 0 && seeded.length > 0) {
+        const baseMatch = seeded[0].price.match(/(\d[\d,]*)/)
+        const baseNum = baseMatch ? parseInt(baseMatch[1].replace(/,/g, ''), 10) : 0
+        if (baseNum > 0) {
+          seeded.push({
+            label: 'Double Sharing',
+            price: `₹${(baseNum + doubleRate).toLocaleString('en-IN')} / person`,
+            note: 'Double occupancy private room'
+          })
+        }
+      }
+
       setFormData((prev) => ({
         ...prev,
         datePricingOverrides: {
           ...(prev.datePricingOverrides || {}),
-          [dateStr]: seedSource.map((p) => ({ ...p }))
+          [dateStr]: seeded
         }
       }))
     }
@@ -375,6 +399,20 @@ export function ItineraryEditor({ initialData, isNew = false }: ItineraryEditorP
     const current = [...(formData.datePricingOverrides?.[dateStr] || [])]
     if (current[tierIdx]) {
       current[tierIdx] = { ...current[tierIdx], [field]: value }
+      setFormData((prev) => ({
+        ...prev,
+        datePricingOverrides: {
+          ...(prev.datePricingOverrides || {}),
+          [dateStr]: current
+        }
+      }))
+    }
+  }
+
+  const handleToggleDatePriceTierSoldOut = (dateStr: string, tierIdx: number) => {
+    const current = [...(formData.datePricingOverrides?.[dateStr] || [])]
+    if (current[tierIdx]) {
+      current[tierIdx] = { ...current[tierIdx], soldOut: !current[tierIdx].soldOut }
       setFormData((prev) => ({
         ...prev,
         datePricingOverrides: {
@@ -1174,6 +1212,7 @@ export function ItineraryEditor({ initialData, isNew = false }: ItineraryEditorP
                 const isLW = dateStr.toLowerCase().includes('long weekend') || dateStr.toLowerCase().includes('(lw)')
                 const customPrices = formData.datePricingOverrides?.[dateStr] || []
                 const hasCustomPrice = customPrices.length > 0
+                const soldOutTierCount = customPrices.filter((t) => t.soldOut).length
                 const isExpanded = expandedPricingDate === dateStr
                 const isEditingThis = editingBatchIndex === idx
 
@@ -1254,6 +1293,11 @@ export function ItineraryEditor({ initialData, isNew = false }: ItineraryEditorP
                             {hasCustomPrice && (
                               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">
                                 Custom Price ({customPrices.length})
+                              </span>
+                            )}
+                            {soldOutTierCount > 0 && (
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 shrink-0">
+                                {soldOutTierCount === customPrices.length ? 'All Tiers Sold Out' : `${soldOutTierCount} Tier Sold Out`}
                               </span>
                             )}
                           </>
@@ -1340,10 +1384,16 @@ export function ItineraryEditor({ initialData, isNew = false }: ItineraryEditorP
                         </div>
 
                         <div className="space-y-2">
-                          {customPrices.map((tier, tIdx) => (
+                          {customPrices.map((tier, tIdx) => {
+                            const isTierSoldOut = Boolean(tier.soldOut)
+                            return (
                             <div
                               key={tIdx}
-                              className="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-slate-900 p-2 rounded-lg border border-slate-800 items-center"
+                              className={`grid grid-cols-1 sm:grid-cols-12 gap-2 p-2 rounded-lg border items-center transition-colors ${
+                                isTierSoldOut
+                                  ? 'bg-rose-950/20 border-rose-500/40'
+                                  : 'bg-slate-900 border-slate-800'
+                              }`}
                             >
                               <div className="sm:col-span-4">
                                 <input
@@ -1351,7 +1401,9 @@ export function ItineraryEditor({ initialData, isNew = false }: ItineraryEditorP
                                   value={tier.label}
                                   onChange={(e) => handleUpdateDatePriceTier(dateStr, tIdx, 'label', e.target.value)}
                                   placeholder="Package label (e.g. Ex-Udaipur)"
-                                  className="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#00b4d8]"
+                                  className={`w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#00b4d8] ${
+                                    isTierSoldOut ? 'text-slate-400 line-through' : 'text-white'
+                                  }`}
                                 />
                               </div>
                               <div className="sm:col-span-3">
@@ -1360,10 +1412,12 @@ export function ItineraryEditor({ initialData, isNew = false }: ItineraryEditorP
                                   value={tier.price}
                                   onChange={(e) => handleUpdateDatePriceTier(dateStr, tIdx, 'price', e.target.value)}
                                   placeholder="₹10,499 / person"
-                                  className="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-emerald-300 font-bold focus:outline-none focus:border-[#00b4d8]"
+                                  className={`w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold focus:outline-none focus:border-[#00b4d8] ${
+                                    isTierSoldOut ? 'text-rose-300/70' : 'text-emerald-300'
+                                  }`}
                                 />
                               </div>
-                              <div className="sm:col-span-4">
+                              <div className="sm:col-span-3">
                                 <input
                                   type="text"
                                   value={tier.note || ''}
@@ -1372,18 +1426,30 @@ export function ItineraryEditor({ initialData, isNew = false }: ItineraryEditorP
                                   className="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-300 focus:outline-none focus:border-[#00b4d8]"
                                 />
                               </div>
-                              <div className="sm:col-span-1 flex justify-end">
+                              <div className="sm:col-span-2 flex items-center justify-end gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => handleToggleDatePriceTierSoldOut(dateStr, tIdx)}
+                                  className={`px-2 py-1 rounded-lg text-[10px] font-bold border transition-colors cursor-pointer whitespace-nowrap ${
+                                    isTierSoldOut
+                                      ? 'bg-rose-500/20 text-rose-300 border-rose-500/40 hover:bg-rose-500/30'
+                                      : 'bg-slate-800 text-slate-300 border-slate-700 hover:text-rose-300 hover:border-rose-500/40'
+                                  }`}
+                                  title={isTierSoldOut ? 'Mark this package available for this date' : 'Mark this package Sold Out for this date'}
+                                >
+                                  {isTierSoldOut ? 'Mark Open' : 'Sold Out'}
+                                </button>
                                 <button
                                   type="button"
                                   onClick={() => handleRemoveDatePriceTier(dateStr, tIdx)}
-                                  className="p-1.5 text-slate-400 hover:text-rose-400 rounded-lg cursor-pointer"
+                                  className="p-1.5 text-slate-400 hover:text-rose-400 rounded-lg cursor-pointer shrink-0"
                                   title="Delete Tier"
                                 >
                                   <Trash2 size={13} />
                                 </button>
                               </div>
                             </div>
-                          ))}
+                          )})}
                         </div>
                       </div>
                     )}

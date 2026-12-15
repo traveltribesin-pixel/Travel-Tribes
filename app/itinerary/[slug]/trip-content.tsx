@@ -237,10 +237,16 @@ export function TripContent({ trip }: { trip: Trip }) {
   }, [dynamicPricingInfo, trip.price])
 
   useEffect(() => {
-    if (selectedPackageIndex >= displayPackages.length) {
-      setSelectedPackageIndex(0)
+    const current = displayPackages[selectedPackageIndex]
+    if (!current || current.soldOut) {
+      const firstAvailableIdx = displayPackages.findIndex((p) => !p.soldOut)
+      if (firstAvailableIdx !== -1 && firstAvailableIdx !== selectedPackageIndex) {
+        setSelectedPackageIndex(firstAvailableIdx)
+      } else if (selectedPackageIndex >= displayPackages.length) {
+        setSelectedPackageIndex(0)
+      }
     }
-  }, [displayPackages.length, selectedPackageIndex])
+  }, [displayPackages, selectedPackageIndex])
 
   const activePackage = displayPackages[selectedPackageIndex] || displayPackages[0]
 
@@ -638,7 +644,10 @@ export function TripContent({ trip }: { trip: Trip }) {
 
                         // Calculate dynamic price for this batch
                         const pkgPricing = resolveTripDynamicPackages(trip, d)
-                        const batchPrice = pkgPricing.packages?.[0]?.price || trip.price
+                        const allPkgsSoldOut = pkgPricing.packages.length > 0 && pkgPricing.packages.every((p) => p.soldOut)
+                        const batchSoldOut = isSoldOut || allPkgsSoldOut
+                        const firstOpenPkg = pkgPricing.packages?.find((p) => !p.soldOut)
+                        const batchPrice = firstOpenPkg?.price || pkgPricing.packages?.[0]?.price || trip.price
 
                         return (
                           <button
@@ -655,7 +664,7 @@ export function TripContent({ trip }: { trip: Trip }) {
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
                               <div
-                                className={`w-2 h-2 rounded-full shrink-0 ${isSelected ? (isSoldOut ? 'bg-rose-500 ring-4 ring-rose-100' : 'bg-[var(--sky)] ring-4 ring-sky-100') : 'bg-slate-300'
+                                className={`w-2 h-2 rounded-full shrink-0 ${isSelected ? (batchSoldOut ? 'bg-rose-500 ring-4 ring-rose-100' : 'bg-[var(--sky)] ring-4 ring-sky-100') : 'bg-slate-300'
                                   }`}
                               />
                               <div className="min-w-0">
@@ -670,7 +679,7 @@ export function TripContent({ trip }: { trip: Trip }) {
                                   </span>
                                   {noteText && (
                                     <span
-                                      className={`text-[9.5px] font-bold px-1.5 py-0.2 rounded-md ${isSoldOut
+                                      className={`text-[9.5px] font-bold px-1.5 py-0.2 rounded-md ${batchSoldOut
                                           ? 'bg-rose-100 text-rose-700 border border-rose-200 font-extrabold'
                                           : isFestive
                                             ? 'bg-amber-100 text-amber-800 border border-amber-200'
@@ -690,7 +699,7 @@ export function TripContent({ trip }: { trip: Trip }) {
                             </div>
 
                             <div className="flex flex-col items-end shrink-0">
-                              {isSoldOut ? (
+                              {batchSoldOut ? (
                                 <span className="text-[11px] font-extrabold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200">
                                   Sold Out
                                 </span>
@@ -700,7 +709,7 @@ export function TripContent({ trip }: { trip: Trip }) {
                                 </span>
                               )}
                               {isSelected && (
-                                <span className={`text-[9.5px] font-bold flex items-center gap-0.5 ${isSoldOut ? 'text-rose-600' : 'text-[var(--sky)]'}`}>
+                                <span className={`text-[9.5px] font-bold flex items-center gap-0.5 ${batchSoldOut ? 'text-rose-600' : 'text-[var(--sky)]'}`}>
                                   <Check size={10} /> Selected
                                 </span>
                               )}
@@ -901,30 +910,42 @@ export function TripContent({ trip }: { trip: Trip }) {
                   const savings = 3000
                   const originalPrice = rawPrice + savings
                   const discountPercent = Math.max(12, Math.round((savings / originalPrice) * 100))
-                  const isSelected = selectedPackageIndex === idx
+                  const isPkgSoldOut = Boolean(pkg.soldOut)
+                  const isSelected = !isPkgSoldOut && selectedPackageIndex === idx
 
                   return (
                     <div
                       key={idx}
-                      onClick={() => setSelectedPackageIndex(idx)}
-                      className={`relative bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 transition-all duration-200 cursor-pointer ${isSelected
-                          ? 'border-2 border-[var(--sky)] shadow-[0_8px_25px_rgba(67,169,209,0.18)] bg-sky-50/10 ring-2 ring-[var(--sky)]/15'
-                          : 'border border-slate-200 hover:border-slate-300 hover:shadow-md'
+                      onClick={() => {
+                        if (!isPkgSoldOut) setSelectedPackageIndex(idx)
+                      }}
+                      className={`relative rounded-2xl sm:rounded-3xl p-5 sm:p-6 transition-all duration-200 ${
+                        isPkgSoldOut
+                          ? 'border border-rose-200 bg-rose-50/25 opacity-75 cursor-not-allowed'
+                          : isSelected
+                          ? 'bg-white border-2 border-[var(--sky)] shadow-[0_8px_25px_rgba(67,169,209,0.18)] bg-sky-50/10 ring-2 ring-[var(--sky)]/15 cursor-pointer'
+                          : 'bg-white border border-slate-200 hover:border-slate-300 hover:shadow-md cursor-pointer'
                         }`}
                     >
-                      {/* Top: Package Title & Discount Badge */}
+                      {/* Top: Package Title & Discount / Sold Out Badge */}
                       <div className="flex items-start justify-between gap-3 mb-4">
                         <div>
-                          <h3 className="text-base sm:text-lg font-black text-[var(--navy)]">
+                          <h3 className={`text-base sm:text-lg font-black ${isPkgSoldOut ? 'text-slate-500 line-through' : 'text-[var(--navy)]'}`}>
                             {pkg.label}
                           </h3>
                           {pkg.note && (
                             <p className="text-[11px] text-slate-400 mt-0.5">{pkg.note}</p>
                           )}
                         </div>
-                        <span className="bg-emerald-100/90 text-emerald-800 text-[11px] font-extrabold px-2.5 py-1 rounded-md shrink-0 uppercase tracking-wide">
-                          {discountPercent}% OFF
-                        </span>
+                        {isPkgSoldOut ? (
+                          <span className="bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-extrabold px-2.5 py-1 rounded-md shrink-0 uppercase tracking-wide">
+                            SOLD OUT
+                          </span>
+                        ) : (
+                          <span className="bg-emerald-100/90 text-emerald-800 text-[11px] font-extrabold px-2.5 py-1 rounded-md shrink-0 uppercase tracking-wide">
+                            {discountPercent}% OFF
+                          </span>
+                        )}
                       </div>
 
                       {/* Price Rows */}
@@ -957,15 +978,23 @@ export function TripContent({ trip }: { trip: Trip }) {
 
                       {/* Selection Indicator */}
                       <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                        <span className={`font-semibold ${isSelected ? 'text-[var(--sky)]' : 'text-slate-400'}`}>
-                          {isSelected ? '✓ Selected Sharing Option' : 'Tap to select this option'}
-                        </span>
-                        <div
-                          className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${isSelected ? 'border-[var(--sky)] bg-[var(--sky)]' : 'border-slate-300'
-                            }`}
-                        >
-                          {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
-                        </div>
+                        {isPkgSoldOut ? (
+                          <span className="font-bold text-rose-600">
+                            Sold out for this date
+                          </span>
+                        ) : (
+                          <>
+                            <span className={`font-semibold ${isSelected ? 'text-[var(--sky)]' : 'text-slate-400'}`}>
+                              {isSelected ? '✓ Selected Sharing Option' : 'Tap to select this option'}
+                            </span>
+                            <div
+                              className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${isSelected ? 'border-[var(--sky)] bg-[var(--sky)]' : 'border-slate-300'
+                                }`}
+                            >
+                              {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                            </div>
+                          </>
+                        )}
                       </div>
                     </div>
                   )
@@ -1254,7 +1283,9 @@ export function TripContent({ trip }: { trip: Trip }) {
 
               {/* Action Buttons */}
               <div className="w-[160px] lg:w-full space-y-2.5">
-                {selectedDate && selectedDate.toLowerCase().includes('sold out') ? (
+                {(selectedDate && selectedDate.toLowerCase().includes('sold out')) ||
+                displayPackages.every((p) => p.soldOut) ||
+                Boolean(activePackage?.soldOut) ? (
                   <a
                     href={`https://wa.me/919975822023?text=${encodeURIComponent(
                       `Hi Travel Tribes! 👋 I noticed the ${trip.title} batch for ${selectedDate} is Sold Out. Can you let me know if any slots open up or waitlist?`

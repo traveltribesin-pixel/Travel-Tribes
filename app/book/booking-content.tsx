@@ -202,6 +202,23 @@ export function BookingContent({ initialTrips }: { initialTrips?: Trip[] }) {
 
   const selectedPackage = pricing.availablePackages?.[selectedPackageIndex]
 
+  const isDateSoldOut = Boolean(selectedDate && selectedDate.toLowerCase().includes('sold out'))
+  const isAllPackagesSoldOut =
+    pricing.availablePackages.length > 0 && pricing.availablePackages.every((p) => p.soldOut)
+  const isBookingSoldOut = isDateSoldOut || isAllPackagesSoldOut || Boolean(pricing.isSelectedPackageSoldOut)
+
+  useEffect(() => {
+    if (pricing.availablePackages.length > 0) {
+      const current = pricing.availablePackages[selectedPackageIndex]
+      if (!current || current.soldOut) {
+        const firstOpen = pricing.availablePackages.findIndex((p) => !p.soldOut)
+        if (firstOpen !== -1 && firstOpen !== selectedPackageIndex) {
+          setSelectedPackageIndex(firstOpen)
+        }
+      }
+    }
+  }, [pricing.availablePackages, selectedPackageIndex])
+
 
   const handleSelectFullPayment = () => {
     if (paymentType !== 'full') {
@@ -789,23 +806,38 @@ export function BookingContent({ initialTrips }: { initialTrips?: Trip[] }) {
                       </label>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
                         {pricing.availablePackages.map((opt, idx) => {
-                          const isSelected = selectedPackageIndex === idx
+                          const isOptSoldOut = Boolean(opt.soldOut)
+                          const isSelected = !isOptSoldOut && selectedPackageIndex === idx
                           return (
                             <div
                               key={idx}
-                              onClick={() => setSelectedPackageIndex(idx)}
-                              className={`p-3 sm:p-3.5 rounded-xl sm:rounded-2xl border cursor-pointer transition-all flex flex-col justify-between ${
-                                isSelected
-                                  ? 'border-[var(--sky)] bg-[var(--sky-pale)]/50 shadow-xs'
-                                  : 'border-slate-200 bg-slate-50/70 hover:bg-slate-100/80'
+                              onClick={() => {
+                                if (!isOptSoldOut) setSelectedPackageIndex(idx)
+                              }}
+                              className={`p-3 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all flex flex-col justify-between ${
+                                isOptSoldOut
+                                  ? 'border-rose-200 bg-rose-50/40 opacity-70 cursor-not-allowed'
+                                  : isSelected
+                                  ? 'border-[var(--sky)] bg-[var(--sky-pale)]/50 shadow-xs cursor-pointer'
+                                  : 'border-slate-200 bg-slate-50/70 hover:bg-slate-100/80 cursor-pointer'
                               }`}
                             >
-                              <div className="flex items-center justify-between">
-                                <span className="text-xs font-bold text-[var(--navy)]">{opt.label}</span>
-                                {isSelected && <CheckCircle2 size={15} className="text-[var(--sky)] shrink-0" />}
+                              <div className="flex items-center justify-between gap-2">
+                                <span className={`text-xs font-bold ${isOptSoldOut ? 'text-slate-500 line-through' : 'text-[var(--navy)]'}`}>
+                                  {opt.label}
+                                </span>
+                                {isOptSoldOut ? (
+                                  <span className="text-[9.5px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 border border-rose-200 shrink-0">
+                                    Sold Out
+                                  </span>
+                                ) : isSelected ? (
+                                  <CheckCircle2 size={15} className="text-[var(--sky)] shrink-0" />
+                                ) : null}
                               </div>
                               <div className="mt-1.5 flex items-baseline justify-between">
-                                <span className="text-xs sm:text-sm font-extrabold text-[var(--navy)]">{opt.price}</span>
+                                <span className={`text-xs sm:text-sm font-extrabold ${isOptSoldOut ? 'text-slate-400' : 'text-[var(--navy)]'}`}>
+                                  {opt.price}
+                                </span>
                                 {opt.note && <span className="text-[10px] text-slate-400 font-medium">{opt.note}</span>}
                               </div>
                             </div>
@@ -1160,10 +1192,12 @@ export function BookingContent({ initialTrips }: { initialTrips?: Trip[] }) {
                   <button
                     type="button"
                     onClick={handleFormSubmit}
-                    disabled={isProcessing}
-                    className="glow-btn w-full py-4 rounded-full font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg disabled:opacity-50 cursor-pointer"
+                    disabled={isProcessing || isBookingSoldOut}
+                    className="glow-btn w-full py-4 rounded-full font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
-                    {isProcessing ? (
+                    {isBookingSoldOut ? (
+                      <>Sold Out for Selected Date</>
+                    ) : isProcessing ? (
                       <span className="inline-flex items-center gap-2">
                         <span className="animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full" />
                         Processing Secure Payment...
@@ -1391,10 +1425,12 @@ export function BookingContent({ initialTrips }: { initialTrips?: Trip[] }) {
                 <div className="mt-5 pt-4 border-t border-slate-100 lg:hidden">
                   <button
                     type="submit"
-                    disabled={isProcessing}
-                    className="glow-btn w-full py-3.5 rounded-full font-bold text-sm flex items-center justify-center gap-2 shadow-md disabled:opacity-50 cursor-pointer"
+                    disabled={isProcessing || isBookingSoldOut}
+                    className="glow-btn w-full py-3.5 rounded-full font-bold text-sm flex items-center justify-center gap-2 shadow-md disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
-                    {isProcessing ? (
+                    {isBookingSoldOut ? (
+                      <>Sold Out for Selected Date</>
+                    ) : isProcessing ? (
                       <span className="inline-flex items-center gap-2">
                         <span className="animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full" />
                         Processing Secure Payment...
@@ -1447,10 +1483,12 @@ export function BookingContent({ initialTrips }: { initialTrips?: Trip[] }) {
             <button
               type="button"
               onClick={handleFormSubmit}
-              disabled={isProcessing}
-              className="glow-btn w-full inline-flex items-center justify-center gap-1.5 py-2.5 sm:py-3 rounded-full font-bold text-xs sm:text-sm disabled:opacity-50 cursor-pointer shadow-md"
+              disabled={isProcessing || isBookingSoldOut}
+              className="glow-btn w-full inline-flex items-center justify-center gap-1.5 py-2.5 sm:py-3 rounded-full font-bold text-xs sm:text-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-md"
             >
-              {isProcessing ? (
+              {isBookingSoldOut ? (
+                <>Sold Out</>
+              ) : isProcessing ? (
                 <span className="inline-flex items-center gap-1.5">
                   <span className="animate-spin w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full" />
                   Processing...
