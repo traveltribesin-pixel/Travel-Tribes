@@ -293,14 +293,21 @@ export function BookingContent({ initialTrips }: { initialTrips?: Trip[] }) {
   // Dynamically load Razorpay standard checkout script
   const loadRazorpayScript = (): Promise<boolean> => {
     return new Promise((resolve) => {
-      if (typeof window !== 'undefined' && (window as any).Razorpay) {
+      if (typeof window !== 'undefined' && typeof (window as any).Razorpay === 'function') {
         resolve(true)
+        return
+      }
+      const existing = document.querySelector('script[src="https://checkout.razorpay.com/v1/checkout.js"]') as HTMLScriptElement | null
+      if (existing) {
+        existing.addEventListener('load', () => resolve(typeof (window as any).Razorpay === 'function'), { once: true })
+        existing.addEventListener('error', () => resolve(false), { once: true })
+        setTimeout(() => resolve(typeof (window as any).Razorpay === 'function'), 4000)
         return
       }
       const script = document.createElement('script')
       script.src = 'https://checkout.razorpay.com/v1/checkout.js'
       script.async = true
-      script.onload = () => resolve(true)
+      script.onload = () => resolve(typeof (window as any).Razorpay === 'function')
       script.onerror = () => resolve(false)
       document.body.appendChild(script)
     })
@@ -405,10 +412,10 @@ export function BookingContent({ initialTrips }: { initialTrips?: Trip[] }) {
         })
       })
 
-      const orderData = await orderRes.json()
+      const orderData = await orderRes.json().catch(() => null)
 
-      if (!orderRes.ok || !orderData.success) {
-        throw new Error(orderData.error || 'Failed to initialize payment. Please check your details.')
+      if (!orderRes.ok || !orderData?.success) {
+        throw new Error(orderData?.error || 'Failed to initialize payment. Please check your details and try again.')
       }
 
       // 3. Configure and Launch Razorpay Checkout Modal
@@ -450,10 +457,10 @@ export function BookingContent({ initialTrips }: { initialTrips?: Trip[] }) {
               })
             })
 
-            const verifyData = await verifyRes.json()
+            const verifyData = await verifyRes.json().catch(() => null)
 
-            if (!verifyRes.ok || !verifyData.success) {
-              throw new Error(verifyData.error || 'Payment verification encountered an issue.')
+            if (!verifyRes.ok || !verifyData?.success) {
+              throw new Error(verifyData?.error || 'Payment verification encountered an issue. Please contact support with your payment ID.')
             }
 
             setBookingId(orderData.bookingId)
@@ -473,6 +480,10 @@ export function BookingContent({ initialTrips }: { initialTrips?: Trip[] }) {
             setErrorMessage('Payment window was closed. You can complete your booking whenever ready.')
           }
         }
+      }
+
+      if (typeof (window as any).Razorpay !== 'function') {
+        throw new Error('Payment gateway failed to initialize. Please refresh the page and try again.')
       }
 
       const rzp = new (window as any).Razorpay(options)

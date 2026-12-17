@@ -40,6 +40,15 @@ function sanitizeString(input: unknown, maxLength: number = 250): string {
     .slice(0, maxLength)
 }
 
+function sanitizeDateString(input: unknown, maxLength: number = 120): string {
+  if (typeof input !== 'string') return ''
+  return input
+    .replace(/[<>'"`;]/g, '')
+    .replace(/[\r\n]/g, ' ')
+    .trim()
+    .slice(0, maxLength)
+}
+
 export async function POST(req: NextRequest) {
   try {
     const ip = req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || '127.0.0.1'
@@ -144,7 +153,10 @@ export async function POST(req: NextRequest) {
     // 4. SERVER-SIDE PRICE RECONCILIATION
     // Recalculate price strictly from database/data to ensure zero amount tampering
     const tripSlug = sanitizeString(bookingConfig.tripSlug || paymentDetails.notes?.tripSlug || '', 100)
-    const selectedDate = sanitizeString(bookingConfig.date || bookingConfig.selectedDate || paymentDetails.notes?.travelDate || '', 100)
+    const selectedDate = sanitizeDateString(
+      bookingConfig.date || bookingConfig.selectedDate || traveller.date || paymentDetails.notes?.travelDate || '',
+      120
+    )
     const packageIndex = Number(bookingConfig.packageIndex ?? paymentDetails.notes?.packageIndex ?? 0)
     const guests = sanitizeGuests(bookingConfig.guests ?? paymentDetails.notes?.guests ?? 1)
     const isDoubleSharing = Boolean(bookingConfig.isDoubleSharing ?? paymentDetails.notes?.isDoubleSharing === 'true')
@@ -188,7 +200,7 @@ export async function POST(req: NextRequest) {
     const age = Number(traveller.age) || ''
     const city = sanitizeString(traveller.city, 80)
     const specialRequest = sanitizeString(traveller.specialRequest, 500)
-    const travelDate = sanitizeString(traveller.date || paymentDetails.notes?.travelDate || 'Confirmed Departure Batch', 60)
+    const travelDate = sanitizeDateString(traveller.date || selectedDate || paymentDetails.notes?.travelDate || 'Confirmed Departure Batch', 120)
 
     const rawTravellers = Array.isArray(traveller.travellers) ? traveller.travellers : []
     const travellersRoster = rawTravellers.length > 0

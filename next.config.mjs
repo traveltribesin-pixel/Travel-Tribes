@@ -7,6 +7,7 @@ const nextConfig = {
   poweredByHeader: false,
   images: {
     unoptimized: true,
+    qualities: [65, 70, 75],
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 1080, 1920],
     imageSizes: [32, 64, 128, 256, 384],

@@ -33,6 +33,15 @@ function sanitizeString(input: unknown, maxLength: number = 250): string {
     .slice(0, maxLength)
 }
 
+function sanitizeDateString(input: unknown, maxLength: number = 120): string {
+  if (typeof input !== 'string') return ''
+  return input
+    .replace(/[<>'"`;]/g, '')
+    .replace(/[\r\n]/g, ' ')
+    .trim()
+    .slice(0, maxLength)
+}
+
 function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
 }
@@ -68,7 +77,7 @@ export async function POST(req: NextRequest) {
     const age = !isNaN(ageNum) && ageNum >= 1 && ageNum <= 120 ? ageNum : null
     const city = sanitizeString(body.city, 80)
     const specialRequest = sanitizeString(body.specialRequest, 500)
-    const date = sanitizeString(body.date, 60)
+    const date = sanitizeDateString(body.date, 120)
     const couponCode = sanitizeString(body.couponCode, 30)
     const tripSlug = sanitizeString(body.tripSlug, 100)
     const guests = sanitizeGuests(body.guests)
@@ -191,8 +200,8 @@ export async function POST(req: NextRequest) {
 
     const order = await razorpay.orders.create(orderOptions)
 
-    // Push Lead to Thrivia CRM so sales team can follow up even if user drops before payment completion
-    await sendLeadToThriviaCRM({
+    // Push Lead to Thrivia CRM in background so checkout opens immediately
+    void sendLeadToThriviaCRM({
       name: fullName,
       phone,
       email,
@@ -213,6 +222,7 @@ export async function POST(req: NextRequest) {
       bookingId,
       bookingConfig: {
         tripSlug: pricing.tripSlug,
+        date: date || '',
         packageIndex: pricing.selectedPackageIndex,
         guests: pricing.guests,
         isDoubleSharing: pricing.isDoubleSharing,

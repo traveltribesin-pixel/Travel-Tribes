@@ -361,7 +361,8 @@ export function calculateBookingPricing(params: {
   // 2) If a valid coupon code is applied, the ₹500 full payment discount MUST NOT be applied (both discounts never stack).
   const isWeekend = isWeekendTrip(trip)
   const hasValidCoupon = couponValidation.valid && couponDiscount > 0
-  const isFullPaymentDiscountEligible = !isWeekend && !hasValidCoupon
+  const isFullPaymentDiscountEligible =
+    !isWeekend && !hasValidCoupon && grandTotal > FULL_PAYMENT_DISCOUNT_PER_PERSON
 
   const paymentType: 'advance' | 'full' = params.paymentType === 'full' ? 'full' : 'advance'
   const isFullPayment = paymentType === 'full'

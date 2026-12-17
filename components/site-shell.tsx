@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { Navbar } from './navbar'
+import { PaymentLogosBar } from './payment-logos'
 import { Mail, Phone } from 'lucide-react'
 
 // Custom Brand Icons since Lucide removed them
@@ -204,6 +205,9 @@ export function Footer() {
           </div>
 
         </div>
+
+        {/* Accepted Payment Logos */}
+        <PaymentLogosBar />
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-center">
