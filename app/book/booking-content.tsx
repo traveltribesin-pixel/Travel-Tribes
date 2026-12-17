@@ -1228,10 +1228,13 @@ export function BookingContent({ initialTrips }: { initialTrips?: Trip[] }) {
                     Accepted Payment Methods
                   </span>
                   <div className="flex items-center justify-center gap-2 text-xs text-slate-500 font-semibold flex-wrap">
-                    <span className="bg-slate-50 border border-slate-200 px-2 py-1 rounded-md text-[11px]">UPI (GPay/PhonePe)</span>
+                    <span className="bg-slate-50 border border-slate-200 px-2 py-1 rounded-md text-[11px]">UPI (Any UPI)</span>
                     <span className="bg-slate-50 border border-slate-200 px-2 py-1 rounded-md text-[11px]">Credit/Debit Cards</span>
                     <span className="bg-slate-50 border border-slate-200 px-2 py-1 rounded-md text-[11px]">NetBanking</span>
                   </div>
+                  <p className="text-[10.5px] text-slate-400 font-medium mt-2">
+                    * Extra charges will be applicable on Credit Card payments.
+                  </p>
                 </div>
 
               </div>
