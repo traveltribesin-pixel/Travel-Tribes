@@ -452,9 +452,13 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
     {
       label: hasMultipleBatches ? 'DEPARTURES' : (data.travelDates ? 'TRAVEL DATES' : 'EXPEDITION'),
       val: hasMultipleBatches ? 'Multiple Batches' : (data.travelDates || 'Community Trip'),
-      sub: hasMultipleBatches ? `${data.availableBatches!.length} Upcoming Dates` : 'Verified Transfers'
+      sub: hasMultipleBatches ? `${data.availableBatches!.length} Upcoming Dates` : 'Upcoming Batch'
     },
-    { label: 'PACKAGE QUOTE', val: data.price ? cleanPdfText(data.price) : 'Custom Quote', sub: 'Taxes & Driver Incl.' }
+    {
+      label: data.tripType === 'group' ? 'STARTING PRICE' : 'PACKAGE QUOTE',
+      val: data.price ? cleanPdfText(data.price) : 'Custom Quote',
+      sub: data.tripType === 'group' ? 'Per Person' : 'Taxes & Driver Incl.'
+    }
   ]
 
   metricCards.forEach((m, idx) => {
@@ -508,11 +512,17 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   // 3 Trust Badges inside box
   const trustY = y + 27
   const trustW = (contentWidth - 16) / 3
-  const trustBadges = [
-    { title: 'Handpicked Stays', sub: 'Comfort & Hygiene' },
-    { title: 'Dedicated Transport', sub: 'Chauffeur & All Tolls' },
-    { title: '24x7 Tribe Concierge', sub: 'On-Trip Assistance' }
-  ]
+  const trustBadges = data.tripType === 'group'
+    ? [
+        { title: 'Verified Stays', sub: 'Comfort & Hygiene' },
+        { title: 'Planned Transport', sub: 'As per Inclusions' },
+        { title: 'Trip Captain Support', sub: '24x7 Assistance' }
+      ]
+    : [
+        { title: 'Handpicked Stays', sub: 'Comfort & Hygiene' },
+        { title: 'Dedicated Transport', sub: 'Chauffeur & All Tolls' },
+        { title: '24x7 Tribe Concierge', sub: 'On-Trip Assistance' }
+      ]
 
   trustBadges.forEach((tb, i) => {
     const tX = margin + 6 + i * (trustW + 2)
@@ -590,28 +600,51 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   // 4 Specification Cards (2x2 Grid)
   const specW = (contentWidth - 6) / 2
   const specH = 26
-  const specs = [
-    {
-      title: 'TRANSFERS & VEHICLE',
-      primary: cleanPdfText(data.vehicleDetails || 'Dedicated Private AC Vehicle with Chauffeur'),
-      note: 'All fuel, driver allowances, state border taxes, parking & tolls included.'
-    },
-    {
-      title: 'HOTEL & ACCOMMODATIONS',
-      primary: cleanPdfText(data.staySummary || 'Handpicked Boutique Stays & Mountain Cottages'),
-      note: 'Well-appointed rooms with daily housekeeping, hot water & modern amenities.'
-    },
-    {
-      title: 'MEAL PLAN',
-      primary: cleanPdfText(data.mealPlanDetails || 'Breakfast & Dinner Included as per Plan'),
-      note: 'Freshly prepared buffet or set menu meals served at reserved accommodations.'
-    },
-    {
-      title: 'TOUR GUIDANCE & SUPPORT',
-      primary: cleanPdfText(data.tourLeadDetails || 'Local Chauffeur & Verified Tribe Concierge'),
-      note: '24/7 dedicated trip coordinator for smooth check-ins and itinerary assistance.'
-    }
-  ]
+  const specs = data.tripType === 'group'
+    ? [
+        {
+          title: 'TRANSFERS & TRANSPORT',
+          primary: cleanPdfText(data.vehicleDetails || 'As per Package Inclusions & Itinerary'),
+          note: 'Transport & transfers strictly as mentioned in package inclusions.'
+        },
+        {
+          title: 'DURATION & ROUTE',
+          primary: cleanPdfText(data.duration || 'As per Itinerary'),
+          note: cleanPdfText(data.routeText || data.destination || 'As per itinerary schedule.')
+        },
+        {
+          title: 'MEAL PLAN',
+          primary: cleanPdfText(data.mealPlanDetails || 'As per Day-wise Itinerary'),
+          note: 'Day-wise meal inclusions are mentioned in each day card.'
+        },
+        {
+          title: 'TRIP CAPTAIN & SUPPORT',
+          primary: cleanPdfText(data.tourLeadDetails || 'Experienced Trip Captain & Tribe Support'),
+          note: 'On-trip coordination and 24/7 support throughout the journey.'
+        }
+      ]
+    : [
+        {
+          title: 'TRANSFERS & VEHICLE',
+          primary: cleanPdfText(data.vehicleDetails || 'Dedicated Private AC Vehicle with Chauffeur'),
+          note: 'All fuel, driver allowances, state border taxes, parking & tolls included.'
+        },
+        {
+          title: 'HOTEL & ACCOMMODATIONS',
+          primary: cleanPdfText(data.staySummary || 'Handpicked Boutique Stays & Mountain Cottages'),
+          note: 'Well-appointed rooms with daily housekeeping, hot water & modern amenities.'
+        },
+        {
+          title: 'MEAL PLAN',
+          primary: cleanPdfText(data.mealPlanDetails || 'Breakfast & Dinner Included as per Plan'),
+          note: 'Freshly prepared buffet or set menu meals served at reserved accommodations.'
+        },
+        {
+          title: 'TOUR GUIDANCE & SUPPORT',
+          primary: cleanPdfText(data.tourLeadDetails || 'Local Chauffeur & Verified Tribe Concierge'),
+          note: '24/7 dedicated trip coordinator for smooth check-ins and itinerary assistance.'
+        }
+      ]
 
   specs.forEach((s, idx) => {
     const isLeft = idx % 2 === 0
@@ -808,8 +841,9 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
       const totalActLinesCount = actLines.reduce((acc, lines) => acc + lines.length, 0)
 
       // Calculate total required card height
+      const hasDayFooter = Boolean((d.meals && d.meals.trim()) || (d.stay && d.stay.trim()))
       const headerH = 9
-      const footerH = 7.5
+      const footerH = hasDayFooter ? 7.5 : 2.5
       const activitiesH = totalActLinesCount * 4.1 + d.activities.length * 1.5 + (d.enRouteStop ? 6 : 0)
       const contentH = Math.max(activitiesH, hasDayImage ? rightImgH : 0) + 8
       const totalCardH = headerH + contentH + footerH
@@ -848,8 +882,12 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
       doc.setFont('helvetica', 'bold')
       doc.setFontSize(7)
       doc.setTextColor(220, 235, 245)
-      const rightLabel = rightDate ? `${rightDate}  •  Guided` : 'Guided Expedition'
-      doc.text(rightLabel, pageWidth - margin - 5, y + 5.5, { align: 'right' })
+      const rightLabel = rightDate
+        ? (d.guidedTour ? `${rightDate}  •  Guided` : rightDate)
+        : (d.guidedTour ? 'Guided Expedition' : '')
+      if (rightLabel) {
+        doc.text(rightLabel, pageWidth - margin - 5, y + 5.5, { align: 'right' })
+      }
 
       // Card Content: Activities
       let curActY = y + headerH + 5
@@ -891,26 +929,30 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
         }
       }
 
-      // Bottom Row inside Day Card: Meals & Stay Badges
-      const footerY = y + totalCardH - footerH
-      doc.setFillColor(...lightBg)
-      doc.roundedRect(margin + 2, footerY - 0.5, contentWidth - 4, footerH - 0.5, 1.5, 1.5, 'F')
+      // Bottom Row inside Day Card: Meals & Stay Badges (only when present)
+      if (hasDayFooter) {
+        const footerY = y + totalCardH - footerH
+        doc.setFillColor(...lightBg)
+        doc.roundedRect(margin + 2, footerY - 0.5, contentWidth - 4, footerH - 0.5, 1.5, 1.5, 'F')
 
-      // Meals badge
-      doc.setFont('helvetica', 'bold')
-      doc.setFontSize(6.8)
-      doc.setTextColor(...bluePrimary)
-      doc.text('MEALS:', margin + 5, footerY + 4)
+        if (d.meals && d.meals.trim()) {
+          doc.setFont('helvetica', 'bold')
+          doc.setFontSize(6.8)
+          doc.setTextColor(...bluePrimary)
+          doc.text('MEALS:', margin + 5, footerY + 4)
 
-      doc.setFont('helvetica', 'normal')
-      doc.setTextColor(...darkText)
-      doc.text(cleanPdfText(d.meals || 'Breakfast & Dinner Included'), margin + 18, footerY + 4)
+          doc.setFont('helvetica', 'normal')
+          doc.setTextColor(...darkText)
+          doc.text(cleanPdfText(d.meals), margin + 18, footerY + 4)
+        }
 
-      // Stay badge on Right
-      doc.setFont('helvetica', 'bold')
-      doc.setTextColor(...navy)
-      const stayText = cleanPdfText(`STAY: ${d.stay || data.destination}`)
-      doc.text(stayText, pageWidth - margin - 5, footerY + 4, { align: 'right' })
+        if (d.stay && d.stay.trim()) {
+          doc.setFont('helvetica', 'bold')
+          doc.setTextColor(...navy)
+          const stayText = cleanPdfText(`STAY: ${d.stay}`)
+          doc.text(stayText, pageWidth - margin - 5, footerY + 4, { align: 'right' })
+        }
+      }
 
       y += totalCardH + 4
     })
@@ -1031,6 +1073,9 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   // =========================================================================
   // INCLUSIONS & EXCLUSIONS
   // =========================================================================
+  const incList = data.inclusions || []
+  const excList = data.exclusions || []
+  if (incList.length > 0 || excList.length > 0) {
   checkAddPage(65, 'Inclusions & Exclusions')
 
   doc.setFont('helvetica', 'bold')
@@ -1044,31 +1089,11 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   const halfWidth = (contentWidth - 6) / 2
 
   // Inclusions Box (Left)
-  const incList = data.inclusions && data.inclusions.length > 0
-    ? data.inclusions
-    : [
-        'Dedicated Private Vehicle as per group size',
-        'Handpicked Verified Stays on Double / Triple Sharing',
-        'Daily Breakfast & Dinner as per plan',
-        'All Tolls, Parking, Driver Allowances & Border Taxes',
-        '24x7 On-Trip Assistance & Tribe Concierge'
-      ]
-
   const incLinesArr = incList.map((inc) => doc.splitTextToSize(cleanPdfText(inc), halfWidth - 12))
   const totalIncLines = incLinesArr.reduce((a, b) => a + b.length, 0)
   const incBoxH = 10 + totalIncLines * 4 + incList.length * 1.5
 
   // Exclusions Box (Right)
-  const excList = data.exclusions && data.exclusions.length > 0
-    ? data.exclusions
-    : [
-        'Airfare / Train tickets to and from destination',
-        'Monument entry fees, camera tickets & safari charges',
-        'Personal expenses, laundry, room heaters & tips',
-        'Any adventure activities not mentioned in itinerary',
-        'GST 5% as applicable on travel packages'
-      ]
-
   const excLinesArr = excList.map((exc) => doc.splitTextToSize(cleanPdfText(exc), halfWidth - 12))
   const totalExcLines = excLinesArr.reduce((a, b) => a + b.length, 0)
   const excBoxH = 10 + totalExcLines * 4 + excList.length * 1.5
@@ -1125,14 +1150,16 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   })
 
   y += maxIncExcH + 6
+  }
 
   // =========================================================================
   // IMPORTANT GUIDELINES & POINTS TO BE NOTED
   // =========================================================================
   const points = data.pointsToNote && data.pointsToNote.length > 0
     ? data.pointsToNote
-    : DEFAULT_POINTS_TO_BE_NOTED
+    : (data.tripType === 'customized' ? DEFAULT_POINTS_TO_BE_NOTED : [])
 
+  if (points.length > 0) {
   checkAddPage(38, 'Travel Guidelines')
 
   doc.setFillColor(255, 255, 255)
@@ -1159,10 +1186,12 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   })
 
   y += 35
+  }
 
   // =========================================================================
-  // PACKAGE COMMERCIALS & OFFICIAL BANK ACCOUNT
+  // PACKAGE COMMERCIALS & OFFICIAL BANK ACCOUNT (Customized Proposals Only)
   // =========================================================================
+  if (data.tripType === 'customized') {
   checkAddPage(52, 'Commercials & Bank Account')
 
   doc.setFont('helvetica', 'bold')
@@ -1173,14 +1202,15 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   doc.rect(margin, y + 1.5, 26, 0.8, 'F')
   y += 7
 
+  const commHalfWidth = (contentWidth - 6) / 2
   const bank = data.accountDetails || DEFAULT_BANK_ACCOUNT
   const commH = 34
 
   // Commercials Card (Left)
   doc.setFillColor(...lightBg)
-  doc.roundedRect(margin, y, halfWidth, commH, 2.5, 2.5, 'F')
+  doc.roundedRect(margin, y, commHalfWidth, commH, 2.5, 2.5, 'F')
   doc.setDrawColor(...cardBorder)
-  doc.roundedRect(margin, y, halfWidth, commH, 2.5, 2.5, 'D')
+  doc.roundedRect(margin, y, commHalfWidth, commH, 2.5, 2.5, 'D')
 
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(8)
@@ -1198,22 +1228,22 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   doc.setFontSize(8)
   doc.setTextColor(...navy)
   const totalDisplay = cleanPdfText(data.quotation?.totalPrice || data.price || 'Rs. 41,998')
-  doc.text(totalDisplay, margin + halfWidth - 5, y + 12.5, { align: 'right' })
+  doc.text(totalDisplay, margin + commHalfWidth - 5, y + 12.5, { align: 'right' })
 
   doc.setTextColor(...emerald)
   const advDisplay = cleanPdfText(data.quotation?.advanceToken || 'Rs. 5,000')
-  doc.text(advDisplay, margin + halfWidth - 5, y + 18.5, { align: 'right' })
+  doc.text(advDisplay, margin + commHalfWidth - 5, y + 18.5, { align: 'right' })
 
   doc.setTextColor(...navy)
   const balDisplay = cleanPdfText(data.quotation?.balancePending || '7 Days Prior')
-  doc.text(balDisplay, margin + halfWidth - 5, y + 24.5, { align: 'right' })
+  doc.text(balDisplay, margin + commHalfWidth - 5, y + 24.5, { align: 'right' })
 
   // Bank Account Box (Right)
-  const bankX = margin + halfWidth + 6
+  const bankX = margin + commHalfWidth + 6
   doc.setFillColor(254, 252, 240) // soft gold/sun tint
-  doc.roundedRect(bankX, y, halfWidth, commH, 2.5, 2.5, 'F')
+  doc.roundedRect(bankX, y, commHalfWidth, commH, 2.5, 2.5, 'F')
   doc.setDrawColor(245, 225, 140)
-  doc.roundedRect(bankX, y, halfWidth, commH, 2.5, 2.5, 'D')
+  doc.roundedRect(bankX, y, commHalfWidth, commH, 2.5, 2.5, 'D')
 
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(8)
@@ -1234,6 +1264,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   doc.text('Share payment screenshot on WhatsApp for instant confirmation.', bankX + 5, y + 30)
 
   y += commH + 6
+  }
 
   // =========================================================================
   // CLOSING SECTION: CONNECT WITH TRAVEL TRIBES
@@ -1365,8 +1396,8 @@ export async function generateCuratedItineraryPDF(itinerary: CuratedItinerary): 
   // Map days with narrative titles and strictly destination-accurate images
   const totalDays = itinerary.days?.length || 1
   const mappedDays = (itinerary.days || []).map((d) => {
-    const narrativeTitle = d.title && d.title.length > 5 && !d.title.startsWith('DAY')
-      ? d.title
+    const dayTitle = d.title && d.title.trim().length > 0
+      ? d.title.trim()
       : generateProfessionalDayTitle({
           dayNumber: d.day,
           totalDays,
@@ -1382,12 +1413,14 @@ export async function generateCuratedItineraryPDF(itinerary: CuratedItinerary): 
 
     return {
       day: d.day,
-      title: narrativeTitle,
+      title: dayTitle,
       date: d.date,
-      guidedTour: d.guidedTour ?? true,
+      guidedTour: d.guidedTour ?? (itinerary.tripType === 'customized'),
       activities: d.points || (d.description ? [d.description] : []),
-      meals: d.meals && d.meals.length > 0 ? d.meals.join(', ') : 'Breakfast & Dinner as per Plan',
-      stay: d.stayHotel || d.stay || 'Handpicked Boutique Stay',
+      meals: d.meals && d.meals.length > 0
+        ? d.meals.join(', ')
+        : (itinerary.tripType === 'customized' ? 'Breakfast & Dinner as per Plan' : ''),
+      stay: d.stayHotel || d.stay || (itinerary.tripType === 'customized' ? 'Handpicked Boutique Stay' : ''),
       image: dayImg,
       enRouteStop: d.enRouteStop,
       travelDistance: d.travelDistance
@@ -1426,10 +1459,14 @@ export async function generateCuratedItineraryPDF(itinerary: CuratedItinerary): 
     highlights: itinerary.highlights || [],
     showcaseImages: showcaseList,
     vehicleDetails: itinerary.transport?.vehicleType
-      ? `${itinerary.transport.vehicleType} (${itinerary.transport.pickupDrop || 'Dedicated Transfers'})`
-      : 'Private Dedicated Cab with Chauffeur',
-    mealPlanDetails: itinerary.mealPlan || 'Breakfast & Dinner as per Plan',
-    tourLeadDetails: 'Verified Local Chauffeur & 24/7 Tribe Concierge',
+      ? (itinerary.tripType === 'customized' && itinerary.transport.pickupDrop
+          ? `${itinerary.transport.vehicleType} (${itinerary.transport.pickupDrop})`
+          : itinerary.transport.vehicleType)
+      : (isCustom ? 'Private Dedicated Cab with Chauffeur' : 'As per Package Inclusions & Itinerary'),
+    mealPlanDetails: itinerary.mealPlan || (isCustom ? 'Breakfast & Dinner as per Plan' : 'As per Day-wise Itinerary'),
+    tourLeadDetails: isCustom
+      ? 'Verified Local Chauffeur & 24/7 Tribe Concierge'
+      : 'Experienced Trip Captain & 24/7 Tribe Support',
     staySummary: staySummaryText,
     days: mappedDays,
     hotels: (itinerary.hotels || []).map((h) => ({
@@ -1449,7 +1486,9 @@ export async function generateCuratedItineraryPDF(itinerary: CuratedItinerary): 
       specialNotes: itinerary.specialRequirements
     },
     accountDetails: itinerary.accountDetails || DEFAULT_BANK_ACCOUNT,
-    pointsToNote: itinerary.pointsToBeNoted || DEFAULT_POINTS_TO_BE_NOTED
+    pointsToNote: itinerary.pointsToBeNoted && itinerary.pointsToBeNoted.length > 0
+      ? itinerary.pointsToBeNoted
+      : (isCustom ? DEFAULT_POINTS_TO_BE_NOTED : [])
   }
 
   await renderUnifiedItineraryPDF(unifiedData)

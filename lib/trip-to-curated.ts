@@ -7,6 +7,8 @@ import {
 } from '@/lib/curated-itinerary-constants'
 import { generateProfessionalDayTitle } from '@/lib/day-title-generator'
 import { getLuxuryImagesForDestination } from '@/lib/itinerary-images'
+import { filterUpcomingDates } from '@/lib/date-utils'
+import { resolveTripDynamicPackages } from '@/lib/pricing-calculator'
 
 export interface ConvertTripOptions {
   clientName?: string
@@ -29,26 +31,31 @@ export function convertTripToCuratedItinerary(trip: Trip, options?: ConvertTripO
   }
 
   const mappedDays = (trip.itinerary || []).map((d) => {
-    const narrativeTitle = generateProfessionalDayTitle({
-      dayNumber: d.day,
-      totalDays,
-      customTitle: d.title,
-      destination: trip.location
-    })
+    const dayTitle = d.title && d.title.trim().length > 0
+      ? d.title.trim()
+      : generateProfessionalDayTitle({
+          dayNumber: d.day,
+          totalDays,
+          customTitle: d.title,
+          destination: trip.location
+        })
 
     const dayImg =
       trip.gallery?.[d.day - 1]?.image ||
       (galleryImages.length > 0 ? galleryImages[(d.day - 1) % galleryImages.length] : trip.image)
 
+    const activities = d.activities || []
+    const mealsLine = activities.find((a) => /^\s*meals?\s*:/i.test(a))
+    const extractedMeals = mealsLine
+      ? mealsLine.replace(/^\s*meals?\s*:/i, '').replace(/\.$/, '').trim()
+      : ''
+
     return {
       day: d.day,
-      title: narrativeTitle,
-      guidedTour: true,
-      points: d.activities || [],
-      meals: ['Breakfast', 'Dinner'],
-      stayHotel: 'Handpicked Boutique Stay',
-      stayCity: trip.location,
-      stay: trip.location,
+      title: dayTitle,
+      guidedTour: false,
+      points: activities,
+      meals: extractedMeals ? [extractedMeals] : [],
       image: dayImg
     }
   })
@@ -66,27 +73,23 @@ export function convertTripToCuratedItinerary(trip: Trip, options?: ConvertTripO
   const rawPrice = trip.price ? trip.price.replace(/[^\d]/g, '') : '20999'
   const basePriceFormatted = trip.price || '₹20,999'
 
-  // Build ALL available batch dates with specific pricing
+  // Build upcoming batch dates with exact dynamic pricing & sold-out status
   const availableBatches: AvailableBatchOption[] = []
+  const upcomingDates = trip.dates && trip.dates.length > 0 ? filterUpcomingDates(trip.dates) : []
 
-  if (trip.dates && trip.dates.length > 0) {
-    trip.dates.forEach((dateStr) => {
-      let bPrice = basePriceFormatted
-      let bNote = ''
+  if (upcomingDates.length > 0) {
+    upcomingDates.forEach((dateStr) => {
+      const isDateSoldOut = dateStr.toLowerCase().includes('sold out')
+      const resolved = resolveTripDynamicPackages(trip, dateStr)
+      const allPkgsSoldOut = resolved.packages.length > 0 && resolved.packages.every((p) => p.soldOut)
+      const firstOpenPkg = resolved.packages.find((p) => !p.soldOut)
 
-      const isFestive =
-        dateStr.toLowerCase().includes('new year') ||
-        dateStr.toLowerCase().includes('christmas') ||
-        dateStr.toLowerCase().includes('xmas') ||
-        dateStr.toLowerCase().includes('special')
-
-      if (isFestive && trip.festivePackages && trip.festivePackages.length > 0) {
-        bPrice = trip.festivePackages[0].price
-        bNote = 'Festive Special Batch'
-      } else if (trip.regularPackages && trip.regularPackages.length > 0) {
-        bPrice = trip.regularPackages[0].price
+      let bPrice = firstOpenPkg?.price || resolved.packages[0]?.price || basePriceFormatted
+      if (isDateSoldOut || allPkgsSoldOut) {
+        bPrice = 'Sold Out'
       }
 
+      let bNote = resolved.isFestive ? 'Festive Special Batch' : resolved.isLongWeekend ? 'Long Weekend Batch' : ''
       const match = dateStr.match(/\((.*?)\)/)
       if (match) {
         bNote = match[1]
@@ -97,7 +100,8 @@ export function convertTripToCuratedItinerary(trip: Trip, options?: ConvertTripO
       availableBatches.push({
         date: cleanDate,
         price: bPrice,
-        note: bNote || 'Confirmed Batch'
+        note: bNote || 'Regular Batch',
+        status: isDateSoldOut || allPkgsSoldOut ? 'Sold Out' : 'Open'
       })
     })
   } else if (trip.date) {
@@ -108,12 +112,16 @@ export function convertTripToCuratedItinerary(trip: Trip, options?: ConvertTripO
     })
   }
 
-  // Pricing Options (e.g. Triple Sharing, Double Sharing)
-  const pricingOptionsList = (trip.pricingOptions || trip.regularPackages || []).map((p) => ({
-    label: p.label,
-    price: p.price,
-    note: p.note
-  }))
+  // Exact Pricing Options from the first open upcoming date (or trip packages)
+  const firstOpenDate = upcomingDates.find((d) => !d.toLowerCase().includes('sold out')) || upcomingDates[0] || trip.date
+  const resolvedDefault = resolveTripDynamicPackages(trip, firstOpenDate)
+  const pricingOptionsList = resolvedDefault.packages
+    .filter((p) => !p.soldOut)
+    .map((p) => ({
+      label: p.label,
+      price: p.price,
+      note: p.note
+    }))
 
   const primaryBatchDates = availableBatches.map((b) => b.date)
 
@@ -129,12 +137,23 @@ export function convertTripToCuratedItinerary(trip: Trip, options?: ConvertTripO
     .replace(/^[•·\s]+|[•·\s]+$/g, '')
     .trim() || trip.location
 
+  const incList = trip.inclusions || []
+  const mealInclusion = incList.find((inc) =>
+    /meal|breakfast|dinner|lunch/i.test(inc)
+  )
+  const transportInclusion = incList.find((inc) =>
+    /train|sleeper|3ac|2ac|non-ac|tempo|traveller|bus|cab|vehicle|ferry|flight|transfer|transport|jeep|suv/i.test(inc)
+  )
+  const stayInclusion = incList.find((inc) =>
+    /stay|hotel|camp|resort|homestay|hostel|accommodation|room|sharing/i.test(inc)
+  )
+
   return {
     id: trip.id,
     slug: trip.slug,
     tripType: 'group',
     title: trip.title,
-    subtitle: `${trip.region?.toUpperCase() || 'COMMUNITY'} EXPEDITION • WHERE WANDERERS BECOME TRIBE`,
+    subtitle: `${trip.region?.toUpperCase() || 'COMMUNITY'} EXPEDITION • TRAVEL TRIBES`,
     destination: trip.location,
     duration: trip.duration,
     routeText: cleanCircuitRoute,
@@ -149,62 +168,28 @@ export function convertTripToCuratedItinerary(trip: Trip, options?: ConvertTripO
     travelDates: trip.dates && trip.dates.length > 1 ? undefined : (trip.date || trip.dates?.[0]),
     batchDates: primaryBatchDates,
     availableBatches: availableBatches,
-    mealPlan: 'Breakfast & Dinner Included as per Itinerary Plan',
-    hotels: [
-      {
-        id: 'h1',
-        city: trip.location,
-        hotelName: 'Handpicked Verified Premium Stay',
-        nights: trip.duration,
-        roomType: 'Double / Triple Sharing',
-        starRating: 'Verified Comfort'
-      }
-    ],
-    cityWiseStay: [
-      {
-        city: trip.location,
-        nights: trip.duration
-      }
-    ],
+    mealPlan: mealInclusion || 'As per Day-wise Itinerary & Inclusions',
+    hotels: [],
+    cityWiseStay: stayInclusion
+      ? [{ city: trip.location, nights: stayInclusion }]
+      : [{ city: trip.location, nights: trip.duration }],
     transport: {
-      vehicleType: 'Comfortable AC Tempo Traveller / SUV as per group size',
-      pickupDrop: 'Dedicated Internal Transfers & Sightseeing',
-      includedFeatures: [
-        'All Tolls, Parking & Fuel',
-        'State Border Taxes & Permits',
-        'Experienced Mountain Chauffeur'
-      ]
+      vehicleType: transportInclusion || 'As per Package Inclusions & Itinerary',
+      pickupDrop: 'As per Selected Package',
+      includedFeatures: []
     },
     days: mappedDays,
-    inclusions: trip.inclusions && trip.inclusions.length > 0
-      ? trip.inclusions
-      : [
-          'Dedicated AC Group Vehicle with Chauffeur',
-          'Handpicked Verified Accommodations',
-          'Daily Breakfast & Dinner as per itinerary',
-          'Trip Captain / Experienced Local Tour Guide',
-          'All Tolls, Parking & Driver Allowances'
-        ],
-    exclusions: trip.exclusions && trip.exclusions.length > 0
-      ? trip.exclusions
-      : [
-          'Flight / Train tickets to base location',
-          'Personal expenses, laundry & room service',
-          'Monument entry fees, camera tickets & safari charges',
-          'Any adventure activities not mentioned in itinerary',
-          '5% GST as applicable on travel packages'
-        ],
+    inclusions: trip.inclusions || [],
+    exclusions: trip.exclusions || [],
     quotation: {
       tripleSharingPrice: rawPrice,
       pricePerPerson: rawPrice,
-      advanceAmount: trip.bookingAmount ? trip.bookingAmount.replace(/[^\d]/g, '') : '5000',
-      balancePendingAmount: 'To be paid 7 days prior to departure',
+      advanceAmount: trip.bookingAmount ? trip.bookingAmount.replace(/[^\d]/g, '') : '4000',
+      balancePendingAmount: 'Payable before departure',
       pricingOptions: pricingOptionsList
     },
     accountDetails: DEFAULT_BANK_ACCOUNT,
-    pointsToBeNoted: trip.policies && trip.policies.length > 0
-      ? trip.policies
-      : DEFAULT_POINTS_TO_BE_NOTED,
+    pointsToBeNoted: trip.policies || [],
     whyTravelTribes: DEFAULT_WHY_TRAVEL_TRIBES,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString()
