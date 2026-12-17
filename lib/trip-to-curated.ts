@@ -56,6 +56,7 @@ export function convertTripToCuratedItinerary(trip: Trip, options?: ConvertTripO
       guidedTour: false,
       points: activities,
       meals: extractedMeals ? [extractedMeals] : [],
+      stay: '',
       image: dayImg
     }
   })

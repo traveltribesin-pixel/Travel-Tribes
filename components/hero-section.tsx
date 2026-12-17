@@ -17,7 +17,6 @@ const HERO_IMAGES = [
   '/Hero%20section/IMG_1034.JPEG',
   '/Hero%20section/IMG_1192.JPEG',
   '/Hero%20section/IMG_8960.JPEG',
-  '/Hero%20section/Must%20Do%20Experiences.png',
 ]
 
 const DOMESTIC_SCENERY_IMAGES = [
@@ -35,7 +34,7 @@ const INTERNATIONAL_SCENERY_IMAGES = [
   { name: 'Bali & Gili', loc: 'Bali & Gili', tag: 'International', img: '/Card Image/bali_with_gili.png' },
   { name: 'Bhutan', loc: 'Bhutan', tag: 'International', img: '/Card Image/Bhutan.png' },
   { name: 'Sri Lanka', loc: 'Sri Lanka', tag: 'International', img: '/Card Image/srilanka.png' },
-  { name: 'Thailand', loc: 'Thailand', tag: 'International', img: '/Card Image/Phuket_&_Krabi_Thailand_.png' },
+  { name: 'Thailand', loc: 'Thailand', tag: 'International', img: '/Card Image/Full_Moon_Party_Trip.webp' },
 ]
 
 const ROTATING_WORDS = ['Gokarna', 'Spiti', 'Coorg', 'Udaipur', 'Meghalaya', 'Kerala', 'Rajasthan', 'Ladakh']

@@ -102,6 +102,46 @@ function cleanPdfText(str?: string): string {
     .trim()
 }
 
+async function fetchFontAsBase64(fontUrl: string): Promise<string | null> {
+  if (typeof window === 'undefined') return null
+  try {
+    const controller = new AbortController()
+    const tid = setTimeout(() => controller.abort(), 3000)
+    const res = await fetch(fontUrl, { signal: controller.signal })
+    clearTimeout(tid)
+    if (!res.ok) return null
+    const buf = await res.arrayBuffer()
+    const bytes = new Uint8Array(buf)
+    let binary = ''
+    const chunkSize = 0x8000
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize))
+    }
+    return btoa(binary)
+  } catch {
+    return null
+  }
+}
+
+async function registerSmoothPdfFonts(doc: jsPDF): Promise<string> {
+  try {
+    const [regularB64, boldB64] = await Promise.all([
+      fetchFontAsBase64('/fonts/PlusJakartaSans-Regular.ttf'),
+      fetchFontAsBase64('/fonts/PlusJakartaSans-Bold.ttf'),
+    ])
+    if (regularB64 && boldB64) {
+      doc.addFileToVFS('PlusJakartaSans-Regular.ttf', regularB64)
+      doc.addFont('PlusJakartaSans-Regular.ttf', 'PlusJakartaSans', 'normal')
+      doc.addFileToVFS('PlusJakartaSans-Bold.ttf', boldB64)
+      doc.addFont('PlusJakartaSans-Bold.ttf', 'PlusJakartaSans', 'bold')
+      return 'PlusJakartaSans'
+    }
+  } catch {
+    // Fallback to built-in helvetica
+  }
+  return 'helvetica'
+}
+
 /**
  * Convert image URL to Base64 to embed in jsPDF with 3.2s timeout & CORS fallback
  */
@@ -202,6 +242,10 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
     unit: 'mm',
     format: 'a4'
   })
+  doc.setLineHeightFactor(1.42)
+
+  const pdfFont = await registerSmoothPdfFonts(doc)
+  doc.setFont(pdfFont, 'normal')
 
   const pageWidth = doc.internal.pageSize.getWidth() // 210mm
   const pageHeight = doc.internal.pageSize.getHeight() // 297mm
@@ -257,18 +301,18 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
     doc.rect(0, 12, pageWidth, 1, 'F')
 
     // Logo Wordmark
-    doc.setFont('helvetica', 'bold')
+    doc.setFont(pdfFont, 'bold')
     doc.setFontSize(8.5)
     doc.setTextColor(255, 255, 255)
     doc.text('TRAVEL TRIBES', margin, 8)
 
-    doc.setFont('helvetica', 'normal')
+    doc.setFont(pdfFont, 'normal')
     doc.setFontSize(7)
     doc.setTextColor(...gold)
     doc.text('|  WHERE WANDERERS BECOME TRIBE', margin + 28, 8)
 
     if (pageTitle) {
-      doc.setFont('helvetica', 'bold')
+      doc.setFont(pdfFont, 'bold')
       doc.setFontSize(7.5)
       doc.setTextColor(220, 238, 250)
       doc.text(cleanPdfText(pageTitle).toUpperCase(), pageWidth - margin, 8, { align: 'right' })
@@ -282,12 +326,12 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
     doc.setDrawColor(...cardBorder)
     doc.line(0, pageHeight - 10, pageWidth, pageHeight - 10)
 
-    doc.setFont('helvetica', 'normal')
+    doc.setFont(pdfFont, 'normal')
     doc.setFontSize(7)
     doc.setTextColor(...mutedText)
     doc.text('Travel Tribes  •  Helpline: +91 99758 22023  •  hello@traveltribes.in  •  traveltribes.in', margin, pageHeight - 4)
 
-    doc.setFont('helvetica', 'bold')
+    doc.setFont(pdfFont, 'bold')
     doc.setTextColor(...navy)
     doc.text(`Page ${pageNum} of ${totalPages}`, pageWidth - margin, pageHeight - 4, { align: 'right' })
   }
@@ -332,19 +376,19 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
     try {
       doc.addImage(whiteLogoBase64.data, whiteLogoBase64.format, margin + 6, 16, 38, 10.5)
     } catch {
-      doc.setFont('helvetica', 'bold')
+      doc.setFont(pdfFont, 'bold')
       doc.setFontSize(13)
       doc.setTextColor(255, 255, 255)
       doc.text('TRAVEL TRIBES', margin + 6, 24)
     }
   } else {
-    doc.setFont('helvetica', 'bold')
+    doc.setFont(pdfFont, 'bold')
     doc.setFontSize(13)
     doc.setTextColor(255, 255, 255)
     doc.text('TRAVEL TRIBES', margin + 6, 24)
   }
 
-  doc.setFont('helvetica', 'bold')
+  doc.setFont(pdfFont, 'bold')
   doc.setFontSize(7.5)
   doc.setTextColor(...gold)
   doc.text('OFFICIAL TRAVEL PROPOSAL', pageWidth - margin - 6, 23, { align: 'right' })
@@ -354,7 +398,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   doc.setFillColor(...gold)
   doc.roundedRect(margin + 6, badgeY, 82, 6.5, 2, 2, 'F')
 
-  doc.setFont('helvetica', 'bold')
+  doc.setFont(pdfFont, 'bold')
   doc.setFontSize(7)
   doc.setTextColor(...darkText)
   const badgeText = data.tripType === 'customized'
@@ -363,14 +407,14 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   doc.text(badgeText, margin + 9, badgeY + 4.5)
 
   // Subtitle inside Hero
-  doc.setFont('helvetica', 'bold')
+  doc.setFont(pdfFont, 'bold')
   doc.setFontSize(8)
   doc.setTextColor(186, 230, 253) // soft sky
   const subText = cleanPdfText(data.subtitle || `${data.destination.toUpperCase()} • PRIVATE BESPOKE EXPERIENCE`)
   doc.text(subText, margin + 6, badgeY + 12)
 
   // Big Trip Title inside Hero
-  doc.setFont('helvetica', 'bold')
+  doc.setFont(pdfFont, 'bold')
   doc.setFontSize(16)
   doc.setTextColor(255, 255, 255)
 
@@ -392,7 +436,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
 
   // Starting Price pill inside Hero (Bottom Right)
   if (data.price) {
-    doc.setFont('helvetica', 'bold')
+    doc.setFont(pdfFont, 'bold')
     doc.setFontSize(9)
     doc.setTextColor(...gold)
     doc.text(cleanPdfText(`Quote: ${data.price}`), pageWidth - margin - 6, badgeY + 20, { align: 'right' })
@@ -410,19 +454,19 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   doc.setFillColor(...bluePrimary)
   doc.rect(margin, y, 3.5, 20, 'F')
 
-  doc.setFont('helvetica', 'bold')
+  doc.setFont(pdfFont, 'bold')
   doc.setFontSize(7.5)
   doc.setTextColor(...bluePrimary)
   doc.text('PREPARED EXCLUSIVELY FOR', margin + 7, y + 6.5)
 
-  doc.setFont('helvetica', 'bold')
+  doc.setFont(pdfFont, 'bold')
   doc.setFontSize(11)
   doc.setTextColor(...navy)
   const clientDisplayName = cleanPdfText(data.clientName || 'Valued Tribe Explorer')
   doc.text(clientDisplayName, margin + 7, y + 14.5)
 
   const todayStr = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
-  doc.setFont('helvetica', 'normal')
+  doc.setFont(pdfFont, 'normal')
   doc.setFontSize(7.5)
   doc.setTextColor(...mutedText)
   doc.text(`Proposal Date: ${todayStr}`, pageWidth - margin - 6, y + 7.5, { align: 'right' })
@@ -468,18 +512,18 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
     doc.setDrawColor(...cardBorder)
     doc.roundedRect(curX, y, boxW, 19, 2, 2, 'D')
 
-    doc.setFont('helvetica', 'bold')
+    doc.setFont(pdfFont, 'bold')
     doc.setFontSize(6.5)
     doc.setTextColor(...bluePrimary)
     doc.text(m.label, curX + 4, y + 5)
 
-    doc.setFont('helvetica', 'bold')
+    doc.setFont(pdfFont, 'bold')
     doc.setFontSize(8.5)
     doc.setTextColor(...navy)
     const valLines = doc.splitTextToSize(m.val, boxW - 8)
     doc.text(valLines[0] || m.val, curX + 4, y + 10.5)
 
-    doc.setFont('helvetica', 'normal')
+    doc.setFont(pdfFont, 'normal')
     doc.setFontSize(6.5)
     doc.setTextColor(...mutedText)
     doc.text(m.sub, curX + 4, y + 15)
@@ -487,72 +531,71 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
 
   y += 23
 
-  // 4. Welcome to Travel Tribes & Trust Assurance Box (Height: 44mm)
-  doc.setFillColor(255, 255, 255)
-  doc.roundedRect(margin, y, contentWidth, 43, 2.5, 2.5, 'F')
-  doc.setDrawColor(...cardBorder)
-  doc.roundedRect(margin, y, contentWidth, 43, 2.5, 2.5, 'D')
+  // 4. Key Logistics (Transport & Meals — 2 compact side-by-side cards)
+  const halfCardW = (contentWidth - 4) / 2
+  const compactSpecs = [
+    {
+      title: 'TRANSFERS & TRANSPORT',
+      val: cleanPdfText(data.vehicleDetails || 'As per Package Inclusions & Itinerary'),
+    },
+    {
+      title: 'MEAL PLAN',
+      val: cleanPdfText(data.mealPlanDetails || 'As per Day-wise Itinerary'),
+    },
+  ]
 
-  doc.setFont('helvetica', 'bold')
-  doc.setFontSize(9.5)
-  doc.setTextColor(...navy)
-  doc.text('WELCOME TO TRAVEL TRIBES • HANDCRAFTED EXPLORATION', margin + 6, y + 7)
-
-  // Gold accent line
-  doc.setFillColor(...gold)
-  doc.rect(margin + 6, y + 8.5, 24, 0.8, 'F')
-
-  doc.setFont('helvetica', 'normal')
-  doc.setFontSize(8)
-  doc.setTextColor(...darkText)
-  const introPara = 'We are thrilled to present this personalized travel itinerary proposal for your upcoming journey. Every transfer, accommodation, and day-wise schedule in this proposal has been tailored to ensure unmatched convenience, scenic exploration, and peace of mind.'
-  const introLines = doc.splitTextToSize(introPara, contentWidth - 12)
-  doc.text(introLines, margin + 6, y + 14)
-
-  // 3 Trust Badges inside box
-  const trustY = y + 27
-  const trustW = (contentWidth - 16) / 3
-  const trustBadges = data.tripType === 'group'
-    ? [
-        { title: 'Verified Stays', sub: 'Comfort & Hygiene' },
-        { title: 'Planned Transport', sub: 'As per Inclusions' },
-        { title: 'Trip Captain Support', sub: '24x7 Assistance' }
-      ]
-    : [
-        { title: 'Handpicked Stays', sub: 'Comfort & Hygiene' },
-        { title: 'Dedicated Transport', sub: 'Chauffeur & All Tolls' },
-        { title: '24x7 Tribe Concierge', sub: 'On-Trip Assistance' }
-      ]
-
-  trustBadges.forEach((tb, i) => {
-    const tX = margin + 6 + i * (trustW + 2)
-    doc.setFillColor(...lightBg)
-    doc.roundedRect(tX, trustY, trustW, 11, 1.5, 1.5, 'F')
+  compactSpecs.forEach((s, idx) => {
+    const curX = margin + idx * (halfCardW + 4)
+    doc.setFillColor(255, 255, 255)
+    doc.roundedRect(curX, y, halfCardW, 17, 2, 2, 'F')
     doc.setDrawColor(...cardBorder)
-    doc.roundedRect(tX, trustY, trustW, 11, 1.5, 1.5, 'D')
+    doc.roundedRect(curX, y, halfCardW, 17, 2, 2, 'D')
 
-    doc.setFillColor(...emerald)
-    doc.circle(tX + 3.5, trustY + 5.5, 1.2, 'F')
+    doc.setFont(pdfFont, 'bold')
+    doc.setFontSize(6.5)
+    doc.setTextColor(...bluePrimary)
+    doc.text(s.title, curX + 4, y + 5)
 
-    doc.setFont('helvetica', 'bold')
-    doc.setFontSize(7)
+    doc.setFont(pdfFont, 'bold')
+    doc.setFontSize(8)
     doc.setTextColor(...navy)
-    doc.text(tb.title, tX + 6.5, trustY + 5)
-
-    doc.setFont('helvetica', 'normal')
-    doc.setFontSize(6)
-    doc.setTextColor(...mutedText)
-    doc.text(tb.sub, tX + 6.5, trustY + 8.5)
+    const vLines = doc.splitTextToSize(s.val, halfCardW - 8)
+    doc.text(vLines.slice(0, 2), curX + 4, y + 10.5)
   })
 
-  y += 47
+  y += 21
 
-  // 5. Destination Highlights Glimpses Ribbon
-  if (data.highlights && data.highlights.length > 0) {
-    doc.setFont('helvetica', 'bold')
+  // 5. Trip Overview (concise)
+  if (data.overview) {
+    const overviewClean = cleanPdfText(data.overview)
+    const descLines = doc.splitTextToSize(overviewClean, contentWidth - 10)
+    const shownLines = descLines.slice(0, 5)
+    const overviewBoxH = shownLines.length * 4.1 + 12
+
+    doc.setFillColor(255, 255, 255)
+    doc.roundedRect(margin, y, contentWidth, overviewBoxH, 2.5, 2.5, 'F')
+    doc.setDrawColor(...cardBorder)
+    doc.roundedRect(margin, y, contentWidth, overviewBoxH, 2.5, 2.5, 'D')
+
+    doc.setFont(pdfFont, 'bold')
     doc.setFontSize(8.5)
     doc.setTextColor(...navy)
-    doc.text('KEY DESTINATION EXPERIENCES', margin, y)
+    doc.text('ABOUT THIS TRIP', margin + 5, y + 6.5)
+
+    doc.setFont(pdfFont, 'normal')
+    doc.setFontSize(7.8)
+    doc.setTextColor(...darkText)
+    doc.text(shownLines, margin + 5, y + 12)
+
+    y += overviewBoxH + 5
+  }
+
+  // 6. Key Highlights Ribbon
+  if (data.highlights && data.highlights.length > 0 && y < pageHeight - 30) {
+    doc.setFont(pdfFont, 'bold')
+    doc.setFontSize(8.5)
+    doc.setTextColor(...navy)
+    doc.text('KEY HIGHLIGHTS', margin, y)
 
     doc.setFillColor(...gold)
     doc.rect(margin, y + 1.5, 20, 0.7, 'F')
@@ -563,7 +606,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
 
     highPills.forEach((h, i) => {
       const pX = margin + i * (pillW + 3)
-      doc.setFillColor(254, 252, 240) // soft sun
+      doc.setFillColor(254, 252, 240)
       doc.roundedRect(pX, y, pillW, 13, 2, 2, 'F')
       doc.setDrawColor(245, 225, 140)
       doc.roundedRect(pX, y, pillW, 13, 2, 2, 'D')
@@ -571,198 +614,28 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
       doc.setFillColor(...gold)
       doc.circle(pX + 3.5, y + 6.5, 1.2, 'F')
 
-      doc.setFont('helvetica', 'bold')
+      doc.setFont(pdfFont, 'bold')
       doc.setFontSize(7)
       doc.setTextColor(...navy)
       const hLines = doc.splitTextToSize(cleanPdfText(h), pillW - 8)
       doc.text(hLines[0] || h, pX + 6, y + 7)
     })
 
-    y += 18
+    y += 16
   }
 
   // =========================================================================
-  // PAGE 2: TRIP BLUEPRINT, SPECIFICATIONS & SCENIC HIGHLIGHTS
+  // ACCOMMODATIONS TABLE (Only if hotels array is explicitly provided)
   // =========================================================================
-  doc.addPage()
-  drawPageHeader('Trip Blueprint & Specifications')
-  y = 19
-
-  // 1. Blueprint & Key Specifications Title
-  doc.setFont('helvetica', 'bold')
-  doc.setFontSize(10.5)
-  doc.setTextColor(...navy)
-  doc.text('1. TRIP BLUEPRINT & KEY SPECIFICATIONS', margin, y)
-  doc.setFillColor(...gold)
-  doc.rect(margin, y + 1.5, 26, 0.8, 'F')
-  y += 6.5
-
-  // 4 Specification Cards (2x2 Grid)
-  const specW = (contentWidth - 6) / 2
-  const specH = 26
-  const specs = data.tripType === 'group'
-    ? [
-        {
-          title: 'TRANSFERS & TRANSPORT',
-          primary: cleanPdfText(data.vehicleDetails || 'As per Package Inclusions & Itinerary'),
-          note: 'Transport & transfers strictly as mentioned in package inclusions.'
-        },
-        {
-          title: 'DURATION & ROUTE',
-          primary: cleanPdfText(data.duration || 'As per Itinerary'),
-          note: cleanPdfText(data.routeText || data.destination || 'As per itinerary schedule.')
-        },
-        {
-          title: 'MEAL PLAN',
-          primary: cleanPdfText(data.mealPlanDetails || 'As per Day-wise Itinerary'),
-          note: 'Day-wise meal inclusions are mentioned in each day card.'
-        },
-        {
-          title: 'TRIP CAPTAIN & SUPPORT',
-          primary: cleanPdfText(data.tourLeadDetails || 'Experienced Trip Captain & Tribe Support'),
-          note: 'On-trip coordination and 24/7 support throughout the journey.'
-        }
-      ]
-    : [
-        {
-          title: 'TRANSFERS & VEHICLE',
-          primary: cleanPdfText(data.vehicleDetails || 'Dedicated Private AC Vehicle with Chauffeur'),
-          note: 'All fuel, driver allowances, state border taxes, parking & tolls included.'
-        },
-        {
-          title: 'HOTEL & ACCOMMODATIONS',
-          primary: cleanPdfText(data.staySummary || 'Handpicked Boutique Stays & Mountain Cottages'),
-          note: 'Well-appointed rooms with daily housekeeping, hot water & modern amenities.'
-        },
-        {
-          title: 'MEAL PLAN',
-          primary: cleanPdfText(data.mealPlanDetails || 'Breakfast & Dinner Included as per Plan'),
-          note: 'Freshly prepared buffet or set menu meals served at reserved accommodations.'
-        },
-        {
-          title: 'TOUR GUIDANCE & SUPPORT',
-          primary: cleanPdfText(data.tourLeadDetails || 'Local Chauffeur & Verified Tribe Concierge'),
-          note: '24/7 dedicated trip coordinator for smooth check-ins and itinerary assistance.'
-        }
-      ]
-
-  specs.forEach((s, idx) => {
-    const isLeft = idx % 2 === 0
-    const curX = isLeft ? margin : margin + specW + 6
-    const curY = y + Math.floor(idx / 2) * (specH + 3.5)
-
-    doc.setFillColor(255, 255, 255)
-    doc.roundedRect(curX, curY, specW, specH, 2, 2, 'F')
-    doc.setDrawColor(...cardBorder)
-    doc.roundedRect(curX, curY, specW, specH, 2, 2, 'D')
-
-    // Top Header Strip in Card
-    doc.setFillColor(...lightBg)
-    doc.roundedRect(curX, curY, specW, 7, 2, 2, 'F')
-    doc.setFillColor(...bluePrimary)
-    doc.circle(curX + 4.5, curY + 3.5, 1.2, 'F')
-
-    doc.setFont('helvetica', 'bold')
-    doc.setFontSize(7)
-    doc.setTextColor(...bluePrimary)
-    doc.text(s.title, curX + 7.5, curY + 4.5)
-
-    // Primary Text
-    doc.setFont('helvetica', 'bold')
-    doc.setFontSize(8)
-    doc.setTextColor(...navy)
-    const pLines = doc.splitTextToSize(s.primary, specW - 8)
-    doc.text(pLines[0] || s.primary, curX + 4, curY + 12)
-
-    // Sub note
-    doc.setFont('helvetica', 'normal')
-    doc.setFontSize(6.8)
-    doc.setTextColor(...mutedText)
-    const nLines = doc.splitTextToSize(s.note, specW - 8)
-    doc.text(nLines.slice(0, 2), curX + 4, curY + 17)
-  })
-
-  y += specH * 2 + 9
-
-  // 2. Destination Showcase Gallery (4 Photos / Highlight Cards)
-  doc.setFont('helvetica', 'bold')
-  doc.setFontSize(10.5)
-  doc.setTextColor(...navy)
-  doc.text('2. DESTINATION SHOWCASE & SCENIC GLIMPSES', margin, y)
-  doc.setFillColor(...gold)
-  doc.rect(margin, y + 1.5, 26, 0.8, 'F')
-  y += 6.5
-
-  const scW = (contentWidth - 9) / 4
-  const scH = 34
-
-  for (let i = 0; i < 4; i++) {
-    const scX = margin + i * (scW + 3)
-    const scData = data.showcaseImages[i]
-    const scImgBase64 = showcaseImgsBase64[i]
-
-    doc.setFillColor(255, 255, 255)
-    doc.roundedRect(scX, y, scW, scH, 2, 2, 'F')
-    doc.setDrawColor(...cardBorder)
-    doc.roundedRect(scX, y, scW, scH, 2, 2, 'D')
-
-    if (scImgBase64) {
-      try {
-        doc.addImage(scImgBase64.data, scImgBase64.format, scX + 1.5, y + 1.5, scW - 3, 23)
-      } catch {
-        doc.setFillColor(...lightBg)
-        doc.rect(scX + 1.5, y + 1.5, scW - 3, 23, 'F')
-      }
-    } else {
-      doc.setFillColor(...lightBg)
-      doc.rect(scX + 1.5, y + 1.5, scW - 3, 23, 'F')
-      doc.setFillColor(...bluePrimary)
-      doc.circle(scX + scW / 2, y + 11, 2, 'F')
-    }
-
-    // Label Caption
-    doc.setFont('helvetica', 'bold')
-    doc.setFontSize(6.8)
-    doc.setTextColor(...navy)
-    const caption = cleanPdfText(scData?.label || `Scenic Spot ${i + 1}`)
-    doc.text(caption, scX + scW / 2, y + 29, { align: 'center' })
-  }
-
-  y += scH + 8
-
-  // 3. About This Adventure / Narrative Overview
-  doc.setFont('helvetica', 'bold')
-  doc.setFontSize(10.5)
-  doc.setTextColor(...navy)
-  doc.text('3. ABOUT THIS HANDCRAFTED EXPERIENCE', margin, y)
-  doc.setFillColor(...gold)
-  doc.rect(margin, y + 1.5, 26, 0.8, 'F')
-  y += 6
-
-  doc.setFillColor(255, 255, 255)
-  const overviewClean = cleanPdfText(data.overview)
-  const descLines = doc.splitTextToSize(overviewClean, contentWidth - 10)
-  const overviewBoxH = Math.min(descLines.length, 6) * 4.2 + 8
-
-  doc.roundedRect(margin, y, contentWidth, overviewBoxH, 2, 2, 'F')
-  doc.setDrawColor(...cardBorder)
-  doc.roundedRect(margin, y, contentWidth, overviewBoxH, 2, 2, 'D')
-
-  doc.setFont('helvetica', 'normal')
-  doc.setFontSize(8)
-  doc.setTextColor(...darkText)
-  doc.text(descLines.slice(0, 6), margin + 5, y + 6)
-
-  y += overviewBoxH + 6
-
-  // 4. Accommodations & Stay Breakdown Table
   if (data.hotels && data.hotels.length > 0) {
-    checkAddPage(38, 'Accommodations Breakdown')
+    doc.addPage()
+    drawPageHeader('Accommodations Breakdown')
+    y = 19
 
-    doc.setFont('helvetica', 'bold')
+    doc.setFont(pdfFont, 'bold')
     doc.setFontSize(10.5)
     doc.setTextColor(...navy)
-    doc.text('4. ACCOMMODATIONS & STAY BREAKDOWN', margin, y)
+    doc.text('ACCOMMODATIONS & STAY BREAKDOWN', margin, y)
     doc.setFillColor(...gold)
     doc.rect(margin, y + 1.5, 26, 0.8, 'F')
     y += 6.5
@@ -771,7 +644,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
     doc.setFillColor(...navy)
     doc.roundedRect(margin, y, contentWidth, 7, 1.5, 1.5, 'F')
 
-    doc.setFont('helvetica', 'bold')
+    doc.setFont(pdfFont, 'bold')
     doc.setFontSize(7)
     doc.setTextColor(255, 255, 255)
     doc.text('CITY / DESTINATION', margin + 4, y + 4.8)
@@ -788,20 +661,20 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
       doc.setDrawColor(...cardBorder)
       doc.line(margin, y + 7.5, pageWidth - margin, y + 7.5)
 
-      doc.setFont('helvetica', 'bold')
+      doc.setFont(pdfFont, 'bold')
       doc.setFontSize(7.5)
       doc.setTextColor(...navy)
       doc.text(cleanPdfText(h.city), margin + 4, y + 5)
 
-      doc.setFont('helvetica', 'normal')
+      doc.setFont(pdfFont, 'normal')
       doc.setTextColor(...darkText)
       doc.text(cleanPdfText(h.hotelName || 'Handpicked Boutique Stay'), margin + 45, y + 5)
 
-      doc.setFont('helvetica', 'bold')
+      doc.setFont(pdfFont, 'bold')
       doc.setTextColor(...bluePrimary)
       doc.text(cleanPdfText(h.nights || 'Included'), margin + 120, y + 5)
 
-      doc.setFont('helvetica', 'normal')
+      doc.setFont(pdfFont, 'normal')
       doc.setTextColor(...darkText)
       doc.text(cleanPdfText(h.roomType || 'Deluxe Room (CPAI/MAPAI)'), margin + 145, y + 5)
 
@@ -819,7 +692,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
     drawPageHeader('Day-by-Day Journey Itinerary')
     y = 19
 
-    doc.setFont('helvetica', 'bold')
+    doc.setFont(pdfFont, 'bold')
     doc.setFontSize(11)
     doc.setTextColor(...navy)
     doc.text('DAY-BY-DAY DETAILED ITINERARY', margin, y)
@@ -864,13 +737,13 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
       // Day Pill Badge (Gold)
       doc.setFillColor(...gold)
       doc.roundedRect(margin + 3, y + 1.8, 15, 5.4, 1.2, 1.2, 'F')
-      doc.setFont('helvetica', 'bold')
+      doc.setFont(pdfFont, 'bold')
       doc.setFontSize(7)
       doc.setTextColor(...darkText)
       doc.text(`DAY ${d.day}`, margin + 10.5, y + 5.5, { align: 'center' })
 
       // Day Narrative Title
-      doc.setFont('helvetica', 'bold')
+      doc.setFont(pdfFont, 'bold')
       doc.setFontSize(8)
       doc.setTextColor(255, 255, 255)
       const dayTitleClean = cleanPdfText(d.title)
@@ -879,7 +752,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
 
       // Right Side Header Info: Date & Guided Tour Badge
       const rightDate = cleanPdfText(d.date || '')
-      doc.setFont('helvetica', 'bold')
+      doc.setFont(pdfFont, 'bold')
       doc.setFontSize(7)
       doc.setTextColor(220, 235, 245)
       const rightLabel = rightDate
@@ -896,7 +769,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
       if (d.enRouteStop) {
         doc.setFillColor(...goldTint)
         doc.roundedRect(margin + 5, curActY - 1, leftColW - 10, 5, 1, 1, 'F')
-        doc.setFont('helvetica', 'bold')
+        doc.setFont(pdfFont, 'bold')
         doc.setFontSize(6.5)
         doc.setTextColor(146, 64, 14) // dark amber
         doc.text(`En-Route Spot: ${cleanPdfText(d.enRouteStop)}`, margin + 8, curActY + 2.5)
@@ -908,7 +781,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
         doc.setFillColor(...bluePrimary)
         doc.circle(margin + 7, curActY - 1, 0.9, 'F')
 
-        doc.setFont('helvetica', 'normal')
+        doc.setFont(pdfFont, 'normal')
         doc.setFontSize(7.6)
         doc.setTextColor(...darkText)
         const lines = actLines[actIdx] || [act]
@@ -936,18 +809,18 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
         doc.roundedRect(margin + 2, footerY - 0.5, contentWidth - 4, footerH - 0.5, 1.5, 1.5, 'F')
 
         if (d.meals && d.meals.trim()) {
-          doc.setFont('helvetica', 'bold')
+          doc.setFont(pdfFont, 'bold')
           doc.setFontSize(6.8)
           doc.setTextColor(...bluePrimary)
           doc.text('MEALS:', margin + 5, footerY + 4)
 
-          doc.setFont('helvetica', 'normal')
+          doc.setFont(pdfFont, 'normal')
           doc.setTextColor(...darkText)
           doc.text(cleanPdfText(d.meals), margin + 18, footerY + 4)
         }
 
         if (d.stay && d.stay.trim()) {
-          doc.setFont('helvetica', 'bold')
+          doc.setFont(pdfFont, 'bold')
           doc.setTextColor(...navy)
           const stayText = cleanPdfText(`STAY: ${d.stay}`)
           doc.text(stayText, pageWidth - margin - 5, footerY + 4, { align: 'right' })
@@ -964,7 +837,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   if (data.availableBatches && data.availableBatches.length > 0) {
     checkAddPage(42, 'Available Departure Dates')
 
-    doc.setFont('helvetica', 'bold')
+    doc.setFont(pdfFont, 'bold')
     doc.setFontSize(10.5)
     doc.setTextColor(...navy)
     doc.text('AVAILABLE DEPARTURE DATES & BATCH PRICING', margin, y)
@@ -972,7 +845,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
     doc.rect(margin, y + 1.5, 26, 0.8, 'F')
     y += 6.5
 
-    doc.setFont('helvetica', 'normal')
+    doc.setFont(pdfFont, 'normal')
     doc.setFontSize(7.5)
     doc.setTextColor(...mutedText)
     doc.text('All upcoming confirmed departure dates with transparent per-person package pricing', margin, y)
@@ -982,7 +855,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
     doc.setFillColor(...bluePrimary)
     doc.roundedRect(margin, y, contentWidth, 7, 1.5, 1.5, 'F')
 
-    doc.setFont('helvetica', 'bold')
+    doc.setFont(pdfFont, 'bold')
     doc.setFontSize(7)
     doc.setTextColor(255, 255, 255)
     doc.text('#', margin + 3, y + 4.8)
@@ -1002,18 +875,18 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
       doc.line(margin, y + 6.8, pageWidth - margin, y + 6.8)
 
       // #
-      doc.setFont('helvetica', 'bold')
+      doc.setFont(pdfFont, 'bold')
       doc.setFontSize(7)
       doc.setTextColor(...mutedText)
       doc.text(String(bIdx + 1), margin + 3, y + 4.5)
 
       // Date
-      doc.setFont('helvetica', 'bold')
+      doc.setFont(pdfFont, 'bold')
       doc.setTextColor(...navy)
       doc.text(cleanPdfText(b.date), margin + 12, y + 4.5)
 
       // Note / Category
-      doc.setFont('helvetica', 'normal')
+      doc.setFont(pdfFont, 'normal')
       const isFestive =
         b.note?.toLowerCase().includes('special') ||
         b.note?.toLowerCase().includes('new year') ||
@@ -1026,7 +899,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
       doc.text(cleanPdfText(b.note || 'Regular Departure'), margin + 90, y + 4.5)
 
       // Price (Aligned Right)
-      doc.setFont('helvetica', 'bold')
+      doc.setFont(pdfFont, 'bold')
       doc.setTextColor(...emerald)
       doc.text(cleanPdfText(b.price), pageWidth - margin - 5, y + 4.5, { align: 'right' })
 
@@ -1038,7 +911,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
       y += 2
       checkAddPage(22, 'Available Departure Dates')
 
-      doc.setFont('helvetica', 'bold')
+      doc.setFont(pdfFont, 'bold')
       doc.setFontSize(7)
       doc.setTextColor(...mutedText)
       doc.text('OCCUPANCY & SHARING PRICING OPTIONS:', margin, y)
@@ -1053,12 +926,12 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
         doc.setDrawColor(...cardBorder)
         doc.roundedRect(oX, y, optW, 12, 1.5, 1.5, 'D')
 
-        doc.setFont('helvetica', 'bold')
+        doc.setFont(pdfFont, 'bold')
         doc.setFontSize(6.5)
         doc.setTextColor(...navy)
         doc.text(cleanPdfText(opt.label), oX + 3, y + 4.5)
 
-        doc.setFont('helvetica', 'bold')
+        doc.setFont(pdfFont, 'bold')
         doc.setFontSize(7.5)
         doc.setTextColor(...emerald)
         doc.text(cleanPdfText(opt.price), oX + 3, y + 9.5)
@@ -1078,7 +951,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   if (incList.length > 0 || excList.length > 0) {
   checkAddPage(65, 'Inclusions & Exclusions')
 
-  doc.setFont('helvetica', 'bold')
+  doc.setFont(pdfFont, 'bold')
   doc.setFontSize(10.5)
   doc.setTextColor(...navy)
   doc.text('PACKAGE INCLUSIONS & EXCLUSIONS', margin, y)
@@ -1106,7 +979,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   doc.setDrawColor(...emeraldBorder)
   doc.roundedRect(margin, y, halfWidth, maxIncExcH, 2.5, 2.5, 'D')
 
-  doc.setFont('helvetica', 'bold')
+  doc.setFont(pdfFont, 'bold')
   doc.setFontSize(8.5)
   doc.setTextColor(22, 101, 52)
   doc.text('✓ WHAT IS INCLUDED IN YOUR PACKAGE', margin + 5, y + 6.5)
@@ -1116,7 +989,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
     doc.setFillColor(...emerald)
     doc.circle(margin + 7, curIncY - 1, 1, 'F')
 
-    doc.setFont('helvetica', 'normal')
+    doc.setFont(pdfFont, 'normal')
     doc.setFontSize(7.5)
     doc.setTextColor(30, 60, 40)
     const lines = incLinesArr[idx] || [inc]
@@ -1131,7 +1004,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   doc.setDrawColor(...roseBorder)
   doc.roundedRect(excX, y, halfWidth, maxIncExcH, 2.5, 2.5, 'D')
 
-  doc.setFont('helvetica', 'bold')
+  doc.setFont(pdfFont, 'bold')
   doc.setFontSize(8.5)
   doc.setTextColor(153, 27, 27)
   doc.text('✗ WHAT IS NOT INCLUDED', excX + 5, y + 6.5)
@@ -1141,7 +1014,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
     doc.setFillColor(...rose)
     doc.circle(excX + 7, curExcY - 1, 1, 'F')
 
-    doc.setFont('helvetica', 'normal')
+    doc.setFont(pdfFont, 'normal')
     doc.setFontSize(7.5)
     doc.setTextColor(70, 30, 30)
     const lines = excLinesArr[idx] || [exc]
@@ -1167,7 +1040,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   doc.setDrawColor(...cardBorder)
   doc.roundedRect(margin, y, contentWidth, 30, 2.5, 2.5, 'D')
 
-  doc.setFont('helvetica', 'bold')
+  doc.setFont(pdfFont, 'bold')
   doc.setFontSize(8.5)
   doc.setTextColor(...navy)
   doc.text('IMPORTANT TRAVEL GUIDELINES & POINTS TO BE NOTED', margin + 5, y + 6)
@@ -1177,7 +1050,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
     doc.setFillColor(...gold)
     doc.circle(margin + 7, ptY - 1, 0.9, 'F')
 
-    doc.setFont('helvetica', 'normal')
+    doc.setFont(pdfFont, 'normal')
     doc.setFontSize(7.2)
     doc.setTextColor(...darkText)
     const lines = doc.splitTextToSize(cleanPdfText(pt), contentWidth - 14)
@@ -1194,7 +1067,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   if (data.tripType === 'customized') {
   checkAddPage(52, 'Commercials & Bank Account')
 
-  doc.setFont('helvetica', 'bold')
+  doc.setFont(pdfFont, 'bold')
   doc.setFontSize(10.5)
   doc.setTextColor(...navy)
   doc.text('PACKAGE COMMERCIALS & OFFICIAL BANK ACCOUNT', margin, y)
@@ -1212,19 +1085,19 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   doc.setDrawColor(...cardBorder)
   doc.roundedRect(margin, y, commHalfWidth, commH, 2.5, 2.5, 'D')
 
-  doc.setFont('helvetica', 'bold')
+  doc.setFont(pdfFont, 'bold')
   doc.setFontSize(8)
   doc.setTextColor(...navy)
   doc.text('QUOTATION BREAKDOWN', margin + 5, y + 6)
 
-  doc.setFont('helvetica', 'normal')
+  doc.setFont(pdfFont, 'normal')
   doc.setFontSize(7.5)
   doc.setTextColor(...mutedText)
   doc.text('Total Package Price:', margin + 5, y + 12.5)
   doc.text('Token Advance to Confirm:', margin + 5, y + 18.5)
   doc.text('Balance Pending:', margin + 5, y + 24.5)
 
-  doc.setFont('helvetica', 'bold')
+  doc.setFont(pdfFont, 'bold')
   doc.setFontSize(8)
   doc.setTextColor(...navy)
   const totalDisplay = cleanPdfText(data.quotation?.totalPrice || data.price || 'Rs. 41,998')
@@ -1245,12 +1118,12 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   doc.setDrawColor(245, 225, 140)
   doc.roundedRect(bankX, y, commHalfWidth, commH, 2.5, 2.5, 'D')
 
-  doc.setFont('helvetica', 'bold')
+  doc.setFont(pdfFont, 'bold')
   doc.setFontSize(8)
   doc.setTextColor(146, 64, 14) // dark gold/amber
   doc.text('OFFICIAL VERIFIED BANK ACCOUNT', bankX + 5, y + 6)
 
-  doc.setFont('helvetica', 'normal')
+  doc.setFont(pdfFont, 'normal')
   doc.setFontSize(7)
   doc.setTextColor(...darkText)
   doc.text(`Account Name: ${cleanPdfText(bank.beneficiaryName)}`, bankX + 5, y + 12)
@@ -1258,7 +1131,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   doc.text(`Account No: ${cleanPdfText(bank.accountNumber)}`, bankX + 5, y + 21)
   doc.text(`IFSC Code: ${cleanPdfText(bank.ifscCode)}  •  UPI: ${cleanPdfText(bank.upiId)}`, bankX + 5, y + 25.5)
 
-  doc.setFont('helvetica', 'bold')
+  doc.setFont(pdfFont, 'bold')
   doc.setFontSize(6.5)
   doc.setTextColor(...bluePrimary)
   doc.text('Share payment screenshot on WhatsApp for instant confirmation.', bankX + 5, y + 30)
@@ -1276,12 +1149,12 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   doc.setFillColor(...gold)
   doc.rect(margin, y + 32.5, contentWidth, 1.5, 'F')
 
-  doc.setFont('helvetica', 'bold')
+  doc.setFont(pdfFont, 'bold')
   doc.setFontSize(10.5)
   doc.setTextColor(255, 255, 255)
   doc.text('CONNECT WITH TRAVEL TRIBES', margin + 6, y + 8)
 
-  doc.setFont('helvetica', 'normal')
+  doc.setFont(pdfFont, 'normal')
   doc.setFontSize(7.5)
   doc.setTextColor(220, 235, 245)
   doc.text('Direct Helplines, Reviews, Official Community & Booking Channels', margin + 6, y + 13)
@@ -1302,12 +1175,12 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
     doc.setFillColor(255, 255, 255)
     doc.roundedRect(pX, pillBtnY, pillBtnW, pillBtnH, 1.5, 1.5, 'F')
 
-    doc.setFont('helvetica', 'bold')
+    doc.setFont(pdfFont, 'bold')
     doc.setFontSize(6)
     doc.setTextColor(...bluePrimary)
     doc.text(ch.label, pX + 3, pillBtnY + 4)
 
-    doc.setFont('helvetica', 'bold')
+    doc.setFont(pdfFont, 'bold')
     doc.setFontSize(6.8)
     doc.setTextColor(...navy)
     doc.text(ch.val, pX + 3, pillBtnY + 7.8)
