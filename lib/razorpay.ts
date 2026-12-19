@@ -56,3 +56,30 @@ export function verifyRazorpaySignature(params: {
     return false
   }
 }
+
+/**
+ * Timing-Safe Razorpay Webhook Signature Verification (x-razorpay-signature)
+ */
+export function verifyRazorpayWebhookSignature(rawBody: string, signature: string): boolean {
+  const webhookSecret = (process.env.RAZORPAY_WEBHOOK_SECRET || '').trim()
+  if (!webhookSecret || !signature) return false
+
+  try {
+    const expected = crypto
+      .createHmac('sha256', webhookSecret)
+      .update(rawBody)
+      .digest('hex')
+
+    const expectedBuf = Buffer.from(expected, 'utf8')
+    const signatureBuf = Buffer.from(signature.trim(), 'utf8')
+
+    if (expectedBuf.length !== signatureBuf.length) {
+      return false
+    }
+
+    return crypto.timingSafeEqual(expectedBuf, signatureBuf)
+  } catch (err) {
+    console.error('❌ [Razorpay Webhook] Signature Verification Error:', err)
+    return false
+  }
+}
