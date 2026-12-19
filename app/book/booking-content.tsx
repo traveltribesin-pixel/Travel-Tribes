@@ -161,6 +161,15 @@ export function BookingContent({ initialTrips }: { initialTrips?: Trip[] }) {
   const [bookingId, setBookingId] = useState('')
   const [paymentId, setPaymentId] = useState('')
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const [pendingVerification, setPendingVerification] = useState<{
+    razorpay_order_id: string
+    razorpay_payment_id: string
+    razorpay_signature: string
+    bookingId: string
+    bookingConfig: any
+    pricing: any
+    traveller: any
+  } | null>(null)
 
   // Rigorous Anti-Tamper Pricing Engine Calculation (Dynamically adjusts based on selected departure date)
   const pricing = useMemo(() => {
@@ -313,6 +322,76 @@ export function BookingContent({ initialTrips }: { initialTrips?: Trip[] }) {
     })
   }
 
+  const verifyPaymentWithRetry = async (payload: {
+    razorpay_order_id: string
+    razorpay_payment_id: string
+    razorpay_signature: string
+    bookingId: string
+    bookingConfig: any
+    pricing: any
+    traveller: any
+  }) => {
+    setIsProcessing(true)
+    setErrorMessage(null)
+    const maxAttempts = 3
+    let lastError: Error | null = null
+
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        const controller = new AbortController()
+        const tid = setTimeout(() => controller.abort(), 25000)
+        const verifyRes = await fetch('/api/razorpay/verify-payment', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          cache: 'no-store',
+          signal: controller.signal,
+          body: JSON.stringify(payload)
+        })
+        clearTimeout(tid)
+
+        const verifyData = await verifyRes.json().catch(() => null)
+
+        if (verifyRes.ok && verifyData?.success) {
+          setPendingVerification(null)
+          setBookingId(payload.bookingId)
+          setPaymentId(payload.razorpay_payment_id)
+          setIsProcessing(false)
+          setIsBooked(true)
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+          return
+        }
+
+        const isTransientStatus = verifyRes.status >= 502 && verifyRes.status <= 504
+        if (!isTransientStatus) {
+          throw new Error(
+            verifyData?.error || 'Payment verification encountered an issue. Please contact support with your Payment ID.'
+          )
+        }
+        lastError = new Error('Server is temporarily busy verifying your payment.')
+      } catch (err: any) {
+        lastError = err instanceof Error ? err : new Error('Network connection interrupted.')
+        const msg = lastError.message.toLowerCase()
+        const isNetworkOrAbort =
+          msg.includes('failed to fetch') ||
+          msg.includes('network') ||
+          msg.includes('abort') ||
+          msg.includes('load failed') ||
+          msg.includes('temporarily busy')
+        if (!isNetworkOrAbort || attempt === maxAttempts) {
+          break
+        }
+      }
+      await new Promise((r) => setTimeout(r, attempt * 1500))
+    }
+
+    setPendingVerification(payload)
+    setIsProcessing(false)
+    setErrorMessage(
+      `Your payment was received (Payment ID: ${payload.razorpay_payment_id}), but the connection was interrupted during confirmation. Do NOT pay again — click "Retry Verification" below or share this Payment ID on WhatsApp.`
+    )
+    if (lastError) console.error('Verification error after retries:', lastError)
+  }
+
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setErrorMessage(null)
@@ -440,39 +519,15 @@ export function BookingContent({ initialTrips }: { initialTrips?: Trip[] }) {
           color: '#0b2940'
         },
         handler: async function (paymentResponse: any) {
-          setIsProcessing(true)
-          try {
-            // 4. Verify Payment on Server
-            const verifyRes = await fetch('/api/razorpay/verify-payment', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                razorpay_order_id: paymentResponse.razorpay_order_id,
-                razorpay_payment_id: paymentResponse.razorpay_payment_id,
-                razorpay_signature: paymentResponse.razorpay_signature,
-                bookingId: orderData.bookingId,
-                bookingConfig: orderData.bookingConfig,
-                pricing: orderData.pricing,
-                traveller: orderData.traveller
-              })
-            })
-
-            const verifyData = await verifyRes.json().catch(() => null)
-
-            if (!verifyRes.ok || !verifyData?.success) {
-              throw new Error(verifyData?.error || 'Payment verification encountered an issue. Please contact support with your payment ID.')
-            }
-
-            setBookingId(orderData.bookingId)
-            setPaymentId(paymentResponse.razorpay_payment_id)
-            setIsProcessing(false)
-            setIsBooked(true)
-            window.scrollTo({ top: 0, behavior: 'smooth' })
-          } catch (verifyErr: any) {
-            console.error('Verification error:', verifyErr)
-            setErrorMessage(verifyErr?.message || 'Payment received but verification encountered an issue. Our team has been notified.')
-            setIsProcessing(false)
-          }
+          await verifyPaymentWithRetry({
+            razorpay_order_id: paymentResponse.razorpay_order_id,
+            razorpay_payment_id: paymentResponse.razorpay_payment_id,
+            razorpay_signature: paymentResponse.razorpay_signature,
+            bookingId: orderData.bookingId,
+            bookingConfig: orderData.bookingConfig,
+            pricing: orderData.pricing,
+            traveller: orderData.traveller
+          })
         },
         modal: {
           ondismiss: function () {
@@ -1192,9 +1247,21 @@ export function BookingContent({ initialTrips }: { initialTrips?: Trip[] }) {
 
                 {/* Right Column Error Banner */}
                 {errorMessage && (
-                  <div className="mt-4 p-3 bg-rose-50 border border-rose-200 rounded-xl flex items-center gap-2 text-xs text-rose-700 font-semibold animate-in fade-in duration-200">
-                    <AlertCircle size={15} className="text-rose-600 shrink-0" />
-                    <span>{errorMessage}</span>
+                  <div className="mt-4 p-3 bg-rose-50 border border-rose-200 rounded-xl flex flex-col gap-2 text-xs text-rose-700 font-semibold animate-in fade-in duration-200">
+                    <div className="flex items-start gap-2">
+                      <AlertCircle size={15} className="text-rose-600 shrink-0 mt-0.5" />
+                      <span>{errorMessage}</span>
+                    </div>
+                    {pendingVerification && (
+                      <button
+                        type="button"
+                        onClick={() => verifyPaymentWithRetry(pendingVerification)}
+                        disabled={isProcessing}
+                        className="self-start px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px] cursor-pointer disabled:opacity-50"
+                      >
+                        {isProcessing ? 'Verifying...' : 'Retry Verification'}
+                      </button>
+                    )}
                   </div>
                 )}
 
@@ -1429,9 +1496,21 @@ export function BookingContent({ initialTrips }: { initialTrips?: Trip[] }) {
 
                 {/* Error Banner */}
                 {errorMessage && (
-                  <div className="mt-4 p-3 bg-rose-50 border border-rose-200 rounded-xl flex items-center gap-2 text-xs text-rose-700 font-semibold animate-in fade-in duration-200">
-                    <AlertCircle size={15} className="text-rose-600 shrink-0" />
-                    <span>{errorMessage}</span>
+                  <div className="mt-4 p-3 bg-rose-50 border border-rose-200 rounded-xl flex flex-col gap-2 text-xs text-rose-700 font-semibold animate-in fade-in duration-200">
+                    <div className="flex items-start gap-2">
+                      <AlertCircle size={15} className="text-rose-600 shrink-0 mt-0.5" />
+                      <span>{errorMessage}</span>
+                    </div>
+                    {pendingVerification && (
+                      <button
+                        type="button"
+                        onClick={() => verifyPaymentWithRetry(pendingVerification)}
+                        disabled={isProcessing}
+                        className="self-start px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px] cursor-pointer disabled:opacity-50"
+                      >
+                        {isProcessing ? 'Verifying...' : 'Retry Verification'}
+                      </button>
+                    )}
                   </div>
                 )}
 

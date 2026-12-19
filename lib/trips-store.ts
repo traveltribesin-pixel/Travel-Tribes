@@ -664,7 +664,27 @@ export async function toggleAdminTripStatusAsync(idOrSlug: string): Promise<{ su
 
 export async function getPublicTripsForPageAsync(pageKey: PublicPageKey): Promise<AdminTrip[]> {
   const all = await getAllAdminTripsAsync()
-  return filterTripsForPage(all, pageKey)
+  const filtered = filterTripsForPage(all, pageKey)
+  if (pageKey === 'all') {
+    const testTrip = baseStaticTrips.find((t) => t.id === 'testing-itinerary')
+    if (testTrip && !filtered.some((t) => t.slug === testTrip.slug)) {
+      filtered.unshift({
+        ...testTrip,
+        status: 'published',
+        placements: {
+          showOnHome: false,
+          homeSection: 'none',
+          showOnUpcoming: false,
+          showOnWeekend: false,
+          showOnDomestic: false,
+          showOnInternational: false,
+          showOnFestive: false,
+          showOnCorporate: false,
+        },
+      })
+    }
+  }
+  return filtered
 }
 
 export async function getStoredTripBySlugAsync(slug: string): Promise<AdminTrip | null> {
@@ -672,7 +692,25 @@ export async function getStoredTripBySlugAsync(slug: string): Promise<AdminTrip 
   const tripsList = await getAllAdminTripsAsync()
   const lower = slug.trim().toLowerCase()
   const found = tripsList.find((t) => t.slug.toLowerCase() === lower)
-  return found || null
+  if (found) return found
+  const staticFound = baseStaticTrips.find((t) => t.slug.toLowerCase() === lower)
+  if (staticFound) {
+    return {
+      ...staticFound,
+      status: 'published',
+      placements: {
+        showOnHome: false,
+        homeSection: 'none',
+        showOnUpcoming: false,
+        showOnWeekend: false,
+        showOnDomestic: false,
+        showOnInternational: false,
+        showOnFestive: false,
+        showOnCorporate: false,
+      },
+    }
+  }
+  return null
 }
 
 /**

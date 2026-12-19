@@ -536,7 +536,11 @@ export async function POST(req: NextRequest) {
       console.error('CRM sync failed during Razorpay verification:', crmErr)
     }
 
-    await Promise.allSettled(tasks)
+    // Wait briefly (up to 4s) for email/CRM notifications without risking client fetch timeouts
+    await Promise.race([
+      Promise.allSettled(tasks),
+      new Promise((resolve) => setTimeout(resolve, 4000)),
+    ])
 
     return NextResponse.json({
       success: true,
