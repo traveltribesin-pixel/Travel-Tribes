@@ -1,6 +1,38 @@
 {
   "leads": [
     {
+      "id": "LEAD-920120",
+      "source": "Itinerary PDF Download Form",
+      "fullName": "Amit Testing",
+      "email": "amaurya2210@gmail.com",
+      "phone": "9137290903",
+      "tripTitle": "Rajasthan New Year Special",
+      "tripSlug": "rajasthan-new-year-special",
+      "status": "NEW",
+      "priority": "HIGH",
+      "notes": [],
+      "createdAt": "2026-12-19T10:42:00.120Z",
+      "updatedAt": "2026-12-19T10:42:00.120Z"
+    },
+    {
+      "id": "LEAD-966017",
+      "source": "Online Booking (Website)",
+      "fullName": "Amit Maurya testing",
+      "email": "amaurya2210@gmail.com",
+      "phone": "9137290903",
+      "tripTitle": "Testing Itinerary",
+      "tripSlug": "testing-itinerary",
+      "travelDates": "Dec 26–30, 2026",
+      "groupSize": "1 Travellers (Triple Sharing (Test))",
+      "budget": "₹1",
+      "message": "Confirmed Online Booking TT-2026-7422",
+      "status": "NEW",
+      "priority": "HIGH",
+      "notes": [],
+      "createdAt": "2026-12-17T11:46:06.017Z",
+      "updatedAt": "2026-12-17T11:46:06.017Z"
+    },
+    {
       "id": "LEAD-573585",
       "source": "Contact Us Page Form",
       "fullName": "Amit Testing",
@@ -302,6 +334,39 @@
   ],
   "bookings": [
     {
+      "id": "TT-2026-7422",
+      "source": "Online Booking (Razorpay - UPI)",
+      "tripTitle": "Testing Itinerary",
+      "tripSlug": "testing-itinerary",
+      "date": "Dec 26–30, 2026",
+      "fullName": "Amit Maurya testing",
+      "email": "amaurya2210@gmail.com",
+      "phone": "9137290903",
+      "age": 22,
+      "city": "Mumbai",
+      "guests": 1,
+      "sharingType": "Triple Sharing (Test)",
+      "paymentType": "advance",
+      "paymentStatus": "PARTIAL",
+      "bookingStatus": "CONFIRMED",
+      "totalAmount": 1,
+      "paidAmount": 1,
+      "balanceDue": 0,
+      "razorpayOrderId": "order_UD6NwjxUnTgwSZ",
+      "razorpayPaymentId": "pay_UD6OEMNT90pFb6",
+      "note": "Online payment verified via Razorpay (UPI - pay_UD6OEMNT90pFb6). Paid ₹1.",
+      "notes": [
+        {
+          "id": "bn-1797507966015",
+          "text": "Online payment verified via Razorpay (UPI - pay_UD6OEMNT90pFb6). Paid ₹1.",
+          "author": "System",
+          "createdAt": "2026-12-17T11:46:06.014Z"
+        }
+      ],
+      "createdAt": "2026-12-17T11:46:06.014Z",
+      "updatedAt": "2026-12-17T11:46:06.014Z"
+    },
+    {
       "id": "TT-2026-4821",
       "source": "Direct Trip Booking Form (/book)",
       "tripTitle": "Coorg with Mysore — New Year Special",
@@ -388,6 +453,33 @@
     }
   ],
   "activities": [
+    {
+      "id": "act-1797676920121",
+      "type": "LEAD_CREATED",
+      "title": "New Lead Captured",
+      "description": "Amit Testing (Rajasthan New Year Special)",
+      "entityType": "lead",
+      "entityId": "LEAD-920120",
+      "createdAt": "2026-12-19T10:42:00.120Z"
+    },
+    {
+      "id": "act-1797507966017",
+      "type": "LEAD_CREATED",
+      "title": "New Lead Captured",
+      "description": "Amit Maurya testing (Testing Itinerary)",
+      "entityType": "lead",
+      "entityId": "LEAD-966017",
+      "createdAt": "2026-12-17T11:46:06.017Z"
+    },
+    {
+      "id": "act-1797507966015",
+      "type": "BOOKING_CREATED",
+      "title": "New Booking Registered",
+      "description": "Amit Maurya testing booked Testing Itinerary (1 Guests) - ₹1",
+      "entityType": "booking",
+      "entityId": "TT-2026-7422",
+      "createdAt": "2026-12-17T11:46:06.014Z"
+    },
     {
       "id": "act-1794825573585",
       "type": "LEAD_CREATED",

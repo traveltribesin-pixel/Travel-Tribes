@@ -180,18 +180,5 @@
     "order": 13,
     "createdAt": "2026-12-09T19:03:51.023Z",
     "updatedAt": "2026-12-09T19:03:51.023Z"
-  },
-  {
-    "id": "gallery-1796843129310-zeem",
-    "alt": "Alibaug",
-    "createdAt": "2026-12-09T19:05:29.309Z",
-    "image": "/uploads/1796843098631-WhatsApp_Image_2026-12-09_at_7.00.02_PM.jpeg",
-    "location": "",
-    "order": 14,
-    "row": 1,
-    "status": "published",
-    "title": "Alibaug",
-    "updatedAt": "2026-12-09T19:10:06.243Z",
-    "widthClass": "w-[340px] sm:w-[420px]"
   }
 ]

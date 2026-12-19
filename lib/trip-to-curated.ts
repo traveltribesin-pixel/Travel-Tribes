@@ -185,7 +185,7 @@ export function convertTripToCuratedItinerary(trip: Trip, options?: ConvertTripO
     quotation: {
       tripleSharingPrice: rawPrice,
       pricePerPerson: rawPrice,
-      advanceAmount: trip.bookingAmount ? trip.bookingAmount.replace(/[^\d]/g, '') : '4000',
+      advanceAmount: trip.bookingAmount ? trip.bookingAmount.trim() : '',
       balancePendingAmount: 'Payable before departure',
       pricingOptions: pricingOptionsList
     },

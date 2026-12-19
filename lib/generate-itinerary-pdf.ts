@@ -46,6 +46,7 @@ export interface UnifiedItineraryData {
   vehicleDetails?: string
   mealPlanDetails?: string
   tourLeadDetails?: string
+  advanceBookingAmount?: string
   staySummary?: string
   days: {
     day: number
@@ -83,6 +84,7 @@ export interface UnifiedItineraryData {
     accountType: string
     upiId: string
   }
+  importantNotes?: string[]
   pointsToNote?: string[]
 }
 
@@ -531,8 +533,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
 
   y += 23
 
-  // 4. Key Logistics (Transport & Meals — 2 compact side-by-side cards)
-  const halfCardW = (contentWidth - 4) / 2
+  // 4. Key Logistics (Transport, Meals & Advance Payment if present)
   const compactSpecs = [
     {
       title: 'TRANSFERS & TRANSPORT',
@@ -542,14 +543,25 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
       title: 'MEAL PLAN',
       val: cleanPdfText(data.mealPlanDetails || 'As per Day-wise Itinerary'),
     },
+    ...(data.advanceBookingAmount
+      ? [
+          {
+            title: 'ADVANCE PAYMENT',
+            val: cleanPdfText(data.advanceBookingAmount),
+          },
+        ]
+      : []),
   ]
 
+  const specGap = 4
+  const specCardW = (contentWidth - specGap * (compactSpecs.length - 1)) / compactSpecs.length
+
   compactSpecs.forEach((s, idx) => {
-    const curX = margin + idx * (halfCardW + 4)
+    const curX = margin + idx * (specCardW + specGap)
     doc.setFillColor(255, 255, 255)
-    doc.roundedRect(curX, y, halfCardW, 17, 2, 2, 'F')
+    doc.roundedRect(curX, y, specCardW, 17, 2, 2, 'F')
     doc.setDrawColor(...cardBorder)
-    doc.roundedRect(curX, y, halfCardW, 17, 2, 2, 'D')
+    doc.roundedRect(curX, y, specCardW, 17, 2, 2, 'D')
 
     doc.setFont(pdfFont, 'bold')
     doc.setFontSize(6.5)
@@ -559,7 +571,7 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
     doc.setFont(pdfFont, 'bold')
     doc.setFontSize(8)
     doc.setTextColor(...navy)
-    const vLines = doc.splitTextToSize(s.val, halfCardW - 8)
+    const vLines = doc.splitTextToSize(s.val, specCardW - 8)
     doc.text(vLines.slice(0, 2), curX + 4, y + 10.5)
   })
 
@@ -941,6 +953,24 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
     } else {
       y += 5
     }
+
+    if (data.advanceBookingAmount) {
+      checkAddPage(14, 'Available Departure Dates')
+      doc.setFillColor(...emeraldBg)
+      doc.roundedRect(margin, y, contentWidth, 9, 2, 2, 'F')
+      doc.setDrawColor(...emeraldBorder)
+      doc.roundedRect(margin, y, contentWidth, 9, 2, 2, 'D')
+
+      doc.setFont(pdfFont, 'bold')
+      doc.setFontSize(7.8)
+      doc.setTextColor(22, 101, 52)
+      doc.text(
+        cleanPdfText(`Advance Payment to Reserve Your Seat: ${data.advanceBookingAmount}`),
+        margin + 5,
+        y + 5.8
+      )
+      y += 13
+    }
   }
 
   // =========================================================================
@@ -1026,39 +1056,107 @@ export async function renderUnifiedItineraryPDF(data: UnifiedItineraryData): Pro
   }
 
   // =========================================================================
-  // IMPORTANT GUIDELINES & POINTS TO BE NOTED
+  // IMPORTANT NOTES (Exact match with website itinerary page)
+  // =========================================================================
+  if (data.importantNotes && data.importantNotes.length > 0) {
+    const noteLinesArr = data.importantNotes.map((n) => doc.splitTextToSize(cleanPdfText(n), contentWidth - 16))
+    const totalNoteLines = noteLinesArr.reduce((a, b) => a + b.length, 0)
+    const notesBoxH = 12 + totalNoteLines * 4.1 + data.importantNotes.length * 1.5
+
+    checkAddPage(notesBoxH + 6, 'Important Notes')
+
+    doc.setFillColor(...goldTint)
+    doc.roundedRect(margin, y, contentWidth, notesBoxH, 2.5, 2.5, 'F')
+    doc.setDrawColor(245, 210, 120)
+    doc.roundedRect(margin, y, contentWidth, notesBoxH, 2.5, 2.5, 'D')
+
+    doc.setFont(pdfFont, 'bold')
+    doc.setFontSize(8.5)
+    doc.setTextColor(146, 64, 14)
+    doc.text('IMPORTANT NOTES', margin + 5, y + 6.5)
+
+    let noteY = y + 12
+    data.importantNotes.forEach((n, idx) => {
+      doc.setFillColor(...gold)
+      doc.circle(margin + 7, noteY - 1, 0.9, 'F')
+
+      doc.setFont(pdfFont, 'normal')
+      doc.setFontSize(7.6)
+      doc.setTextColor(...darkText)
+      const lines = noteLinesArr[idx] || [n]
+      doc.text(lines, margin + 11, noteY)
+      noteY += lines.length * 4.1 + 1.5
+    })
+
+    y += notesBoxH + 6
+  }
+
+  // =========================================================================
+  // POLICIES (All trip policies rendered in full without truncation)
   // =========================================================================
   const points = data.pointsToNote && data.pointsToNote.length > 0
     ? data.pointsToNote
     : (data.tripType === 'customized' ? DEFAULT_POINTS_TO_BE_NOTED : [])
 
   if (points.length > 0) {
-  checkAddPage(38, 'Travel Guidelines')
+    const policyLinesArr = points.map((pt) => doc.splitTextToSize(cleanPdfText(pt), contentWidth - 16))
+    const totalPolicyLines = policyLinesArr.reduce((a, b) => a + b.length, 0)
+    const policyBoxH = 12 + totalPolicyLines * 4.1 + points.length * 1.8
 
-  doc.setFillColor(255, 255, 255)
-  doc.roundedRect(margin, y, contentWidth, 30, 2.5, 2.5, 'F')
-  doc.setDrawColor(...cardBorder)
-  doc.roundedRect(margin, y, contentWidth, 30, 2.5, 2.5, 'D')
+    checkAddPage(Math.min(policyBoxH + 6, 80), 'Policies & Guidelines')
 
-  doc.setFont(pdfFont, 'bold')
-  doc.setFontSize(8.5)
-  doc.setTextColor(...navy)
-  doc.text('IMPORTANT TRAVEL GUIDELINES & POINTS TO BE NOTED', margin + 5, y + 6)
+    // If policies fit in one box on the page, draw a unified card; otherwise render item by item across pages
+    if (y + policyBoxH <= pageHeight - 16) {
+      doc.setFillColor(255, 255, 255)
+      doc.roundedRect(margin, y, contentWidth, policyBoxH, 2.5, 2.5, 'F')
+      doc.setDrawColor(...cardBorder)
+      doc.roundedRect(margin, y, contentWidth, policyBoxH, 2.5, 2.5, 'D')
 
-  let ptY = y + 11
-  points.slice(0, 4).forEach((pt) => {
-    doc.setFillColor(...gold)
-    doc.circle(margin + 7, ptY - 1, 0.9, 'F')
+      doc.setFont(pdfFont, 'bold')
+      doc.setFontSize(8.5)
+      doc.setTextColor(...navy)
+      doc.text('POLICIES & IMPORTANT GUIDELINES', margin + 5, y + 6.5)
 
-    doc.setFont(pdfFont, 'normal')
-    doc.setFontSize(7.2)
-    doc.setTextColor(...darkText)
-    const lines = doc.splitTextToSize(cleanPdfText(pt), contentWidth - 14)
-    doc.text(lines[0] || pt, margin + 11, ptY)
-    ptY += 4.5
-  })
+      let ptY = y + 12
+      points.forEach((pt, idx) => {
+        doc.setFillColor(...bluePrimary)
+        doc.circle(margin + 7, ptY - 1, 0.9, 'F')
 
-  y += 35
+        doc.setFont(pdfFont, 'normal')
+        doc.setFontSize(7.6)
+        doc.setTextColor(...darkText)
+        const lines = policyLinesArr[idx] || [pt]
+        doc.text(lines, margin + 11, ptY)
+        ptY += lines.length * 4.1 + 1.8
+      })
+
+      y += policyBoxH + 6
+    } else {
+      doc.setFont(pdfFont, 'bold')
+      doc.setFontSize(10.5)
+      doc.setTextColor(...navy)
+      doc.text('POLICIES & IMPORTANT GUIDELINES', margin, y)
+      doc.setFillColor(...gold)
+      doc.rect(margin, y + 1.5, 26, 0.8, 'F')
+      y += 7
+
+      points.forEach((pt, idx) => {
+        const lines = policyLinesArr[idx] || [pt]
+        const itemH = lines.length * 4.1 + 2.5
+        checkAddPage(itemH + 2, 'Policies & Guidelines')
+
+        doc.setFillColor(...bluePrimary)
+        doc.circle(margin + 4, y - 1, 0.9, 'F')
+
+        doc.setFont(pdfFont, 'normal')
+        doc.setFontSize(7.6)
+        doc.setTextColor(...darkText)
+        doc.text(lines, margin + 8, y)
+        y += itemH
+      })
+
+      y += 4
+    }
   }
 
   // =========================================================================
@@ -1307,7 +1405,10 @@ export async function generateCuratedItineraryPDF(itinerary: CuratedItinerary): 
     ? (quote.totalPackagePrice || quote.pricePerPerson || '80,000')
     : (quote.tripleSharingPrice || quote.pricePerPerson || '20,999')
 
-  const advanceTokenVal = quote.advanceAmount || '5,000'
+  const advanceTokenVal =
+    quote.advanceAmount !== undefined && quote.advanceAmount !== ''
+      ? String(quote.advanceAmount)
+      : ''
   const balancePendingVal = quote.balancePendingAmount || 'As per invoice'
 
   const hasMultipleBatches = Boolean(itinerary.availableBatches && itinerary.availableBatches.length > 1)
@@ -1340,6 +1441,9 @@ export async function generateCuratedItineraryPDF(itinerary: CuratedItinerary): 
     tourLeadDetails: isCustom
       ? 'Verified Local Chauffeur & 24/7 Tribe Concierge'
       : 'Experienced Trip Captain & 24/7 Tribe Support',
+    advanceBookingAmount: advanceTokenVal
+      ? (/rs\.|₹/i.test(advanceTokenVal) ? advanceTokenVal : `Rs. ${advanceTokenVal}`)
+      : undefined,
     staySummary: staySummaryText,
     days: mappedDays,
     hotels: (itinerary.hotels || []).map((h) => ({
@@ -1359,6 +1463,14 @@ export async function generateCuratedItineraryPDF(itinerary: CuratedItinerary): 
       specialNotes: itinerary.specialRequirements
     },
     accountDetails: itinerary.accountDetails || DEFAULT_BANK_ACCOUNT,
+    importantNotes: !isCustom
+      ? [
+          'Age group for group departures: 18-35 years. Custom / private departures can be arranged for families and private groups of any age group.',
+          'Dedicated Trip Captain: An experienced Travel Tribes captain or certified trek leader will accompany the group throughout the itinerary.',
+          'Room Occupancy: Standard base package is on Triple sharing. Double sharing room upgrade available on request.',
+          'Limited Batch Size: Every batch is capped at 12-15 travellers to preserve authentic bonding, safety, and comfort.'
+        ]
+      : undefined,
     pointsToNote: itinerary.pointsToBeNoted && itinerary.pointsToBeNoted.length > 0
       ? itinerary.pointsToBeNoted
       : (isCustom ? DEFAULT_POINTS_TO_BE_NOTED : [])
