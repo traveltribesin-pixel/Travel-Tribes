@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { verifyRazorpayWebhookSignature } from '@/lib/razorpay'
+import { verifyRazorpayWebhookSignature, getRazorpayInstance } from '@/lib/razorpay'
 import { calculateBookingPricing, sanitizeGuests } from '@/lib/pricing-calculator'
 import { getStoredTripBySlugAsync } from '@/lib/trips-store'
 import {
@@ -88,11 +88,24 @@ export async function POST(req: NextRequest) {
     })
 
     const expectedAmountInPaise = Math.round(authoritativePricing.amountToPayToday * 100)
-    if (paymentEntity.amount !== expectedAmountInPaise) {
+    if (paymentEntity.amount < expectedAmountInPaise) {
       console.error(
-        `🚨 [Razorpay Webhook] Amount mismatch for ${razorpayPaymentId}: captured ${paymentEntity.amount} vs expected ${expectedAmountInPaise}`
+        `🚨 [Razorpay Webhook] Underpayment for ${razorpayPaymentId}: captured ${paymentEntity.amount} vs expected ${expectedAmountInPaise}`
       )
       return NextResponse.json({ received: true, warning: 'amount-mismatch' })
+    }
+
+    if (paymentEntity.amount > expectedAmountInPaise) {
+      const razorpay = getRazorpayInstance()
+      const orderDetails: any = razorpay
+        ? await razorpay.orders.fetch(razorpayOrderId).catch(() => null)
+        : null
+      if (!orderDetails || orderDetails.amount !== expectedAmountInPaise) {
+        console.error(
+          `🚨 [Razorpay Webhook] Order amount mismatch for ${razorpayPaymentId}: order ${orderDetails?.amount} vs expected ${expectedAmountInPaise}`
+        )
+        return NextResponse.json({ received: true, warning: 'amount-mismatch' })
+      }
     }
 
     const bookingId =

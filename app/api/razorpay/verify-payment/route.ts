@@ -173,17 +173,38 @@ export async function POST(req: NextRequest) {
 
     const expectedAmountInPaise = Math.round(authoritativePricing.amountToPayToday * 100)
 
-    // Compare captured amount in paise with server-computed expected amount
-    if (paymentDetails.amount !== expectedAmountInPaise) {
+    // Compare captured amount in paise with server-computed expected amount.
+    // Allow Razorpay customer convenience fees / credit card surcharges (where captured > expected)
+    // as long as captured >= expected and the Razorpay order itself was created for expectedAmountInPaise.
+    if (paymentDetails.amount < expectedAmountInPaise) {
       console.error(
-        `🚨 [CRITICAL TAMPER ALERT] Amount Mismatch! Captured: ${paymentDetails.amount} paise (₹${paymentDetails.amount / 100}) vs Expected: ${expectedAmountInPaise} paise (₹${authoritativePricing.amountToPayToday})`
+        `🚨 [CRITICAL TAMPER ALERT] Underpayment! Captured: ${paymentDetails.amount} paise (₹${paymentDetails.amount / 100}) vs Expected: ${expectedAmountInPaise} paise (₹${authoritativePricing.amountToPayToday})`
       )
       return NextResponse.json(
         {
           success: false,
-          error: `Payment amount ₹${paymentDetails.amount / 100} does not match verified trip price ₹${authoritativePricing.amountToPayToday}. Booking flagged.`,
+          error: `Payment amount ₹${paymentDetails.amount / 100} is less than verified trip price ₹${authoritativePricing.amountToPayToday}. Booking flagged.`,
         },
         { status: 400 }
+      )
+    }
+
+    if (paymentDetails.amount > expectedAmountInPaise) {
+      const orderDetails: any = await razorpay.orders.fetch(razorpay_order_id).catch(() => null)
+      if (!orderDetails || orderDetails.amount !== expectedAmountInPaise) {
+        console.error(
+          `🚨 [CRITICAL TAMPER ALERT] Order Amount Mismatch! Order: ${orderDetails?.amount} vs Expected: ${expectedAmountInPaise}`
+        )
+        return NextResponse.json(
+          {
+            success: false,
+            error: `Payment amount ₹${paymentDetails.amount / 100} does not match verified trip price ₹${authoritativePricing.amountToPayToday}. Booking flagged.`,
+          },
+          { status: 400 }
+        )
+      }
+      console.log(
+        `ℹ️ [Razorpay] Convenience fee detected on ${razorpay_payment_id}: Order ₹${expectedAmountInPaise / 100}, Captured ₹${paymentDetails.amount / 100}`
       )
     }
 
