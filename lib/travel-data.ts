@@ -7208,44 +7208,7 @@ export const TRIP_DRIVE_PDF_MAP: Record<string, string> = {
   'spiti-valley-xmas-new-year-mumbai': 'https://drive.google.com/file/d/160QHg3nelc9C95BUzUWkb30kOSNK_amV/view',
 }
 
-const testingTrips: Trip[] = [
-  {
-    id: 'testing-itinerary',
-    slug: 'testing-itinerary',
-    title: 'Testing Itinerary',
-    location: 'Mumbai · Test Destination',
-    region: 'Domestic',
-    date: 'Dec 26–30, 2026',
-    dates: ['Dec 26–30, 2026', 'Jan 02–06, 2027'],
-    duration: '1N/2D',
-    price: '₹1',
-    image: '/image/Logowithbg.png',
-    alt: 'Testing Itinerary',
-    tag: 'Test Package',
-    description: '₹1 Testing Itinerary for live payment gateway and booking confirmation verification.',
-    regularPackages: [
-      { label: 'Triple Sharing (Test)', price: '₹1 / person' },
-      { label: 'Double Sharing (Test)', price: '₹1 / person' },
-    ],
-    pricingOptions: [
-      { label: 'Triple Sharing (Test)', price: '₹1 / person' },
-      { label: 'Double Sharing (Test)', price: '₹1 / person' },
-    ],
-    doubleSharingRate: 0,
-    bookingAmount: '₹1 / person',
-    gallery: [],
-    highlights: ['Live ₹1 Payment Verification'],
-    itinerary: [
-      {
-        day: 1,
-        title: 'Day 1: Payment & Booking Verification',
-        activities: ['Test checkout, Razorpay payment & confirmation email'],
-      },
-    ],
-  },
-]
-
-export const trips: Trip[] = [...testingTrips, ...baseTrips, ...duplicateTrips].map((t) => ({
+export const trips: Trip[] = [...baseTrips, ...duplicateTrips].map((t) => ({
   ...t,
   pdfUrl: TRIP_DRIVE_PDF_MAP[t.slug] || TRIP_DRIVE_PDF_MAP[t.id] || t.pdfUrl,
 }))
